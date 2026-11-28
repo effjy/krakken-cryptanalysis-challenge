@@ -64,7 +64,21 @@ Research 12 references `reproduce/xrbd_studies_20261118/` (XRBD/Pressure archive
 
 ## Research 17 — incremental evidence
 
-[Research 17](../research/KRAKKEN_RESEARCH_17.md) completes twelve iterations and reports 39 indexed results. Ledger SHA-256: `c57317aff38053d0f0f35d8a88842319893b101a41f351fe6a01b0215c37804f`. Research 17's twelve companion evidence packages (the eleven experimental ZIPs and the final synthesis/integrity-audit ZIP) are planned for a separate incremental `reproduce2/` release. No Research 17 evidence archive has been published or independently replayed here. The existing Research 01–16 release v1.0 remains unchanged.
+[Research 17](../research/KRAKKEN_RESEARCH_17.md) completes twelve iterations and reports 39 indexed results. Ledger SHA-256: `c57317aff38053d0f0f35d8a88842319893b101a41f351fe6a01b0215c37804f`. Research 17 companion evidence is now available in the separate [Research Evidence v2.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0), published November 28, 2026. Download the [archive (696,189,018 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v2.0/Krakken_reproduce2.tar.zst) and [SHA-256 manifest](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v2.0/Krakken_reproduce2.tar.zst.sha256). GitHub reports archive SHA-256 `244ddfebe2ad62ddffd7963ed0aa0fb2f9eeb66f986baa16dca5e97c1f7a9218`. Extract the archive contents into `reproduce2/`, separately from the unchanged Research 01–16 evidence release v1.0. Release metadata and asset digests were checked; the downloaded archive, its complete internal inventory and underlying experiments have not been independently verified here.
+
+The operator listed all twelve companion ZIPs and `REVIEWER_HANDOFF.md` in the source directory before packaging. To verify and extract the new release in a fresh working directory:
+
+```sh
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v2.0/Krakken_reproduce2.tar.zst'
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v2.0/Krakken_reproduce2.tar.zst.sha256'
+sha256sum -c Krakken_reproduce2.tar.zst.sha256
+zstd -t Krakken_reproduce2.tar.zst
+tar --zstd -tf Krakken_reproduce2.tar.zst > reproduce2_inventory.txt
+mkdir -p reproduce2
+tar --zstd -xf Krakken_reproduce2.tar.zst -C reproduce2/
+```
+
+Inspect the inventory before extracting and compare the checksum with the pinned archive digest above. Check the individual ZIP integrity and included manifests before replay; preserve the original evidence files and follow the reviewer handoff.
 
 The study records source pins, per-iteration frozen protocols, data and reference models, reproduction commands, and the final integrity audit in §§17.60–17.67. The final audit reports 344/344 manifest entries matching across eleven preceding ZIPs, as well as the historical ledger/source fingerprints and nine prefix commitments. This is integrity verification as reported by the study, not independent cryptanalytic reproduction. Preserve each ZIP (the final synthesis ZIP does not duplicate them), verify its manifest, and inspect the reproduction instructions before execution. Iteration 11 preserves an erroneous intermediate parity-analysis script and results explicitly marked invalid; use the corrected scripts and independently checked counts. Read the final reviewer handoff for the suggested replay order. Historical Research 01–16 dependencies may require the existing v1.0 archive.
 
