@@ -1,6 +1,6 @@
-# Krakken research — sixteen ledgers
+# Krakken research — seventeen ledgers
 
-These sixteen files form the Krakken cryptanalysis research corpus. Research **07, 08 and 11** contain November 17–18, 2026 theorem updates; **Research 12** records XRBD, conditional round-two activity, Pressure compatibility, and the exact H159 first-round probability foundation (`Pr[A1=5]=2^-35`); **Research 13** documents exchange squares, Yoyo tests, rotational/DDT constructions, and a full-versus-surrogate rebound audit; and **Research 14** records scoped eight-round probability, finite-witness, decomposition-rank and adaptive parity-selection results through November 20, plus the reported November 22 full-digest collision-hunter checkpoint. **Research 15** records compact probability certificates, exact derivative and higher-order differential grids; **Research 16** extends those grids analytically and computationally and reports exact individual-round degree 1443, cumulative-round degree bounds and inverse-degree certificates. Earlier sections may preserve historical bounds superseded by these updates. The records are published for independent reproduction, scrutiny and challenge.
+These seventeen files form the Krakken cryptanalysis research corpus. Research **07, 08 and 11** contain November 17–18, 2026 theorem updates; **Research 12** records XRBD, conditional round-two activity, Pressure compatibility, and the exact H159 first-round probability foundation (`Pr[A1=5]=2^-35`); **Research 13** documents exchange squares, Yoyo tests, rotational/DDT constructions, and a full-versus-surrogate rebound audit; and **Research 14** records scoped eight-round probability, finite-witness, decomposition-rank and adaptive parity-selection results through November 20, plus the reported November 22 full-digest collision-hunter checkpoint. **Research 15** records compact probability certificates, exact derivative and higher-order differential grids; **Research 16** extends those grids analytically and computationally and reports exact individual-round degree 1443, cumulative-round degree bounds and inverse-degree certificates. **Research 17** completes the twelve-iteration ideal-permutation comparative study (November 28), with 39 result IDs and a final synthesis and integrity audit. Earlier sections may preserve historical bounds superseded by these updates. The records are published for independent reproduction, scrutiny and challenge.
 
 | Original ledger | Principal role |
 | --- | --- |
@@ -21,10 +21,12 @@ These sixteen files form the Krakken cryptanalysis research corpus. Research **0
 | [KRAKKEN_RESEARCH_15.md](KRAKKEN_RESEARCH_15.md) | Compact four-wise independent sampling; scoped fixed-difference probability bounds; exact first- and second-order differential grids (November 25–26) |
 | [KRAKKEN_RESEARCH_16.md](KRAKKEN_RESEARCH_16.md) | Differential packing and grid extensions; exact individual-round degree 1443; cumulative and inverse-round degree bounds (November 26) |
 
+| [KRAKKEN_RESEARCH_17.md](KRAKKEN_RESEARCH_17.md) | Ideal-permutation comparative study (KIPCS), twelve iterations; calibrated reduced-round controls, exact affine and nonlinear exclusions, adaptive sponge observations, held-out predictor search and final integrity audit (November 28) |
+
 ## Reading order
 
 1. Start with [Known Results](../docs/KNOWN_RESULTS.md) for a brief current-status map.
-2. Read the **current-status** updates in ledgers 07, 08, 10, 11, 12, 13, 14, 15 and 16 before relying on older work-in-progress summaries.
+2. Read the **current-status** updates in ledgers 07, 08, 10, 11, 12, 13, 14, 15, 16 and 17 before relying on older work-in-progress summaries.
 3. Inspect theorem hypotheses and explicit quantifiers in the original statement.
 4. Check whether evidence is analytic, exhaustive, solver-backed, empirical or an independently replayed implementation audit.
 5. Try to falsify it. Submit witnesses, corrected proofs or independent reproductions.
@@ -32,6 +34,12 @@ These sixteen files form the Krakken cryptanalysis research corpus. Research **0
 ## Public research evidence
 
 The [Research 01–16 evidence archive v1.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0) was published November 27, 2026. Download the [archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v1.0/Krakken_reproduce_complete.tar.zst) and [SHA-256 manifest](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v1.0/Krakken_reproduce_complete.tar.zst.sha256), then follow [the extraction and verification instructions](../docs/REPRODUCIBILITY.md#download-the-research-evidence). The archive is separate from the repository's source tree.
+
+Research 17 companion evidence is planned for a separate incremental `reproduce2/` archive; it is not yet published or included in the fixed Research 01–16 release.
+
+## Research 17 conclusion
+
+The completed twelve-iteration study reports 39 indexed results. The original eight-round permutation behaves comparably to an ideal random permutation under the specific investigated cryptanalytic observations; no significant fixed-production R8 deviation was identified in these experiments. This supports the ideal-permutation design hypothesis, not a proof of general indistinguishability or concrete 128/256-bit security. Most tested first-round relations disappear at R2, but the exact constructed-input R2 rotational/DDT-support distinguisher remains valid; its predicate had 0/1,024 successes at every tested depth R3–R8. Related-schedule conjugacy is distinct from a fixed-schedule attack. See [Research 17](KRAKKEN_RESEARCH_17.md), §§17.60–17.67. The Keccak-inspired design rationale is not a direct comparison to Keccak or equivalent external assurance.
 
 ## Important caveats
 
