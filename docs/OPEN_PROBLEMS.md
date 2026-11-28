@@ -1,6 +1,6 @@
 # Open cryptanalysis questions
 
-The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All sixteen ledgers are preserved at [research/](../research/README.md).
+The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All seventeen ledgers are preserved at [research/](../research/README.md).
 
 ## Full eight-round targets
 
@@ -25,6 +25,8 @@ The goal is to find **new** attacks or independently falsify published claims, n
 **Additional algebraic targets (Research 16).** The exact unrestricted vectorial degree of each individual indexed round is reported as 1443, but exact cumulative-round degrees remain open. Strengthen the cumulative two-round vectorial lower bound of 29, determine the unrestricted inverse-round degree (currently bounded by 573 and 882), resolve the remaining 112 first-round coordinate degrees, and determine the minimum degree over arbitrary nonzero output parities. Investigate whether symbolic composition, inverse-moment duality, or rank certificates can establish stronger results without exhaustive high-dimensional cubes. These degree questions are distinct from differential probabilities and attack-work estimates. See [Research 16](../research/KRAKKEN_RESEARCH_16.md), §§16.21–16.32.
 
 **Extend the endpoint differential certificates (Research 15–16).** The exact finite-grid probabilities and population bounds for specified directions do not establish a universal worst-case eight-round differential bound. Seek a concrete-function bound for arbitrary nonzero input differences, including rare conditioned populations, or a counterexample to a proposed bound. See [Research 15](../research/KRAKKEN_RESEARCH_15.md) and [Research 16](../research/KRAKKEN_RESEARCH_16.md).
+
+**Research 17 comparative frontier.** [Research 17](../research/KRAKKEN_RESEARCH_17.md) reports ideal-like behavior for the original eight-round permutation under specified observations, not a universal indistinguishability theorem. Seek new structural deviations using independently chosen rare or adaptive input classes, stronger forward/inverse conjugators, rebound and meet-in-the-middle methods, full-round differential/linear hulls, and concrete sponge collision/preimage methods. Evaluate costs against the correct ideal-model baseline; preserve the known two-round rotational/DDT positive control and distinguish partial three-round observations from useful attacks. See §§17.63–17.67.
 
 ## Reproducibility challenges
 
