@@ -62,7 +62,7 @@ Add `-DKRAKKEN_FORCE_AVX2_ONLY` to test the fallback path. The pinned research r
 
 The uploaded archive is exactly 1,712,820,163 bytes; GitHub's reported SHA-256 matches the locally verified archive. See [download, extraction and verification instructions](docs/REPRODUCIBILITY.md#download-the-research-evidence). The release is separate from the Git checkout: extract it into `reproduce/` to resolve the historical evidence paths. Publication provides access to the preserved evidence, not independent validation of every certificate or a guarantee that every historical auxiliary file is included.
 
-Research 17 companion evidence is planned for a separate incremental `reproduce2/` archive; it is not yet published or included in the fixed Research 01–16 release.
+Research 17 companion evidence is now available in the separate [Research Evidence v2.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0), published November 28, 2026. Download the [archive (696,189,018 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v2.0/Krakken_reproduce2.tar.zst) and [SHA-256 manifest](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v2.0/Krakken_reproduce2.tar.zst.sha256). GitHub reports archive SHA-256 `244ddfebe2ad62ddffd7963ed0aa0fb2f9eeb66f986baa16dca5e97c1f7a9218`. Extract the archive contents into `reproduce2/`, separately from the unchanged Research 01–16 evidence release v1.0. Release metadata and asset digests were checked; the downloaded archive, its complete internal inventory and underlying experiments have not been independently verified here.
 
 ## Published lower bounds (activity, not security bits)
 
