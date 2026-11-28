@@ -20,7 +20,6 @@ These seventeen files form the Krakken cryptanalysis research corpus. Research *
 | [KRAKKEN_RESEARCH_14.md](KRAKKEN_RESEARCH_14.md) | Eight-round H159 probability and fixed-difference sampling bounds; finite-witness equations; digest separation-rank, prediction, quartet and adaptive parity-selection studies; reported fixed-counter collision-hunter checkpoint (November 19–22) |
 | [KRAKKEN_RESEARCH_15.md](KRAKKEN_RESEARCH_15.md) | Compact four-wise independent sampling; scoped fixed-difference probability bounds; exact first- and second-order differential grids (November 25–26) |
 | [KRAKKEN_RESEARCH_16.md](KRAKKEN_RESEARCH_16.md) | Differential packing and grid extensions; exact individual-round degree 1443; cumulative and inverse-round degree bounds (November 26) |
-
 | [KRAKKEN_RESEARCH_17.md](KRAKKEN_RESEARCH_17.md) | Ideal-permutation comparative study (KIPCS), twelve iterations; calibrated reduced-round controls, exact affine and nonlinear exclusions, adaptive sponge observations, held-out predictor search and final integrity audit (November 28) |
 
 ## Reading order
