@@ -1,6 +1,6 @@
 # Open cryptanalysis questions
 
-The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All seventeen ledgers are preserved at [research/](../research/README.md).
+The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All eighteen ledgers are preserved at [research/](../research/README.md).
 
 ## Full eight-round targets
 
@@ -27,6 +27,8 @@ The goal is to find **new** attacks or independently falsify published claims, n
 **Extend the endpoint differential certificates (Research 15–16).** The exact finite-grid probabilities and population bounds for specified directions do not establish a universal worst-case eight-round differential bound. Seek a concrete-function bound for arbitrary nonzero input differences, including rare conditioned populations, or a counterexample to a proposed bound. See [Research 15](../research/KRAKKEN_RESEARCH_15.md) and [Research 16](../research/KRAKKEN_RESEARCH_16.md).
 
 **Research 17 comparative frontier.** [Research 17](../research/KRAKKEN_RESEARCH_17.md) reports ideal-like behavior for the original eight-round permutation under specified observations, not a universal indistinguishability theorem. Seek new structural deviations using independently chosen rare or adaptive input classes, stronger forward/inverse conjugators, rebound and meet-in-the-middle methods, full-round differential/linear hulls, and concrete sponge collision/preimage methods. Evaluate costs against the correct ideal-model baseline; preserve the known two-round rotational/DDT positive control and distinguish partial three-round observations from useful attacks. See §§17.63–17.67.
+
+**Research 18 frontier.** [Research 18](../research/KRAKKEN_RESEARCH_18.md) gives an exact capacity kernel under independent uniform full blocks; stationarity does not establish mixing. Investigate concrete transition behavior, nonuniform and adaptive absorption, and dependencies during squeezing. The source-derived cell and degree results motivate further structural research without changing the stronger historical degree certificates or the known reduced-round distinguishers.
 
 ## Reproducibility challenges
 
