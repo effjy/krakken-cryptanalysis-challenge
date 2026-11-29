@@ -36,9 +36,11 @@ Please specify rounds **and** exact beginning/end layer boundaries. A fixed diff
 
 ## Current status
 
-The seventeen [research ledgers](research/README.md) document multiple local and reduced-round distinguishers plus numerous restrictions on their investigated continuations. They do **not** certify 128-bit collision resistance, 256-bit preimage resistance, a global eight-round differential probability or general full-round indistinguishability.
+The eighteen [research ledgers](research/README.md) document multiple local and reduced-round distinguishers plus numerous restrictions on their investigated continuations. They do **not** certify 128-bit collision resistance, 256-bit preimage resistance, a global eight-round differential probability or general full-round indistinguishability.
 
 [Research 17](research/KRAKKEN_RESEARCH_17.md) (November 28, 2026) completes a twelve-iteration ideal-permutation comparative study. The original eight-round permutation behaved comparably to the ideal reference under the investigated observations, with no significant fixed-production R8 deviation identified. This is a scoped finding, not a proof of security or a reason to reduce the round count. The challenge remains open: independent attempts to falsify these results and develop new attacks are welcome.
+
+[Research 18](research/KRAKKEN_RESEARCH_18.md) adds source-based adversarial analysis, including exact structural and sponge-framing results and their limitations. It does not establish practical eight-round attacks or concrete production security. The known reduced-round attacks remain in scope for generalization.
 
 ## Disclosure
 
