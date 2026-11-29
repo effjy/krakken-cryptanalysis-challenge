@@ -42,6 +42,8 @@ The eighteen [research ledgers](research/README.md) document multiple local and 
 
 [Research 18](research/KRAKKEN_RESEARCH_18.md) adds source-based adversarial analysis, including exact structural and sponge-framing results and their limitations. It does not establish practical eight-round attacks or concrete production security. The known reduced-round attacks remain in scope for generalization.
 
+[Research 18](research/KRAKKEN_RESEARCH_18.md) adds source-based adversarial analysis, including exact structural and sponge-framing results and their limitations. It does not establish practical eight-round attacks or concrete production security. The known reduced-round attacks remain in scope for generalization.
+
 ## Disclosure
 
 Open, reproducible publication is encouraged. No embargo is imposed by this research challenge. Please report implementation bugs clearly and separately; see [implementation notes](docs/IMPLEMENTATION_NOTES.md).
