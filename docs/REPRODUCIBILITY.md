@@ -84,9 +84,24 @@ The study records source pins, per-iteration frozen protocols, data and referenc
 
 ## Research 18 — incremental evidence
 
-[Research 18](../research/KRAKKEN_RESEARCH_18.md) is published as supplied, through iteration 11 with iteration-12 handoff. Ledger SHA-256: `d1191dd326b7941de76917cfdb5c338ae7538a76da1fa1b0c89299ca9b53075c`. Research 18 companion evidence is planned for a separate incremental `reproduce3/` archive (v3.0). Publication and contents have not yet been verified. The existing Research 01–16 and Research 17 evidence releases remain unchanged.
+[Research 18](../research/KRAKKEN_RESEARCH_18.md) is published as supplied, through iteration 11 with iteration-12 handoff. Ledger SHA-256: `d1191dd326b7941de76917cfdb5c338ae7538a76da1fa1b0c89299ca9b53075c`. Research 18 companion evidence is now available in the separate [Research Evidence v3.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0), published November 29, 2026. Download the [archive (49,545 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v3.0/Krakken_reproduce3.tar.zst) and [SHA-256 manifest](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v3.0/Krakken_reproduce3.tar.zst.sha256). GitHub reports archive SHA-256 `ab9fa205ae4fd9ec83c940dc5a4194513aacf88752d201484cd5fe8ff96d8b37`. Extract the archive contents into `reproduce3/`, separately from the existing Research 01–16 and Research 17 evidence releases. Release metadata and asset digests were verified; the downloaded archive, complete internal inventory and underlying experiments have not been independently verified here.
 
-The ledger specifies `python3 verify_iteration10.py` followed by `python3 verify_iteration11.py` from the source directory, using the pinned original scalar C/H, Python 3 and a compatible C compiler on a little-endian host. The first driver replays iterations 1–9; the second checks the repeated-absorption and extended-squeeze suite. Preserve the associated scripts and evidence. Inspect the eventual archive inventory before execution; the companion files have not been independently inspected or replayed here.
+The operator's pre-packaging directory listing includes `ANALYSIS.md`, `krakken.c`, `krakken.h`, `verify.py`, verification scripts for iterations 2–11 (including `verify_iteration6.c`), and six supporting evidence/basis text files. The packaging procedure adds `REPRODUCE3_SHA256SUMS`. To verify and extract in a fresh working directory:
+
+```sh
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v3.0/Krakken_reproduce3.tar.zst'
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v3.0/Krakken_reproduce3.tar.zst.sha256'
+sha256sum -c Krakken_reproduce3.tar.zst.sha256
+zstd -t Krakken_reproduce3.tar.zst
+tar --zstd -tf Krakken_reproduce3.tar.zst > reproduce3_inventory.txt
+mkdir -p reproduce3
+tar --zstd -xf Krakken_reproduce3.tar.zst -C reproduce3/
+(cd reproduce3 && sha256sum -c REPRODUCE3_SHA256SUMS)
+```
+
+Inspect the inventory before extraction, compare the checksum with the pinned archive digest above, and verify the original source fingerprints. Inspect the scripts before running them in an appropriate isolated environment.
+
+The ledger specifies `python3 verify_iteration10.py` followed by `python3 verify_iteration11.py` from the source directory, using the pinned original scalar C/H, Python 3 and a compatible C compiler on a little-endian host. The first driver replays iterations 1–9; the second checks the repeated-absorption and extended-squeeze suite. Preserve the associated scripts and evidence. Inspect the published archive inventory before execution; the companion files have not been independently inspected or replayed here.
 
 ## H159 21-family witnesses
 
