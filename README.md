@@ -39,7 +39,7 @@ gcc -O3 -mavx2 -mtune=skylake -pthread -DKRAKKEN_MAIN krakken_faster_lattitude_3
 
 Add `-DKRAKKEN_FORCE_AVX2_ONLY` to test the fallback path. The pinned research reference sources remain unchanged; this alternative implementation is not an independently certified equivalence proof.
 
-**The implementation is the attack target; the seventeen research ledgers linked below are evidence and claims to test, not an assertion of invulnerability.** Source revisions or differing hash interface conventions must be reported.
+**The implementation is the attack target; the eighteen research ledgers linked below are evidence and claims to test, not an assertion of invulnerability.** Source revisions or differing hash interface conventions must be reported.
 
 ## Start here
 
@@ -47,7 +47,7 @@ Add `-DKRAKKEN_FORCE_AVX2_ONLY` to test the fallback path. The pinned research r
 - [**Known results**](docs/KNOWN_RESULTS.md) — latest bounded claims, including what remains unproved.
 - [**Open attack problems**](docs/OPEN_PROBLEMS.md) — independent research opportunities.
 - [**Implementation specification**](docs/REFERENCE.md) and [test vectors](docs/TEST_VECTORS.md).
-- [**Research archive**](research/README.md) — **all 17 research ledgers**, including the November 18 XRBD/Pressure and exchange/Yoyo/rotational studies, the November 19–22 probability, rank and prediction research, the November 25–26 differential and algebraic-degree certificates, and the completed November 28 ideal-permutation comparative study.
+- [**Research archive**](research/README.md) — **all 18 research ledgers**, including the November 18 XRBD/Pressure and exchange/Yoyo/rotational studies, the November 19–22 probability, rank and prediction research, the November 25–26 differential and algebraic-degree certificates, the completed November 28 ideal-permutation comparative study, and the November 29 source-based adversarial analysis.
 - [**Reproduction guidance**](docs/REPRODUCIBILITY.md) — build, verify, interpret, and submit results.
 - [**Family witnesses**](evidence/family_witnesses.json) — 21 H159 first-round-minimal differential families with concrete message pairs.
 - [**khash command-line utility**](tools/khash/README.md) — stream a file through the exact eight-round Krakken hash, with runtime scalar/AVX2 selection.
@@ -97,6 +97,12 @@ The complete H159 `A1=5` classification consists of **21 distinct input differen
 [Research 17](research/KRAKKEN_RESEARCH_17.md), completed November 28, 2026, compares the original permutation against mathematically calibrated ideal-reference models across differential, linear, integral, rotational, bidirectional, boomerang, algebraic, symmetry, and sponge-specific observations. The completed twelve-iteration study reports 39 indexed results. The original eight-round permutation behaves comparably to an ideal random permutation under the specific investigated cryptanalytic observations; no significant fixed-production R8 deviation was identified in these experiments. This supports the ideal-permutation design hypothesis, not a proof of general indistinguishability or concrete 128/256-bit security. Most tested first-round relations disappear at R2, but the exact constructed-input R2 rotational/DDT-support distinguisher remains valid; its predicate had 0/1,024 successes at every tested depth R3–R8. Related-schedule conjugacy is distinct from a fixed-schedule attack.
 
 Krakken follows an ideal-permutation sponge design rationale comparable in spirit to the hermetic sponge strategy used for Keccak. Research 17 does not provide a direct matched Keccak-f comparison, transfer Keccak's security assurance to Krakken, or establish that fewer than eight rounds suffice. All eight rounds are retained. See §§17.60–17.67 for the final synthesis, conditional security targets, evidence integrity audit and open questions.
+
+## Source-based adversarial analysis (Research 18)
+
+[Research 18](research/KRAKKEN_RESEARCH_18.md). The source-based adversarial investigation, supplied through iteration 11 with a handoff to iteration 12, reports bijectivity and even sign, an exact circulant branch number of 9 and order 408, serial-cell differential/Walsh factorizations, exact degrees for 1,040 distinct single-round output coordinates, and a fixed 32-coordinate mask space of degree exactly 13 at R1 and at least 14 at R2 on H159. Its single-round degree intervals [832,1638] forward and [5,882] inverse are compatible with, but do not supersede, Research 16's stronger reported results. It also proves full-state separation for fixed-prefix short tails and fixed-continuation single-block variations, derives a doubly stochastic capacity transition kernel for independent uniform full data blocks, and reports scalar framing and squeeze checks. No concrete capacity mixing estimate, practical eight-round break or security-bit proof is established. The existing two-round rotational/DDT distinguisher of Research 13 remains valid; this separate investigation does not supersede it.
+
+Research 18 companion evidence is planned for a separate incremental `reproduce3/` archive (v3.0). Publication and contents have not yet been verified. The existing Research 01–16 and Research 17 evidence releases remain unchanged.
 
 ## Statistical-test reproduction
 
