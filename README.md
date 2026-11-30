@@ -41,6 +41,16 @@ Add `-DKRAKKEN_FORCE_AVX2_ONLY` to test the fallback path. The pinned research r
 
 **The implementation is the attack target; the eighteen research ledgers linked below are evidence and claims to test, not an assertion of invulnerability.** Source revisions or differing hash interface conventions must be reported.
 
+## Research paper
+
+The revised manuscript, **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence** (29 November 2026), consolidates the eighteen research ledgers, the construction specification, exact mathematical results, reduced-round cryptanalysis, ideal-reference comparisons and the remaining open questions. It supersedes the earlier XRBD draft's withdrawn security claims and retains the original eight-round research configuration.
+
+- [Research paper and source provenance](paper/README.md)
+- [Revised manuscript — LaTeX source](paper/Krakken-2048_revised.tex)
+- [Original source manifest and historical draft](paper/README.md#manuscript-input-provenance)
+
+The paper is a revised experimental research manuscript, not independent certification or a proof of production security.
+
 ## Start here
 
 - [**CHALLENGE.md**](CHALLENGE.md) — what counts as a break; scope and disclosure.

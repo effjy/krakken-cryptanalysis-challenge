@@ -1,0 +1,502 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{geometry,booktabs,array,tabularx,longtable,microtype,xcolor,graphicx,float}
+\usepackage{hyperref}
+\geometry{margin=2.35cm}
+\definecolor{ink}{HTML}{173F56}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+ pdftitle={Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence},pdfauthor={Jean-Francois Lachance-Caumartin}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rot}{\operatorname{ROL}}
+\newcommand{\ror}{\operatorname{ROR}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Hdom}{\mathcal H_{159}}
+\newcommand{\Prob}{\Pr}
+\newcommand{\ddt}{\operatorname{DDT}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\led}[1]{Research~#1}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{Krakken-2048: Design, Algebraic Structure\\and Cryptanalytic Evidence}\\[5pt]\large An eight-round SPN--ARX permutation with XOR-rotation butterfly diffusion}
+\author{Jean-Fran\c{c}ois Lachance-Caumartin\\[3pt]\small ORCID: \href{https://orcid.org/0009-0005-6377-1675}{0009-0005-6377-1675}}
+\date{29 November 2026 \quad|\quad Revised research manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Krakken-2048 is an experimental 2048-bit public permutation with eight indexed nine-layer rounds, combining a byte-oriented MDS transform, serial substitution, XOR-rotation butterfly diffusion (XRBD), and modular-addition shears. Its sponge uses a 1280-bit rate and a 768-bit capacity. We consolidate eighteen research ledgers into a source-specific assessment, separating analytic theorems, finite computational certificates, statistical observations and ideal-model benchmarks. The implemented byte matrix has optimal branch number nine, the byte substitution has differential uniformity four, and each indexed round has exact unrestricted vectorial algebraic degree 1443. Current certified cumulative differential-activity lower bounds are 16 unrestricted, 20 on the valid 159-byte message domain, and 22 in its minimum-first-round-activity subclass. These are not attained minima or probability exponents. Positive reduced-round integral, exchange and rotational/differential controls demonstrate measurable structural weaknesses; the strongest confirmed complete fixed-schedule distinguisher reaches two rounds. Three-round partial-match observations provide a more conservative planning frontier, yielding an observed five-to-six-round depth separation from the production schedule. Comparative tests on the eight-round function find no significant fixed-production deviation in their investigated families, including matched ideal-reference differential tables and held-out predictors. An eleven-iteration, source-only AI-assisted analysis independently corroborates several component results and extends the mathematical treatment of absorption and squeezing. The evidence supports continued investigation of the eight-round design and its ideal-sponge rationale; it does not establish concrete collision or preimage work-factor lower bounds. We retain eight rounds and specify the remaining research and external-review requirements.
+\end{abstract}
+\noindent\textbf{Keywords:} cryptographic permutation; sponge; butterfly diffusion; differential cryptanalysis; algebraic degree; integral distinguishers; reproducibility.
+
+\section{Introduction and revision scope}
+Wide-state cryptographic permutations must combine efficient diffusion with nonlinear operations that defeat exploitable structure. Krakken combines a byte SPN with word-level linear mixing and arithmetic nonlinearities. The XOR-rotation butterfly is placed after the serial substitution and before the modular-addition layer, distributing nonlinear information before carry interactions. The intended hash interface is a sponge rather than a keyed pseudorandom permutation.
+
+This manuscript supersedes the security claims in the earlier butterfly-diffusion draft and reviews the unchanged eight-round scalar construction using Research 01--18 \cite{r01,r02,r03,r04,r05,r06,r07,r08,r09,r10,r11,r12,r13,r14,r15,r16,r17,r18}. In particular, the earlier claimed exact 229-call differential and linear activity minimum, the associated $2^{-1374}$ characteristic bound, the per-round arithmetic progression of activity counts, and the claimed quantitative ablation advantage are withdrawn as security conclusions. A closed optimization gap proves an optimum of the encoded model, not the correctness of the encoding for every bit-level carry, cancellation and message restriction of the implementation. In a fixed permutation, multiplying local transition probabilities across dependent rounds requires a separate justification. The current research deliberately avoids that shortcut.
+
+The revised contributions are threefold. First, we specify the actual design and consolidate exact structural, activity and algebraic results with their quantifiers. Second, we report both successful reduced-round attacks and negative full-depth screens against calibrated controls, rather than presenting a collection of favorable randomness scores. Third, we reconcile the historical campaign with a separately developed source-only analysis and state the conditional sponge targets without treating them as proved security of the fixed core.
+
+\section{Construction and conventions}\label{sec:design}
+The state is 32 unsigned 64-bit lanes $s_i$, arranged as eight columns of four rows, with $i=4c+y$. Words and byte strings use little-endian serialization. Bit indices start at zero; byte activity means nonzero XOR difference in a byte. Let $R_j$ be the individual indexed round with constant index $j$, for $0\le j<8$, and let $F_d=R_{d-1}\circ\cdots\circ R_0$. The production permutation is $P=F_8$. A reduced-round experiment uses the corresponding prefix, not repeated applications of $R_0$. Define $\Hdom=\F^{1272}$, embedded as 159 data bytes, the byte \texttt{86} (hexadecimal), and 96 zero capacity bytes. Write $H_d(m)$ for the first 256 bits of $F_d$ on this embedding. In particular $H_8$ is the production digest on this domain.
+
+\begin{table}[htbp]
+\centering
+\caption{Production parameters.}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+State width & 2048 bits & Indexed rounds & 8\\
+Lanes & $32\times64$ bits & Layers per round & 9\\
+Rate & 1280 bits & Capacity & 768 bits\\
+Default digest & 256 bits & Byte S-box calls per round & 256\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nine-layer schedule}
+Table~\ref{tab:layers} provides the complete round order; Appendix~\ref{app:spec} records the lookup table, constants, padding and test vectors. Arithmetic addition in Pressure is modulo $2^{64}$; all other additions are explicitly XOR or finite-field additions. The Tentacle matrix adopts the Whirlpool MDS coefficients \cite{whirlpool}. Public round constants are derived using SHAKE128 \cite{fips202}; the construction itself is not SHA-3.
+\begin{table}[htbp]
+\centering\small
+\caption{Layer roles and actual operations. Linear layers are over $\F$ unless noted.}\label{tab:layers}
+\begin{tabularx}{\textwidth}{@{}r l X l@{}}
+\toprule
+ & Layer & Operation & Type\\\midrule
+1 & Theta & Column parity, rotated neighbor parity injection & Linear\\
+2 & Tentacle & Eight-byte circulant MDS on each of 32 slices & Linear\\
+3 & Rho & Unequal rotations of individual lanes & Linear\\
+4 & Pi & Row-dependent column shift & Linear\\
+5 & Chi & Two serial byte substitutions in each aligned 16-bit cell & Nonlinear\\
+6 & Butterfly (XRBD) & Five stages of paired XOR-rotation shears & Linear\\
+7 & Pressure & Two sequential modular additions per 128-bit pair & Nonlinear\\
+8 & Beta Iota & Indexed public constant XOR & Affine\\
+9 & Ink Cloud & Lane permutation and common rotation & Linear\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The butterfly and its purpose}
+For stage $k=0,\ldots,4$ pair indices $i$ and $i\oplus 2^k$ with bit $k$ of $i$ zero. For the paired words $(a,b)$ set
+\begin{equation}
+ A=a\oplus b,\qquad B=b\oplus\rot(A,t_k),\qquad
+ (t_0,\ldots,t_4)=(13,23,37,41,53).
+\label{eq:butterfly}
+\end{equation}
+The inverse is $b=B\oplus\rot(A,t_k)$, $a=A\oplus b$. Undo stages in reverse order. The network has 80 reversible two-word gates. At the level of possible word dependencies, each stage doubles the size of the incoming dependency group; after five stages all 32 lanes are connected. A network of two-input word gates cannot have fan-in reach all 32 inputs in fewer than five stages. This is an optimal \emph{dependency depth} statement, not a lower bound on output Hamming weight, branch number of the complete network, or minimum differential activity. Rotations and XORs can cancel for specially chosen differences.
+
+The architectural rationale is the interaction of the MDS layer, unequal rotations, Chi, XRBD and Pressure. Butterfly is linear and cannot itself raise Boolean degree. It transports Chi's nonlinear polynomials to the inputs of Pressure, where carry terms can combine them. The degree certificates in Section~\ref{sec:degree} make this interaction explicit. We do not assign a numerical security advantage to XRBD over an ablated full design without a valid comparable experiment.
+
+\section{Exact structural foundations}\label{sec:structure}
+\subsection{Invertibility, parity and uniform inputs}
+\begin{proposition}
+Every $R_j$ and every $F_d$ is a bijection on $\F^{2048}$. The full permutation is even.
+\end{proposition}
+\begin{proof}
+Theta adds the same correction to four lanes, preserving the parity used to compute it, and is therefore involutive. The MDS matrix is nonsingular; Rho and Pi are invertible coordinate transformations. Align Chi's paired bytes across the 32-bit rotation. Its cell is
+\begin{equation}
+ (a,b)\mapsto (u,v)=(S(a\oplus b), S(b\oplus u)).\label{eq:chi}
+\end{equation}
+The inverse is $b=S^{-1}(v)\oplus u$, $a=S^{-1}(u)\oplus b$. Equation~\eqref{eq:butterfly} gives the butterfly inverse. Pressure's output rotations can be undone and its second and first additions reversed by subtraction in that order. Constant XOR and Ink Cloud are bijective. Thus the compositions are bijective. For parity, an invertible gate acting on fewer than 2048 bits has even sign on the full domain because it acts identically on an even number of disjoint copies. All local nonlinear gates and coordinate operations have such a decomposition; Theta, an invertible binary linear map, decomposes into coordinate swaps and elementary XOR additions. Their product is even. \cite{r05,r18}
+\end{proof}
+For uniform unrestricted $X$, $P(X)$ is exactly uniform, as for any bijection, including the identity. Evenness is also a real full-depth global restriction: for $B=2^{2048}$, transcripts fixing at most $B-2$ distinct input--output correspondences have equally many even and odd completions, by swapping two unassigned images. Parity alone is generically unobservable until $B-1$ correspondences. It is not a practical distinguisher or a sponge attack. A literal oracle comparison against a known fixed public map is trivial by evaluating that map at a known input; the meaningful comparisons in this work concern specific structural observables and attack resources, not secret-key PRP indistinguishability.
+
+\subsection{MDS matrix and the linear prefix}
+Let $T$ denote the cyclic shift of the eight columns over $\mathbb F_{256}$ with modulus \texttt{0x11d}. Then $M=\sum_{i=0}^7m_i T^i$ with coefficients $(1,1,4,1,8,5,2,9)$. Every nonempty square minor is nonsingular (12,869 checks), yielding exact byte branch number
+\[
+ \min_{x\ne0}\{\wt_{\rm byte}(x)+\wt_{\rm byte}(Mx)\}=9.
+\]
+A one-byte input attains nine. Two active input bytes in a slice require at least seven active output bytes. This local result is not a full-round branch number. Since $T^8=I$ in characteristic two, $M^8=\texttt{1c}\,I$. The independent analysis gives $M$ a single Jordan block with eigenvalue \texttt{03}, and multiplicative order 408. Its invariant flag is $U_j=\ker(M+\texttt{03}I)^j$ in each byte slice. The interposed layers matter: unequal rotations reduce the lifted constant-column space's overlap with its inverse image under Rho to dimension four, and Butterfly has zero overlap with that 256-dimensional space. A fixed witness disproves preservation of all nontrivial proper lifted flag members by every cumulative prefix $F_1$ through $F_8$. This is an exclusion of the specified flag, not all invariant subspaces. \cite{r08,r18}
+
+Let $L=\mathrm{Pi}\circ\mathrm{Rho}\circ M\circ\mathrm{Theta}$. Its binary rank is 2048. Theta alone fixes a 1536-dimensional zero-column-parity subspace; it is not intended to eliminate every structure alone. On the lifted 1024-dimensional middle flag, $\dim(L(U_4)\cap U_4)=40$; rotation periodicities explain the overlap. Its input difference subspace has trivial intersection with the H159 message difference plane. These exact results identify mechanisms and limitations of diffusion without extrapolating a global security exponent. \cite{r01,r18}
+
+\subsection{Byte and serial-cell spectra}
+Let $d(\alpha,\beta)$ be the byte DDT count, and $W(p,q)$ the unnormalized byte Walsh sum. Exhaustive tables give differential uniformity 4, maximum nontrivial $|W|=32$, maximal boomerang connectivity count 6, byte degree 7 and nonlinearity 112. Thus the maximum byte differential probability is $2^{-6}$ and maximum absolute correlation $2^{-3}$ (squared correlation $2^{-6}$), for the appropriate uniform input and nonzero masks/differences. For the serial cell (\ref{eq:chi}), the exact DDT count is
+\begin{equation}
+ d(\alpha\oplus\beta,p)\,d(\beta\oplus p,q),\label{eq:ddt}
+\end{equation}
+for input difference $(\alpha,\beta)$ and output difference $(p,q)$. Indeed $x=a\oplus b$ and $y=b\oplus S(x)$ are independent coordinates of a uniform cell. The corresponding cell Walsh sum for input masks $(i,j)$ and output masks $(p,q)$ is $W(i,p\oplus i\oplus j)W(i\oplus j,q)$. The local forward degree is 7 on nonzero masks of $u$ alone and 13 on every mask involving $v$; all nonzero inverse projections have degree 7. The cell is not equivalent to two independent parallel S-boxes: 65,025 perfect local boomerang pairs exist, and the sharp nonperfect BCT ceiling is 1536 of 65,536. The perfect family and its embedding constraints are explicit reduced-structure findings, not hidden by the favorable byte spectra. \cite{r01,r08,r18}
+
+For uniformly drawn H159 bases, all one-, two-, three- and four-cell projections immediately before Chi in the first round are uniform, certified by full binary rank. A nine-cell projection has rank 143 instead of 144. This supplies exact finite-cell independence, not unrestricted independence of all cells. First-Chi mask classes supported on up to four cells have sharp absolute correlation $2^{-3t}$ for $t$ active output cells, as scoped in the sparse-mask theorems. The prefix's rate-restricted ranks, rather than independent-round assumptions, are essential. \cite{r01,r18}
+
+\section{Differential activity and quantitative bounds}\label{sec:diff}
+For a pair of actual executions, let $A_d$ count active \emph{byte S-box calls} in the $d$-th Chi layer (first call and dependent second call counted separately). The first-block minimum on nonzero H159 differences is exactly five; the unrestricted minimum for one Chi can be one. The current cumulative lower bounds are reconciled across Research 07, 08, 11 and 12, superseding earlier incomplete campaign reports.
+\begin{table}[htbp]
+\centering\small
+\caption{Current activity theorems; a floor is not an attained minimum.}\label{tab:activity}
+\begin{tabularx}{\textwidth}{@{}Xcc@{}}
+\toprule
+Domain and condition & First two rounds & Eight rounds\\\midrule
+Unrestricted nonzero state difference & $\ge4$ & $\ge16$\\
+H159 nonzero message difference & $\ge8$ & $\ge20$\\
+H159 conditioned on $A_1=5$ & $\ge10$ & $\ge22$\\
+Specific unrestricted XRBD subevent of mass $2^{-48}$ & $\ge39$ & $\ge51$\\\bottomrule
+\end{tabularx}
+\end{table}
+The general floor follows by composing adjacent-window exclusions. The completed $[2,1]$ campaign covers 255 starting positions and 8,355,840 spatial configurations. The completed H159 $[6,1]$ campaign records 5,423,611,200 supports in 7,626 batches, all excluded, with no unresolved cases. These are recorded exhaustive exclusions with the stated model and certificate assurance, not newly rerun solver proofs. The minimum-first-round class consists of 21 classified fixed message differences, each admitting $A_1=5$ on an affine base population of dimension 1237 (probability $2^{-35}$ under uniform H159 bases). All such qualifying pairs have $A_2\ge5$. The $[6,2]$ and $[7,1]$ H159 frontier remains open. The special 51-call result in Table~\ref{tab:activity} uses a different unrestricted input class, with nonzero capacity differences; it does not replace the 16/20/22 floors. \cite{r07,r08,r09,r11,r12}
+
+\subsection{Dependence-safe probability statements}
+For a prescribed trace with fixed Chi input and output differences, let $p_d$ be the product of exact cell probabilities from (\ref{eq:ddt}) at the $d$-th Chi cut, measured on a uniform unrestricted entering state. Each actual trace realization is in the set realizing that cut event, and the original uniform full-state base maps bijectively to a uniform base at the cut. Hence
+\begin{equation}
+ \Prob[\text{prescribed trace}]\le\min_d p_d\le 2^{-6\max_d A_d}.
+\end{equation}
+The generally stronger product $\prod_d p_d$ is not established: conditioning on earlier transitions changes the later base distribution. On H159 a generic change of measure may lose a factor $2^{776}$, motivating direct affine rank calculations. Endpoint differentials sum over many traces and need different bounds. Nor does a differential-activity floor imply the identical linear-activity floor by symmetry in this serial-SPN--ARX hybrid. \cite{r01,r02,r08}
+
+Some stronger statements are available for explicitly restricted events. Table~\ref{tab:prob} preserves the distinction between cut, complete round, multiple-round endpoint, and uniform-base population.
+\begin{table}[htbp]
+\centering\small
+\caption{Selected quantitative differential results. Bounds are not general eight-round attack-work exponents.}\label{tab:prob}
+\begin{tabularx}{\textwidth}{@{}XlX@{}}
+\toprule
+Specified event & Ceiling & Scope/reference\\\midrule
+First-Chi fixed full difference & $2^{-24}$ & Every nonzero H159 input difference; uniform base \cite{r01}\\
+First-Chi fixed full difference & $2^{-322}$ & Sharp for one-byte unrestricted input difference class \cite{r08}\\
+First-Chi fixed full difference & $2^{-310}$ & All one-byte H159 input differences; rank-based \cite{r08}\\
+One complete round, fixed full output difference & $2^{-16}+2^{-45}$ & One-byte unrestricted input differences; uniform base \cite{r08}\\
+One complete round, fixed output difference & $2^{-10}+2^{-133}$ & Outside exceptional set of fraction $<2^{-184}$; uniform unrestricted base \cite{r03}\\
+Two adjacent complete rounds, specified target & $2^{-10}+2^{-133}$ & Same almost-all input class; target bits 93 and 1233 only \cite{r03}\\\bottomrule
+\end{tabularx}
+\end{table}
+The final two entries inherit the ten-dimensional restricted-mask Fourier certificate with aggregate squared correlation below $2^{-440}$. Their exceptional input set is still enormous in absolute size, and an adversary may choose its differences. Research 10 derives exact one-round digest-position autocorrelations, including a 120-dimensional period space for bit 11, and two-/three-bit Fourier and affine-restriction results. These coexist with the known one-round integral weaknesses. Research 12 proves conditional continuations via actual Pressure compatibility; Research 14--16 study conditional populations, packing and graph ranks rather than interpreting local S-box properties as full-depth probability laws. Research 02 also certifies a \emph{separate} eight-round linear-trail bound (WORK-LIN-FULL2048-R8-TRAIL-046): at least ten active byte calls, with unresolved-block absolute contribution at most $2^{-30}$; an addition-resolved trail has at least 36 bits of correlation weight, hence absolute contribution at most $2^{-36}$. The sparse-transition certificate and its independent implication audit apply to the stated trail decomposition; a sum over linear trails is not bounded by a single-trail contribution. In the rotational setting, WORK-RX-FULL2048-R8-049 bounds specified operation-level RX characteristics by $2^{-64}$ for nonzero rotations and $2^{-512}$ for byte-aligned rotations, through first-round Pressure constraints alone. This is not a marginal endpoint RX probability. The same ledger certifies full rank for constant RX-defect parity exclusions for all 63 rotations, with zero input correction, and exact symmetry exclusions for specified coordinate permutations and corrections. These are distinct full-depth results, not proofs that all approximate or nonlinear rotational relations fail. \cite{r02}
+
+No universal eight-round differential or linear hull ceiling adequate to prove the target security has been established.
+
+\section{Algebraic degree and exact finite exclusions}\label{sec:degree}
+The degree of a vectorial Boolean map is the maximum degree of a nonzero output parity (equivalently the maximum coordinate degree). Affine invertible changes of input preserve it; an affine output translation preserves the degrees of nonconstant components. A coefficient on a $d$-dimensional affine restriction can be obtained as the XOR of all $2^d$ outputs. A spanning collection of high-degree vector coefficients proves a lower bound for \emph{every} nonzero output parity: otherwise a lower-degree mask would annihilate the collection. This is a universal algebraic consequence of finite witnesses, not a statistical test.
+
+\subsection{Exact degree of an indexed round}
+\begin{theorem}[Research 16, result -014]\label{thm:degree}
+For every indexed round $R_j$ on unrestricted entering states, $\deg R_j=1443$. Exactly established degrees cover 1936 individual coordinates; eight coordinates attain 1443. The inverse degree satisfies $573\le\deg(R_j^{-1})\le882$.
+\end{theorem}
+The result is source-pinned and supported by exact carry-polynomial and rank certificates \cite{r16}. It refers to an individual round, not the composition $F_8$. For one unrotated Pressure chain with inputs $(a,b)$, write $t=b\oplus(b\gg17)$, $A=a+t$ and $D=b+(A\oplus(A\ll31))$. The exact local degrees before Chi composition are:
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Output & Bit positions $k$ & Local degree\\\midrule
+$A$ & 0--63 & $k+1$\\
+$D$ & 0 & 1\\
+$D$ & 1 & 2\\
+$D$ & 2--49 & $2k-1$\\
+$D$ & 50--63 & $k+48$\\\bottomrule
+\end{tabular}
+\end{center}
+The maximum is 111 at $D_{63}$. In the first addition the highest carry term at bit $k\ge1$ is
+\[
+ a_0t_0\prod_{i=1}^{k-1}(a_i\oplus t_i).
+\]
+Each factor becomes a sum of Chi-cell polynomials of degree at most 13 through Butterfly. Select actual degree-13 monomials from distinct cells. Their coefficient in the top carry term is the determinant of the corresponding binary coefficient matrix (the permanent equals the determinant in characteristic two). The nonzero minor certifies exact degree $13(k+1)$; all 16 first-sum words attain degree 832 at bit 63. This covers 1024 coordinates without enumerating $2^{832}$ inputs.
+
+For the second addition, Research 16 uses Lucas expansions, a finite carry-state graph and weighted support bounds with exact GF(2) cancellation checks. The high-position result is not obtained by assuming independent formal carry variables. The maximum local degree 111 bounds the global degree by $13\cdot111=1443$. Eight Pressure chains admit full-rank $128\times128$ coefficient matrices using distinct serial cells; the lifting argument certifies surviving degree-1443 terms. This yields exact global attainment and the matching upper bound. The 112 remaining individual coordinates have upper bounds, not exact degrees. Constants and Ink Cloud's affine relocation do not change the vectorial degree. The inverse lower bound 573 comes from explicit affine restrictions and an inverse-Chi derivative; inverse Pressure degree at most 126 composed with degree-seven inverse Chi gives 882. The exact inverse maximum is unresolved. \cite{r16}
+
+\subsection{Cumulative round and message-domain results}
+Research 02 records on the actual eight-round map all 2048 coordinates of degree at least 23 and all nonzero output parities of degree at least 21, certified through a $2^{24}$-point restriction and spanning ANF coefficients. Research 16 extends cumulative two-round results to vectorial degree at least 29, all coordinates at least 28 and all nonzero output parities at least 26, with H159 witnesses. A nonzero degree-27 H159 coefficient at every depth through R8 also appears in the actual 256-bit digest. These are lower bounds, not exact cumulative degrees. Degree need not grow monotonically under composition. Research 01 (LIN-GLOBAL-001) excludes any nontrivial affine input--output relation on all H159 messages, for each depth 1 through 8. The corresponding unrestricted R8 affine-graph certificate in Research 02 has full rank on the 4096 input and output columns after translating by the zero-input observation. Such exact exclusions imply correlation strictly below one, but do not by themselves give a useful small-correlation ceiling. Research 02 also excludes every nonzero universally vanishing quadratic digest-only equation with a full-rank 32,897-column monomial certificate. Research 14 proves finite-rank split-function bounds over contiguous byte cuts, and Research 15 excludes constant/affine derivatives and degree-at-most-six predictors for every nonzero difference in a specified 12-dimensional direction space on H159. For all 4095 nonzero directions and all nonzero digest masks at R2 and R8, the derivative degree is at least seven; the corresponding quotient graph ranks are 268/268. On the same 4096-message family, all 8,386,560 unordered-pair 64-bit digest XORs are distinct and nonzero at each of these depths. Research 16 further extends an endpoint packing bound on a different specified 18-dimensional grid to all nonzero grid directions ($2^{-8}$, with a sharper $2^{-17}$ on the designated 255-direction subspace) and excludes zero quartet XORs on 33,401,515 plane directions meeting that subspace. These are class-specific all-direction results, not claims for arbitrary H159 differences. \cite{r02,r14,r15,r16}
+
+\section{Reduced-round cryptanalysis and observed depth separation}\label{sec:frontier}
+The research program intentionally develops positive controls and attack-side witnesses. A meaningful negative full-depth result requires that the observation detect at least some nonideal alternatives. Important observations are summarized below.
+
+\subsection{One-round structures}
+The Pressure low bits before output rotations satisfy $A_0=a_0\oplus b_0\oplus b_{17}$ and $D_0=a_0\oplus b_{17}$. Hence the corresponding 32 final coordinates of a single indexed round have degree at most 13. Every 14-dimensional affine flat has zero XOR in these positions, including correctly padded H159 flats. The exact ideal-permutation acceptance for a fixed $m=2^{14}$ distinct inputs and $k$ independent fixed masks is
+\begin{equation}
+ 2^{-k}+(1-2^{-k})\frac{\binom{B/2}{m/2}}{\binom{B}{m}},\qquad B=2^{2048}.
+\end{equation}
+For $k=32$ this is essentially $2^{-32}$. Only four such coordinate masks lie in the reduced 256-bit digest projection. This proof is a complete-round integral, not merely a Chi checkpoint. The separate four-message H159 exchange-square construction in Research 13 realizes 32 guaranteed one-round full-state parity checks using four queries, with the same four digest-visible checks; its ideal acceptance is essentially $2^{-32}$ (or $2^{-4}$ for the reduced digest). Fixed family rank certificates and tested later-depth counterexamples rule out persistence of the stated universal identities, not every integral. \cite{r01,r02,r11,r13,r18}
+
+\subsection{Two-round rotational/DDT support test}
+The strongest confirmed complete fixed-production-prefix distinguisher in the historical studies is ROT-DDT-R2-001, a related-input rotational and DDT-support construction. On eligible unrestricted constructed pairs all 128 prescribed support conditions hold after two rounds. The ideal acceptance is approximately $(127/256)^{128}=2^{-129.44836}$, with negligible distinct-output conditioning correction. The construction uses two forward oracle evaluations after public preprocessing; the acceptance exponent is not a $129$-bit attack-work bound. In Research 13 the two cohorts each contain 131,072 successful R2 pairs; neither shows full predicate success at R3--R8. Research 17 reproduces the positive R2 control on a fresh cohort (1024/1024) and observes 0/1024 at each depth R3--R8. The attack uses unrestricted inputs, not automatically valid H159 messages. \cite{r13,r17}
+
+\subsection{Three- and four-round observations}
+Research 11 records partial rebound matches, including two pairs retaining a weak byte match through R3. The R3 single-byte match frequency is 1032/262144, close to the generic $1/256$ benchmark. R4 endpoint and partial matches occur, but neither tracked consecutive R1--R3 chain persists to R4; no useful three- or four-round rebound attack advantage is established. Related-schedule cyclic conjugacy is an exact all-depth relation, but compares different schedules, not a demonstrated attack on the fixed production schedule. It must not be suppressed when reporting full-depth results. \cite{r01,r11,r13,r17}
+
+\begin{table}[htbp]
+\centering\small
+\caption{Observed cryptanalytic depth separation (not a proven security margin).}\label{tab:margin}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Depth & Evidence\\\midrule
+1 & Exact integral, exchange, low-bit carry and other structural positives.\\
+2 & Confirmed full-round rotational/DDT predicate on eligible unrestricted pairs.\\
+3 & Partial rebound matches; useful complete-round advantage not established.\\
+4 & Partial/endpoint matches, no continuation of the tracked three-round chains.\\
+5--7 & No significant later-depth advantage in investigated comparative families.\\
+8 & Production schedule; no practical fixed-schedule structural or digest attack established in this research record.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{cccccccc}
+\fcolorbox{ink}{ink!15}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R1\\\scriptsize exact}}&
+\fcolorbox{ink}{ink!15}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R2\\\scriptsize exact}}&
+\fcolorbox{ink}{orange!12}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R3\\\scriptsize partial}}&
+\fcolorbox{ink}{gray!8}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R4\\\scriptsize partial}}&
+\fcolorbox{ink}{gray!8}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R5}}&
+\fcolorbox{ink}{gray!8}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R6}}&
+\fcolorbox{ink}{gray!8}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R7}}&
+\fcolorbox{ink}{ink!7}{\parbox[c][1.2cm][c]{1.45cm}{\centering\bfseries R8\\\scriptsize prod.}}\\[5pt]
+ & & \multicolumn{6}{c}{\hrulefill\quad six rounds beyond confirmed R2\quad\hrulefill}\\[3pt]
+ & & & \multicolumn{5}{c}{\hrulefill\quad five beyond R3 planning frontier\quad\hrulefill}
+\end{tabular}
+\caption{The recorded five-to-six-round separation. The R3 reference is a conservative planning choice, not a proven attack boundary; partial R4 observations also exist.}
+\label{fig:margin}
+\end{figure}
+
+The strongest confirmed complete positive reaches R2, leaving six indexed rounds beyond it. The R3 partial-match reference leaves five. This \emph{observed five-to-six-round separation} is a useful design signal, but the absence of a stronger attack in this research record cannot prove a minimum safety margin. No comparison with established designs is made from the raw number of rounds: a Krakken round has very different nonlinear depth, cost and algebra from a Keccak or SHA-2 round. Retaining eight rounds preserves the investigated construction and avoids unvalidated round reductions.
+
+\section{Comparison with ideal-permutation observations}\label{sec:compare}
+Research 17 (KIPCS) provides the most direct comparative evidence. The twelve iterations include eleven experimental stages and a final evidence audit. The reference for distinct forward inputs is a uniformly sampled permutation or a projected independent reference with total-variation coupling error at most $q(q-1)/2^{2049}$ for $q$ inputs. Forward/inverse experiments use a consistent mapping rather than fresh random values on repeated inputs. Hypotheses, input restrictions and selected tests are reported separately; dependent observations are not aggregated into a universal probability of security. \cite{r17}
+
+\subsection{Endpoint differential and avalanche comparisons}
+Exact projected eight-bit DDTs on fixed 17D and 22D H159 families were compared against 32 and one matched random reference tables respectively, examining 2,147,475,200 reference cells. R8 extrema and worst row total variation were comparable. On the 22D family, both minima were 15,308; the observed maxima were 17,464 and 17,564, and worst-row TV was 0.0055890083 and 0.0055594444. This is favorable but limited evidence: the R1 results also fall within the 17D reference ranges despite known R1 distinguishers. Inherited Krakken measurements were not rerun by that comparative iteration.
+
+Research 05 used 2048 sampled bases for each domain and tested every one-bit direction: 4,194,304 unrestricted pairs and 2,605,056 H159 pairs. The mean Hamming distances were 1024.001014 and 1023.991343 bits respectively. None of the 20,402,176 tested marginal probabilities produced a flag at the simultaneous threshold. An identity control was correctly rejected by the differential collector. The average distance of an ideal 2048-bit output pair is essentially 1024, and its standard deviation is about 22.63 bits; a mean near 50\% alone does not exclude structural relations. \cite{r05,r17}
+
+\subsection{Multiple structural observables and held-out tests}
+\begin{table}[htbp]
+\centering\small
+\caption{Selected Research 17 eight-round comparative results, with positive controls and explicit scope.}\label{tab:comparison}
+\begin{tabularx}{\textwidth}{@{}l X@{}}
+\toprule
+Observation & Outcome at R8 and boundary\\\midrule
+Integrals / rotations & No later-depth rejection in 28 predefined tests; R1 positives.\\
+Exchange / Yoyo & No observed R8 closure in the fixed geometry; R1 closes 4160/4160.\\
+Restricted Walsh & Largest absolute coefficient 668 versus 680 reference; not an unrestricted LAT.\\
+Boomerang / R2 support & No observed R8 closure; exact R2 support test loses observed effectiveness at R3.\\
+Rare minimum-activity class & 4096 conditioned pairs; later ranks full in both conditioned and ordinary populations.\\
+Higher-order derivatives & Full augmented rank 2049 in three fixed geometries; excludes corresponding universal affine relations only.\\
+Mixed polynomial windows & Full rank 697 for degree-at-most-three monomials on each of 16 specified 16-bit windows.\\
+Commutators & Full augmented rank in tested cases; related-schedule conjugacy remains exact.\\
+Two-block absorption & No significant flags on tested adaptive rate-cancellation geometry; not universal multi-block resistance.\\
+Held-out predictors & 12,533,760 parity candidates and 49,152 balanced-table fits; selected R8 held-out counts 8195/16384 and 8146/16384.\\\bottomrule
+\end{tabularx}
+\end{table}
+The R8 held-out accuracies are 50.02\% and 49.72\%. The individual 95\% exact intervals are $[0.4924970,0.5078691]$ and $[0.4895069,0.5048788]$. These are not simultaneous bounds for every trained candidate, and the tested predictors do not span every nonlinear relation. An initial parity-analysis implementation bug compared popcount to a bit instead of reducing modulo two; the final corrected results were independently checked by an explicit parity loop, and invalid intermediates retained as such. No favorable selection of the invalid output is used. \cite{r17}
+
+A full augmented rank certificate rules out every universal affine identity on the named observation. Full rank does not imply uniformity: a distribution supported on a small affinely spanning set can have full rank. The same reasoning applies to polynomial monomial columns. For a fixed independent Bernoulli predicate, zero successes in $n$ trials gives an upper 95\% bound $1-0.05^{1/n}$ (about 0.00292 at $n=1024$). Zero observed later-round hits cannot prove a bound at the tiny ideal R2 acceptance rate. This explicitly limits the interpretation of the otherwise encouraging data.
+
+\section{Digest distributions and statistical evidence}
+Research 04 exhausts one explicitly specified $2^{20}$-message affine family, whose first 48 digest bits are injective at each tested depth. It replays 927 distinct reduced-round 32-bit collision pairs at R8, none retaining the collision; other short-truncation collisions occur normally. Research 02 also records exact injectivity of the first 64 digest bits on a specified $2^{22}$-message family. Neither asserts digest injectivity over all H159. Research 14 records an operator-reported collision-hunter checkpoint of 272,776,683 distinct tagged-counter messages, no full 256-bit digest collision; the live database was not independently audited. At that sample size an ideal 256-bit function has only about $3.21\times10^{-61}$ expected colliding pairs. Thus the observation is useful regression evidence, not a collision-security estimate. \cite{r02,r04,r14}
+
+Research 15 strengthens uniform-H159 population estimates with a predeclared four-wise independent sampling design: eight independent maps of $2^{20}$ input indices. Under its random-coefficient sampling assumptions the joint coverage exceeds 99.188\% for the bounds
+\begin{equation}
+ \sum_y p_y^2 <2^{-36},\qquad \max_y p_y<2^{-18.5},
+\end{equation}
+where $p_y=\Prob[H_8(M)=y]$ for a uniform H159 message $M$. The primary certificate uses 64-bit prefixes and transfers to full digests by refinement. These imply collision entropy greater than 36 bits and min-entropy greater than 18.5 bits in that population. They do not imply corresponding attack-work lower bounds; rare chosen-message populations are a different experiment. Separate fixed-difference sampling and exact finite-family censuses provide further restricted bounds. Research 14--16 give algebraic and packing consequences without assuming ideality. \cite{r14,r15,r16}
+
+\subsection{NIST statistical test suite}
+Research 06 records 188 of 188 SP 800-22 STS evaluations passing both acceptance criteria, across 15 test families at significance level 0.01. The configured input was 1000 sequences of 1,000,000 bits (125,000,000 bytes) from a 10 GB source file; 625 sequences qualified for the Random Excursions tests. Two recorded replays yield byte-identical final reports from the same tested input. The lowest reported uniformity $p$-value was 0.001509, above the 0.0001 threshold. The supplied provenance update identifies the tested prefix and report hashes. This is evidence for the bitstream under the suite's hypotheses, not two independent samples, a test of all 10 GB, official NIST certification, or cryptanalysis in itself. \cite{r06,sts}
+
+\section{Separately developed mathematical analysis}\label{sec:independent}
+Research 18 preserves eleven iterations of an AI-assisted analysis conducted from the original scalar source and header without the historical ledgers. Its purpose was independent derivation within that restricted setup, not external human peer review. The investigation obtained bijectivity, even sign, optimal branch number, matrix order 408, the cell spectra and degrees, flag counterexamples, carry-free coordinate integrals, and H159 four-cell uniformity. It independently derived the first-sum degree formula $13(k+1)$ using determinant certificates. Its single-round vectorial forward interval $[832,1638]$ contains the sharper historical exact value 1443; its inverse interval $[5,882]$ contains the historical $[573,882]$. It establishes exact degrees for 1040 coordinates rather than the historical 1936. The two investigations agree on overlapping results, and the sharper Research 16 results are retained, not replaced. \cite{r16,r18}
+
+The source-only investigation's strongest executed complete structural test reached R1, not the strongest historical R2 test. It derived an unexecuted two-round inside-out zero-sum at $2^{1639}$ unrestricted states per side using its degree bounds; there was no valid-message realization. This is a theoretical counting result, not practical evidence of a two-round attack. Its original joint R1 integral has explicit counterexamples at every later depth, including actual public-hash coefficient evidence at R8. Iteration 10 replayed all nine preceding verification programs in 61.94 s (reported environment: Python 3.12.3 and GCC 13.3.0), checked all 256 round constants against SHAKE128, and verified prior evidence and source fingerprints. Iteration 11 added 2607 public API comparisons, through 40,961 output bytes, with all reported tests passing in 8.16 s. The model shares the production permutation and isolates framing errors, not shared primitive errors. These timing and replay records are not new benchmark measurements for this manuscript. \cite{r18}
+
+\section{Sponge properties and conditional security targets}\label{sec:sponge}
+\subsection{Full-state separation and repeated absorption}
+The sponge starts from zero and appends byte \texttt{06}, fills to the next 160-byte boundary with zeros, and sets the high bit of the final byte (\texttt{86} if the remainder is 159). An exact rate multiple gets another full padded block. Clearing the last high bit, locating the rightmost nonzero byte in the final block, and deleting it and following zeros recovers the message. Thus padding is injective and the last padded block is nonzero. A positive $D$-byte output on an $L$-byte message requires exactly $\lfloor L/160\rfloor+\lceil D/160\rceil$ calls to $P$; zero requested bytes return before absorption in the reference API. Output streams are prefix-consistent. \cite{r05,r18}
+
+For messages of 0--159 bytes, distinct padded states pass through the same bijection, so the full post-absorption states are distinct. Let $T_b(u,v)=P(u\oplus b,v)$ for rate $u$ and capacity $v$. Any fixed block sequence is a bijection of entering states. Consequently distinct tails of 0--159 bytes after a fixed aligned prefix yield distinct final full states. Varying one aligned full block with all other blocks fixed gives exactly $2^{1280}$ distinct final states; any equal number of squeeze steps preserves separation. These statements do not cover arbitrary simultaneous changes in multiple blocks. Even single-block digest truncation necessarily has collisions: the H159 family alone has $2^{1272}$ messages, averaging $2^{1016}$ per possible 256-bit digest, including empty buckets. For fixed lengths above 256 bytes, full-state collisions must also exist by counting. No collision-search method or rate follows from existence. \cite{r18}
+
+\subsection{A capacity transition law without the ideal assumption}
+Set $R=2^{1280}$, $C=2^{768}$. If each full data block is independent and uniformly drawn, its XOR with the incoming rate makes the pre-permutation rate uniform and independent of the incoming capacity. With capacity distribution $\mu$ define
+\begin{equation}
+ K[v,w]=R^{-1}\#\{u:\operatorname{cap}(P(u,v))=w\},\qquad \mu'=\mu K.
+\end{equation}
+The matrix is doubly stochastic by bijectivity: each row counts $R$ inputs and each column counts the $R$ full outputs with that capacity. Uniform capacity is stationary; from zero, $k$ independent uniform data blocks give $\delta_0 K^k$. Full-state Shannon entropy immediately after the next call is $1280+H(\mu)$ bits and the equality probability of two independently drawn such states is $R^{-1}\sum_v\mu(v)^2$. Convexity and double stochasticity show $\sum_w(\mu'(w))^2\le\sum_v\mu(v)^2$. These general consequences are valid for the fixed permutation but do not estimate its mixing: the identity permutation also has a doubly stochastic transition matrix. Padding, chosen blocks, repeated blocks and squeezing do not satisfy the fresh-uniform-data hypothesis. \cite{r18}
+
+\subsection{Ideal-permutation comparisons and squeezing}
+For a uniform random permutation of $B=2^{2048}$ states and $q$ fixed distinct single-block inputs, the exact no-collision probability after extracting $n\le1280$ bits is
+\[
+ \frac{\binom{2^n}{q}(B/2^n)^q}{\binom{B}{q}}\quad(q\le 2^n).
+\]
+For two inputs the collision probability is $(B/2^n-1)/(B-1)$. This law is specific to a single call on predetermined distinct inputs. Squeezing instead follows one permutation orbit: from state $s$, block $j$ is $\operatorname{rate}(P^j(s))$. Even a uniform ideal permutation gives dependent successive squeeze blocks. Research 18 calculates for one fixed single-block input $x$, $h=\operatorname{rate}(x)$, and $Y=P(x), Z=P(Y)$,
+\[
+ \Prob[\operatorname{rate}(Y)=i,\operatorname{rate}(Z)=j]
+ =\frac{\mathbf 1_{i=j=h}}{B}+\frac{(C-\mathbf 1_{i=h})(C-\mathbf 1_{i=j})}{B(B-1)}.
+\]
+The equality probability is exactly $1/R$ despite dependence. The full orbit is periodic with period at most $B$; no concrete reachable-state period or mixing estimate is available. \cite{r18}
+
+\subsection{Classical design targets, not a concrete security proof}
+The indifferentiability theorem for a padded sponge under a uniformly sampled permutation \cite{sponge} applies to an ideal substitute for $P$, not automatically to the public fixed Krakken core. The comparison includes direct primitive queries and calls induced by absorption and squeezing; $N$ counts those calls. A conservative additional ideal-sponge distinguishing term used in the research is $N^2/2^{c-1}=N^2/2^{767}$ (capped at one). In the ideal model the probability of a transferred attack event is bounded by its ideal random-stream probability plus the comparison term, in the theorem's single-stage setting. The appropriate random oracle gives prefix-consistent streams rather than separate independent hashes for each requested length.
+\begin{table}[htbp]
+\centering\small
+\caption{Classical ideal-model benchmarks for the production 256-bit digest.}\label{tab:targets}
+\begin{tabularx}{\textwidth}{@{}XlX@{}}
+\toprule
+Goal & Generic scale & Qualification\\\midrule
+Collision & $2^{128}$ & Random-stream birthday benchmark\\
+Single-target preimage & $2^{256}$ & Random-stream fixed-target benchmark\\
+Second preimage & $2^{256}$ & Fresh distinct alternatives in random-stream model\\
+Capacity birthday crossover & $2^{384}$ & Underlying primitive calls; not a universal attack cost\\\bottomrule
+\end{tabularx}
+\end{table}
+At $N=2^{128}$ the extra term is $2^{-511}$ and at $N=2^{256}$ it is $2^{-255}$. Thus the capacity is compatible with the intended 128-bit collision and 256-bit single-target preimage benchmarks. The extra term becomes appreciable near $2^{384}$ primitive calls. Public SHAKE-derived constants do not sample the complete permutation uniformly. Neither this theorem nor the experiments prove concrete attack-work lower bounds for Krakken. The stated targets do not cover quantum, multi-target, keyed, side-channel or protocol-composition settings. \cite{r05,r17,r18}
+
+\section{Evidence provenance, reproducibility and open research}
+The canonical scalar source fingerprints used by the later ledgers are as follows (SHA-256, hexadecimal):
+\begin{quote}\small\ttfamily
+krakken.c\\4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6\\[4pt]
+krakken.h\\83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c
+\end{quote}
+The project repository is \url{https://github.com/effjy/krakken-cryptanalysis-challenge}. The ledgers record permanent result IDs, source snapshots, witness files, scripts and archive manifests. Appendix~\ref{app:ledger} locates the central contributions of all eighteen ledgers. Research 09 consolidates supporting files and superseded campaign states; Research 10 records Atlas replay and independent implementation checks. Research 17's final audit recalculated all 344 listed SHA-256 entries across eleven earlier evidence archives, checked 16 ledger fingerprints and nine prior-ledger prefix commitments. These checks establish consistency with the supplied records, not correctness of every proof or independent authenticity. Research 18's replay sequence is \texttt{python3 verify\_iteration10.py} followed by \texttt{python3 verify\_iteration11.py} from its preserved workspace. The supporting evidence must accompany any independent reproduction. \cite{r09,r10,r17,r18}
+
+The manuscript synthesizes documented results; it is not a new execution of the historical campaigns or a formal proof-assistant audit. Separate C/Python or cross-compiler replays are independent \emph{implementation} checks within the program. The separate source-only AI analysis is valuable corroboration but does not replace external cryptographic review. The research and manuscript preparation use AI assistance for mathematical exploration, coding, synthesis and typesetting. The author is responsible for validating the claims and underlying proof archives before submission. An optimized AVX2 source copy in the supplied Krakken-Disk v17 archive was additionally used for the five known-answer vectors in Appendix~\ref{app:spec}; all reproduced. This check does not establish exhaustive scalar/optimized equivalence or security of a disk-encryption protocol.
+
+Priority questions include unrestricted and rate-restricted full-depth differential and linear hull bounds accounting for dependence, rare structured inputs and more complex attacks, closure of the remaining activity frontier, exact cumulative and inverse degree questions, capacity mixing and adaptive absorption/squeeze dependencies, and external reproduction of the largest certificates. Optimized code, side-channel behavior and deployment security require separate assessment.
+
+\section{Conclusion}
+Krakken-2048's research record provides encouraging, substantive evidence in favor of the original eight-round design. It establishes a bijective wide-state architecture with optimal local MDS diffusion, a precisely characterized nonlinear cell, and exact single-round degree 1443; it identifies the contribution of butterfly transport to the carry-polynomial certificates. Completed activity exclusions and explicit low-degree counterexamples constrain classes of attacks without assuming independent rounds. Positive reduced-round distinguishers, together with comparative tests that lose their observed effectiveness at larger depths, provide a more persuasive basis for the ideal-permutation design hypothesis than avalanche measurements alone.
+
+The strongest confirmed complete fixed-schedule structural distinguisher reaches two rounds. A conservative three-round partial-structure planning reference leaves five rounds, while the confirmed R2 result leaves six. The observed five-to-six-round depth separation and the breadth of the recorded R8 comparisons support retaining the production schedule. No practical fixed-production eight-round distinguisher or full-digest collision/preimage attack was established in the supplied research. This statement is compatible with theoretical structural restrictions and with the existence of undiscovered attacks. The 768-bit capacity supports the intended classical 128-bit collision and 256-bit single-target preimage benchmarks in the ideal model; concrete resistance of the fixed permutation at those scales remains open.
+
+The appropriate conclusion is positive but bounded: Krakken-2048 is a promising experimental permutation with a substantial reproducible mathematical and cryptanalytic record. Its design deserves continued adversarial analysis and external expert review. The evidence supports the current eight-round research configuration, not a recommendation to replace mature standardized primitives in high-assurance systems.
+
+\clearpage
+\appendix
+\section{Implementation specification and test vectors}\label{app:spec}
+All word operations act on unsigned 64-bit integers. For the byte interface, byte $8i+j$ is the $j$-th little-endian byte of lane $i$. In a round, apply the following steps in order to the state produced by the preceding step. The authoritative S-box is the table below, avoiding any ambiguity about affine-matrix conventions.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Abyssal byte substitution. Row and column are the high and low nibbles of the input. Values are hexadecimal.}\label{tab:sbox}
+\begin{tabular}{c|*{16}{c}}
+ &0&1&2&3&4&5&6&7&8&9&A&B&C&D&E&F\\\midrule
+0&A5&B6&DE&F7&18&37&8C&C1&89&DA&1E&85&31&F0&97&77\\
+1&41&14&E8&C8&8A&04&B5&69&1D&2B&0F&2C&4E&19&CC&79\\
+2&D7&4D&7D&43&03&3A&13&92&32&D9&75&DF&AD&81&C3&F1\\
+3&F9&A7&E2&35&02&DD&61&A2&50&E1&09&C5&E3&71&CB&99\\
+4&9C&B1&23&86&3B&93&24&E9&F6&B4&6A&66&FE&7A&3E&28\\
+5&6E&F2&9B&F8&3F&2A&98&10&A1&FB&45&36&64&57&8F&72\\
+6&8B&29&56&FD&F4&A4&ED&A6&76&EB&6B&4A&C7&5E&26&D0\\
+7&5F&CA&87&52&01&16&67&B9&74&4B&CF&D2&60&2F&49&6F\\
+8&39&1C&5D&53&E6&3C&C6&7F&EA&E5&BE&00&65&88&83&E4\\
+9&0C&38&2D&80&B0&AB&44&84&08&0D&B8&51&9A&2E&91&68\\
+A&40&0A&FC&82&BA&CE&0B&FA&1A&5B&62&22&C9&3D&8D&06\\
+B&55&D5&78&AE&27&9D&9E&AF&B7&4F&DC&9F&42&A3&BC&15\\
+C&B2&DB&11&A9&5C&E7&7B&EF&FF&C2&25&EE&73&F5&D6&48\\
+D&4C&21&70&D1&30&54&A0&B3&94&07&58&AA&96&1B&1F&0E\\
+E&D8&17&E0&BB&46&6C&AC&A8&05&7E&8E&33&C4&D4&59&BD\\
+F&BF&F3&20&34&90&CD&EC&63&47&95&12&6D&D3&5A&C0&7C\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{1. Theta.} Compute $p_c=\bigoplus_{y=0}^3 s_{4c+y}$ for every column before updating any lane, then XOR $\ror(p_{c-1},1)\oplus p_{c+1}$ into each lane of column $c$, with column indices modulo eight.
+
+\paragraph{2. Tentacle.} On each fixed row and byte position, transform the eight input bytes $v_c$ into $w_c=\bigoplus_{i=0}^7m_i v_{c+i}$, with indices modulo eight and $m=(01,01,04,01,08,05,02,09)$ in hexadecimal. Products are in $\mathbb F_2[x]/(x^8+x^4+x^3+x^2+1)$.
+
+\paragraph{3. Rho.} Set $s_i\gets\rot(s_i,\rho_i)$ with the source-indexed table
+\[
+\begin{array}{rrrrrrrr}
+32&1&62&28&36&44&15&61\\
+6&19&24&55&3&10&43&17\\
+25&39&41&59&47&8&56&14\\
+18&35&21&33&2&49&22&51
+\end{array}
+\]
+\paragraph{4. Pi.} Move the lane at $(c,y)$ to $(c+3y\bmod8,y)$.
+
+\paragraph{5. Chi.} For $p=0,1,2,3$ and $y=0,1,2,3$, take $a=s_{8p+y}$, $b=s_{8p+4+y}$. Let $S^{\parallel}$ apply the table to every byte of a word. Replace the pair by $A=S^{\parallel}(a\oplus\rot(b,32))$, $B=S^{\parallel}(b\oplus\rot(A,32))$. The second operation uses the new $A$.
+
+\paragraph{6. Butterfly.} Apply Eq.~\eqref{eq:butterfly} to the 16 disjoint pairs of each stage, with distances $1,2,4,8,16$ and rotations $13,23,37,41,53$ in that order.
+
+\paragraph{7. Pressure.} For each column, process the pairs $(s_{4c},s_{4c+2})$ and $(s_{4c+1},s_{4c+3})$. For each $(a,b)$ set $A=a+(b\oplus(b\gg17))$, $D=b+(A\oplus(A\ll31))$ modulo $2^{64}$. Store $(A,D)$ for the first pair and $(\rot(A,7),\rot(D,19))$ for the second. Left shifts truncate to 64 bits.
+
+\paragraph{8. Beta Iota.} Generate 2048 bytes from SHAKE128 of the ASCII domain string \texttt{Krakken-2048 Abyssal v1 - Primary} followed by exactly one ASCII space (\texttt{20} hex); no terminating NUL. Decode as 256 consecutive little-endian words. Replace a zero word with \texttt{DEADBEEFCAFEBABE}. For indexed round $j$, XOR word $32j+i$ of this sequence into lane $i$. The generated sequence has no zero words, according to the independent replay in Research 18.
+
+\paragraph{9. Ink Cloud.} Assign $s'_{7i\bmod32}=\rot(s_i,11)$ for all $i$. Iterate the full nine-layer round for indices 0 through 7.
+
+\subsection{Byte sponge pseudocode}
+\begin{verbatim}
+if output_length == 0: return empty
+state = 256 zero bytes
+append 0x06 to message; append zeros to a multiple of 160
+padded_message[last] |= 0x80
+for each 160-byte block b of padded_message:
+    state[0:160] ^= b
+    state = P(state)
+while output bytes are still needed:
+    emit up to 160 bytes from state[0:160]
+    if more bytes are needed: state = P(state)
+\end{verbatim}
+The pseudocode describes the byte interface, not a required buffering strategy; an implementation may absorb incrementally. The output length is in bytes and the default digest in this paper is 32 bytes.
+
+\subsection{Known-answer vectors}
+The following vectors from the historical draft were reproduced for this manuscript using the optimized source in the supplied Krakken-Disk v17 archive, compiled with GCC using \texttt{-O2 -mavx2 -pthread}. Its SHA-256 is
+\begin{quote}\small\ttfamily
+abc8a79090897c26794dc0fb8c2cea21f70af16dff81b64b5691534e9012c917
+\end{quote} This is a five-case implementation check, not a new scalar-source audit. Each row contains the complete 32-byte digest.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Eight-round Krakken, 256-bit output, byte messages.}\label{tab:kat}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l@{}}\toprule
+Input & Digest (hex)\\\midrule
+Empty & \texttt{e1c646acd24c1211dc58f38fe7cb95ec9ca41b7c57cff233e6faf1fac8b2e0dd}\\
+\texttt{abc} & \texttt{5062b998511e180f476907438a27183ffcd657031d141b3659f9f32611d9fe7c}\\
+159 zero bytes & \texttt{6a7449835760839e3d2d629fc839eae6376348c8339fd0f34b8c75264083bc93}\\
+160 zero bytes & \texttt{2d87727b66f7d07827cb1ca1a705da694361b935bfb41b3a6b78cec93a837e13}\\
+320 zero bytes & \texttt{290f56f6f29cb0faf5969404fab2290edb9aa01fd2d4acfcd00b29cf1c4da5ec}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Research ledger locator and assurance classes}\label{app:ledger}
+This locator is an index to the primary records, not a replacement for their full proofs or archives. All eighteen supplied ledgers were used. Later status entries supersede older open-campaign checkpoints; old weaker theorems remain valid within their scopes. The main text uses the following assurance distinctions: analytic deduction, exact finite computational certificate, solver/model exclusion, empirical/statistical observation, conditional ideal-model statement, and provenance or replay check. Each entails different verification obligations.
+\footnotesize
+\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.03}
+\begin{longtable}{@{}p{0.75cm}p{7.3cm}p{6.65cm}@{}}
+\caption{Primary ledger contributions and interpretation.}\\
+\toprule
+No. & Main contribution & Scope / limitation\\\midrule\endfirsthead
+\toprule No. & Main contribution & Scope / limitation\\\midrule\endhead
+01 & Local serial Chi spectra, first-block five-call minimum, sparse-mask correlations, activity fibers, structural integrals and symmetry. & Exact analytic/finite statements on specified checkpoint or attack classes; full-depth hull remains open.\\
+02 & Completed $[2,1]$ records; full-round restricted probability, ANF and integral results; finite H159 DDT censuses. & Later record reconciliations close historical pending cases. Degree and projected DDT results are not attack-work bounds.\\
+03 & Dependence-safe two-round target bounds and ten-dimensional Fourier corollary; H159 R1 digest balance. & Specific target and input distributions; no arbitrary full-depth endpoint theorem.\\
+04 & Million-message affine census, truncated collision replays, population collision experiment. & Exact injectivity on finite family; statistical ceiling elsewhere.\\
+05 & Bijectivity/inverse, sponge ideal-model analysis, all single-bit directions low-order tests. & Uniform full inputs alone are trivial; no literal fixed-permutation randomness certification.\\
+06 & NIST STS 188/188; tested 125 MB and replay provenance. & Statistical experiment record, not NIST certification.\\
+07 & Cumulative activity composition and abstract boundary sequences. & Superseded floors reconciled with Research 11--12; abstract admissibility is not an attainable trail.\\
+08 & Dependence-safe single-cut bounds, first-Chi coordinate ranks, restricted full-round probability and conditional-family results. & Local/cut probabilities not products over actual dependent rounds.\\
+09 & Consolidation of original supporting documents and proof/experiment provenance. & No new theorem ID; earlier campaign statuses reconciled.\\
+10 & Atlas one-round differential autocorrelations, period spaces, joint Fourier bounds and replay checks. & Reduced-round observables, specified restrictions and independent implementation audits.\\
+11 & Integral, rebound and RX positives; complete H159 $[6,1]$ exclusion and all-21-family continuation. & Current H159 floors 20 and 22 conditional; partial R3/R4 is not a practical attack.\\
+12 & XRBD structures, conditional activity and Pressure compatibility; exact $2^{-35}$ minimum-activity population. & Special unrestricted 51-call floor does not replace global floors.\\
+13 & H159 exchange squares, Yoyo and exact R2 rotational/DDT test; rebound-model audit. & Strongest confirmed complete fixed-schedule reduced-round distinguisher; unrestricted R2 inputs.\\
+14 & Uniform-H159 bounds, fixed-difference populations, split ranks, adaptive selection, counter-hunter record. & Population confidence, finite witnesses and operator-reported checkpoint distinguished.\\
+15 & Four-wise-independent population ceilings, all-direction derivative exclusions and exact finite-family results. & Entropy floors not collision/preimage work factors.\\
+16 & Exact degree 1443, 1936 exact coordinates, inverse bounds 573--882, higher-order and cumulative degree certificates. & Individual indexed round distinct from cumulative eight-round degree.\\
+17 & Twelve-stage ideal-permutation comparative study, final audit and depth frontier. & No significant fixed-production R8 deviation in investigated tests; no global indistinguishability.\\
+18 & Eleven-iteration source-only analysis, independent degree corroboration and repeated sponge theorems. & AI-assisted derivation and replay; no external human review or concrete security theorem.\\
+\bottomrule
+\end{longtable}
+\normalsize
+\renewcommand{\arraystretch}{1.15}
+\clearpage
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\bibitem{sponge} G. Bertoni, J. Daemen, M. Peeters and G. Van Assche, \emph{On the Indifferentiability of the Sponge Construction}, EUROCRYPT 2008. \url{https://keccak.team/files/SpongeIndifferentiability.pdf}.
+\bibitem{whirlpool} P. S. L. M. Barreto and V. Rijmen, \emph{The Whirlpool Hashing Function}, NESSIE submission (2000, revised 2003).
+\bibitem{fips202} NIST, \emph{SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions}, FIPS PUB 202, 2015.
+\bibitem{sts} NIST, \emph{A Statistical Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications}, SP 800-22 Rev. 1a. \url{https://csrc.nist.gov/pubs/sp/800/22/r1/upd1/final}.
+\bibitem{r01} Krakken research program, \emph{Research 01: Security theorem program}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_01.md}.
+\bibitem{r02} Krakken research program, \emph{Research 02: Exact activity campaigns, restricted probability and degree theorems}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_02.md}.
+\bibitem{r03} Krakken research program, \emph{Research 03: Additional theorem notes and dependence-safe endpoint bounds}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_03.md}.
+\bibitem{r04} Krakken research program, \emph{Research 04: Collision experiments and bounds}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_04.md}.
+\bibitem{r05} Krakken research program, \emph{Research 05: Randomness assessment and limited certificates}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_05.md}.
+\bibitem{r06} Krakken research program, \emph{Research 06: NIST STS experiment record and provenance update}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_06.md}.
+\bibitem{r07} Krakken research program, \emph{Research 07: Certified activity-bound corollaries}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_07.md}.
+\bibitem{r08} Krakken research program, \emph{Research 08: Research record: cut bounds, coordinate ranks and complete-round estimates}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_08.md}.
+\bibitem{r09} Krakken research program, \emph{Research 09: Consolidation of supporting documents}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_09.md}.
+\bibitem{r10} Krakken research program, \emph{Research 10: Atlas review and one-round output theorems}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_10.md}.
+\bibitem{r11} Krakken research program, \emph{Research 11: Attack theorem ledger and completed activity campaigns}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_11.md}.
+\bibitem{r12} Krakken research program, \emph{Research 12: XRBD structure, conditional activity and Pressure compatibility}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_12.md}.
+\bibitem{r13} Krakken research program, \emph{Research 13: Exchange squares, Yoyo, rotational/DDT hybrids and rebound audit}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_13.md}.
+\bibitem{r14} Krakken research program, \emph{Research 14: Eight-round probability bounds}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_14.md}.
+\bibitem{r15} Krakken research program, \emph{Research 15: Compact probability certificates and all-direction derivative bounds}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_15.md}.
+\bibitem{r16} Krakken research program, \emph{Research 16: Differential packing, higher-order exclusions and exact degree theorems}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_16.md}.
+\bibitem{r17} Krakken research program, \emph{Research 17: Ideal-permutation comparative study (KIPCS)}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_17.md}.
+\bibitem{r18} Krakken research program, \emph{Research 18: Source-only scalar permutation analysis, iterations 1--11}, cumulative ledger, November 2026. \texttt{KRAKKEN\_RESEARCH\_18.md}.
+\end{thebibliography}
+\end{document}

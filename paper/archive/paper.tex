@@ -1,0 +1,642 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\geometry{margin=2.5cm}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,citecolor=green!50!black,
+  urlcolor=blue!70!black,
+  pdftitle={Provable Differential and Linear Bounds for a Butterfly-Diffusion Permutation: The XRBD Layer and Krakken-2048},
+  pdfauthor={Jean-Francois Lachance-Caumartin}}
+
+\newcommand{\RotL}{\mathsf{RotL}}
+\newcommand{\KXOR}{\oplus}
+\newcommand{\kstate}{\mathbf{S}}
+\newcommand{\sbx}{S-box}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{remark}{Remark}
+
+\title{\textbf{Provable Differential and Linear Bounds for a Butterfly-Diffusion
+Permutation:\\ The XRBD Layer and Krakken-2048}}
+\author{Jean-Fran\c{c}ois Lachance-Caumartin\\[0.3em]
+        \small ORCID: 0009-0005-6377-1675}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We introduce the XOR-Rotation Butterfly Diffusion (XRBD) layer, a bijective
+diffusion primitive for wide-state permutations, and prove tight active-S-box
+bounds for Krakken-2048, the $2048$-bit permutation that uses it. The base
+design without XRBD was described in an earlier preprint~\cite{krakken-orig};
+the present work adds the XRBD layer and, crucially, replaces the earlier
+empirical security estimates with proofs. Using an exact byte-lane
+Mixed-Integer Linear Programming (MILP) model solved to a closed optimality
+gap, we prove a minimum of $\mathbf{229}$ active S-boxes over the eight-round
+permutation, for \emph{both} differential and linear trails, bounding any single
+characteristic by $2^{-1374}$. The bound is established directly at every round
+from one to eight (values $5,37,69,101,133,165,197,229$), not extrapolated. We
+isolate the contribution of the XRBD layer by solving the model with and without
+it: the SPN core alone admits a cheap lane-aligned trail ($27$ active S-boxes at
+two rounds), which XRBD provably destroys, raising the count to $37$ at two
+rounds and $69$ at three, with the margin growing per round. We also verify, by
+complete enumeration on the constants as implemented, the foundational properties
+the bounds rely on: the maximal MDS branch number ($9$), the S-box differential
+uniformity and linear bias ($\mathrm{DP}=\mathrm{corr}^2=2^{-6}$), and the
+bijectivity of all permutation layers. We reproduce, for completeness, the
+bijectivity and optimal-depth proofs for XRBD. We are explicit about scope: the
+bounds concern single characteristics; the linear bound coincides with the
+differential one by wide-trail symmetry rather than via an independent bit-level
+model; and a division-property analysis and external cryptanalysis remain open.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The wide-trail strategy~\cite{daemen2002,Whirlpool} bounds the probability of any
+single differential or linear characteristic of an SPN by counting the minimum
+number of S-boxes the characteristic must activate. A diffusion layer added to
+such a design is cryptographically useful only if it does not lower---and ideally
+raises---that count. The base permutation Krakken-2048, an SPN-ARX hybrid \emph{without} a butterfly
+diffusion layer, was described in an earlier preprint~\cite{krakken-orig}, whose
+provable differential resistance was weak: its SPN core admits a cheap
+lane-aligned characteristic. In this paper we introduce the XOR-Rotation
+Butterfly Diffusion (XRBD) layer---a bijective $\lceil\log_2 n\rceil$-stage
+butterfly network for wide states---and prove that adding it raises the
+permutation's active-S-box bound dramatically, while retaining the wide-trail
+guarantees of the SPN core.
+
+\paragraph{Contributions.}
+We introduce the XRBD layer and prove it is a bijection with optimal mixing
+depth (Section~\ref{sec:xrbd}). We then construct an exact byte-lane MILP model
+of the complete round function and solve it to a \emph{closed} branch-and-bound
+optimality gap, so each reported count is a proof of a lower bound rather than a
+heuristic estimate or the output of a time-limited search. Our results are:
+\begin{enumerate}\itemsep3pt
+  \item \textbf{A proven eight-round bound.} The minimum number of active
+        S-boxes over the eight-round permutation is $229$, for both differential
+        and linear trails, giving a bound of $2^{-1374}$ on any single
+        characteristic. Every per-round value from one to eight is proven
+        directly (Table~\ref{tab:bounds}).
+  \item \textbf{Isolation of the XRBD contribution.} Solving the model with and
+        without XRBD shows that XRBD strictly increases the active-S-box count,
+        by a margin that grows with depth ($+10$ at two rounds, $+14$ at three).
+        The SPN core alone admits a trail riding the MDS layer at its exact
+        branch number along a single byte-lane; XRBD's cross-word rotations
+        destroy it.
+  \item \textbf{Exhaustively verified foundations.} The MDS branch number ($9$),
+        the S-box differential and linear properties ($2^{-6}$ each), and the
+        bijectivity of the permutation layers are verified by complete
+        enumeration on the implemented constants.
+\end{enumerate}
+Reproducible provers, foundational proof scripts, a verified inverse permutation,
+and known-answer test vectors accompany this work. The empty-string digest
+($256$-bit output, rate $160$ bytes) is:
+\begin{center}
+\texttt{e1c646acd24c1211dc58f38fe7cb95ec}\\
+\texttt{9ca41b7c57cff233e6faf1fac8b2e0dd}
+\end{center}
+
+\paragraph{Relation to prior work.}
+The base permutation without XRBD is described in~\cite{krakken-orig}, which we
+cite for the underlying SPN-ARX components and recall only as needed
+(Section~\ref{sec:design}). The XRBD layer, its structural proofs
+(Section~\ref{sec:xrbd}), and all of the proven active-S-box bounds
+(Sections~\ref{sec:milp}--\ref{sec:foundations}) are contributions of the
+present work.
+
+\paragraph{What we do not claim.}
+The bounds concern single characteristics; differential clusters and linear hulls
+are not quantified (the $2^{-1374}$ margin makes them implausible but this is not
+proven). The linear bound coincides with the differential one by wide-trail
+symmetry rather than by an independent bit-level mask model. The ARX layer is
+modelled with addition as activity-spreading (carries ignored), keeping the
+counts sound lower bounds. Security of any mode built on the permutation, and
+side-channel resistance, are out of scope, as is independent external
+cryptanalysis, which we regard as the essential next step.
+
+\section{The XRBD layer}\label{sec:xrbd}
+
+XRBD operates on an $n$-word state ($n=32$ for Krakken-2048) as a butterfly
+(FFT-topology) network of bijective crossover steps. Its graph structure is
+classical; its cryptographic content is the crossover step below, whose
+bijectivity and optimal mixing depth we now establish.
+
+\begin{theorem}[Bijectivity of the XRBD crossover step]\label{thm:bij}
+Let the crossover at stage $k$ between words $x,y$ be
+$x' = x \KXOR y$, $y' = y \KXOR \RotL(x', r_k)$.
+This map is a bijection for any word length $w$ and any rotation $r_k\in\mathbb{Z}_w$.
+\end{theorem}
+\begin{proof}
+It suffices to exhibit a unique inverse. From the second equation
+$y = y' \KXOR \RotL(x', r_k)$; since $x'$ is an output, $\RotL(x',r_k)$ is
+determined, so $y$ is recovered uniquely. From the first equation
+$x = x' \KXOR y = x' \KXOR y' \KXOR \RotL(x', r_k)$, which is determined by the
+outputs. Hence the map is invertible, therefore bijective.
+\end{proof}
+
+\begin{theorem}[Optimal dependency expansion]\label{thm:opt}
+After $\log_2 n$ stages of $\mathrm{XRBD}_n$, every output word depends on every
+input word; and any diffusion network built from pairwise-mixing operations
+requires at least $\log_2 n$ stages to achieve such complete dependency. XRBD
+attains this lower bound.
+\end{theorem}
+\begin{proof}
+\emph{Completeness.} Let $x_i^{(k)}$ be word $i$ after stage $k$, with
+$x_i^{(-1)}=\kstate[i]$, and at stage $k$ (distance $\delta_k=2^k$),
+$x_i^{(k)} = x_i^{(k-1)} \KXOR x_{i\KXOR\delta_k}^{(k-1)}$ and
+$x_{i\KXOR\delta_k}^{(k)} = x_{i\KXOR\delta_k}^{(k-1)} \KXOR \RotL(x_i^{(k)},r_k)$,
+for indices whose $k$-th bit is $0$. We show by induction on $k$ that $x_j^{(k)}$
+depends on all inputs whose index agrees with $j$ on bit positions $>k$.
+\emph{Base ($k=0$):} stage $0$ mixes indices differing only in bit $0$, so
+$x_j^{(0)}$ depends on inputs agreeing with $j$ on bits $1,\dots,\log_2 n-1$.
+\emph{Step:} at stage $k$, $x_j^{(k)}$ combines $x_j^{(k-1)}$ and
+$x_{j\KXOR\delta_k}^{(k-1)}$; by hypothesis these depend on inputs agreeing with
+$j$ resp.\ $j\KXOR\delta_k$ on bits $\ge k$, and since $j,\,j\KXOR\delta_k$ differ
+only at bit $k$, the union covers all inputs agreeing with $j$ on bits $>k$.
+(For indices with bit $k$ equal to $1$, the update uses the second equation of the
+crossover step; both cases produce the same dependency union, since the second
+output depends on the first output $x_i^{(k)}$ which already incorporates both
+inputs $x_i^{(k-1)}$ and $x_{i\KXOR\delta_k}^{(k-1)}$.)
+After the final stage $k=\log_2 n-1$ the restriction is empty, so every output
+word depends on all $n$ inputs.
+\emph{Optimality.} Let $D(s)$ be the maximum number of inputs influencing any
+word after $s$ stages; $D(0)=1$. A pairwise operation unions two dependency sets,
+so $D(s)\le 2D(s-1)$, giving $D(s)\le 2^s$. Complete dependency needs $D(s)\ge n$,
+hence $2^s\ge n$, i.e.\ $s\ge\log_2 n$. XRBD reaches complete dependency in
+exactly $\log_2 n$ stages ($5$ for $n=32$), attaining the bound.
+\end{proof}
+
+\section{The Krakken-2048 round function (recap)}\label{sec:design}
+
+We recall only what the bound analysis needs; the full specification, including
+all constants of the base components, is in~\cite{krakken-orig}. The state is $2048$ bits as $32$
+lanes of $64$ bits, viewed as $8$ columns $\times\,4$ rows. One round applies, in
+order: \textsf{Theta} (column-parity mixing); \textsf{MDS}, a circulant
+$\mathrm{GF}(2^8)$ matrix with branch number $9$; \textsf{Rho} (lane rotations);
+\textsf{Pi} (lane permutation); \textsf{Chi}, the nonlinear layer applying the
+ABYSSAL $8$-bit \sbx{} (differential uniformity $4$, maximum squared correlation
+$2^{-6}$) with a cross-lane coupling; \textsf{XRBD} (Section~\ref{sec:xrbd});
+\textsf{Pressure}, a $64$-bit ARX intra-column step; \textsf{Iota}
+(SHAKE128-derived round constants); and \textsf{InkCloud} (a lane shuffle). The
+permutation iterates $R=8$ rounds.
+
+\section{Proven active-S-box bounds}\label{sec:milp}
+
+\paragraph{Model.}
+We encode trail propagation as a byte-lane MILP in the style introduced by Mouha
+et al.~\cite{mouha2011}: a binary variable marks each potentially active \sbx, the MDS layer is constrained so that the number of
+active input and output lanes in each row is either $0$ or at least the branch
+number $9$, and the rotation, permutation, butterfly, and ARX layers propagate
+activity exactly (the ARX additions are modelled as activity-spreading, ignoring
+carries, which keeps the resulting counts sound \emph{lower} bounds). Minimising
+the total number of active S-boxes subject to a nonzero input difference yields a
+provable lower bound on any single characteristic. We solve with the open-source
+solver SCIP~(version~9.1.0,~\cite{scip}) and report only instances whose branch-and-bound
+optimality gap is closed to \emph{exactly} $0.00\%$, as reported by the solver.
+Table~\ref{tab:scip} reports the solve statistics for all eight instances;
+every instance closed to a gap of exactly $0.00\%$.
+
+Table~\ref{tab:scip} reports the solve statistics for all eight instances.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+  \toprule
+  \textbf{Rounds} & \textbf{Min.\ S-boxes} & \textbf{Time (s)} & \textbf{Nodes} & \textbf{Gap} \\
+  \midrule
+  1 & 5   &    140.92 &   264 & 0.00\% \\
+  2 & 37  &    244.50 &   617 & 0.00\% \\
+  3 & 69  &    286.35 &   444 & 0.00\% \\
+  4 & 101 &    670.08 &  1101 & 0.00\% \\
+  5 & 133 &  1{,}596.72 &  1090 & 0.00\% \\
+  6 & 165 &  1{,}899.47 &  1267 & 0.00\% \\
+  7 & 197 &  5{,}031.85 &  3129 & 0.00\% \\
+  8 & \textbf{229} &  2{,}570.74 &  1746 & 0.00\% \\
+  \bottomrule
+\end{tabular}
+\caption{SCIP branch-and-bound solve statistics for all eight instances.
+Primal and dual bounds coincide in every case, confirming exact optimality.
+All instances were solved on a Dell Latitude~5400 (Intel Skylake, 16\,GB RAM).
+The non-monotone solve time (round~7 harder than round~8) is a normal
+MILP phenomenon: problem difficulty depends on the search tree structure,
+not solely on problem size.}
+\label{tab:scip}
+\end{table}
+
+Our model operates at the byte-lane level; bit-level MILP
+models~\cite{sun2014,sasaki2017} can capture additional structure but are not
+required for the lane-counting bounds established here.
+
+\paragraph{Isolating XRBD.}
+We solve two models: the SPN core
+($\textsf{Theta}\to\textsf{MDS}\to\textsf{Rho}\to\textsf{Pi}\to\textsf{Chi}$) and
+the complete round. The SPN core admits a two-round trail with only $27$ active
+S-boxes, which rides the MDS layer at its exact branch number along a single
+byte-lane. Inserting XRBD destroys this trail: the two-round minimum rises to
+$37$ and the three-round minimum from $55$ to $69$
+(Table~\ref{tab:xrbd_effect}). The margin grows with depth ($+10$ then $+14$),
+confirming that the butterfly's cross-word rotations couple the byte-lanes the
+SPN core leaves separable.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+  \toprule
+  \textbf{Rounds} & \textbf{SPN core} & \textbf{SPN core $+$ XRBD} & \textbf{Gain} \\
+  \midrule
+  1 & 5  & 5  & $+0$  \\
+  2 & 27 & 37 & $+10$ \\
+  3 & 55 & 69 & $+14$ \\
+  \bottomrule
+\end{tabular}
+\caption{Effect of the XRBD layer on the minimum active-\sbx{} count (proven,
+optimality gap closed). At one round the counts coincide, since the S-boxes are
+counted at the Chi input, before XRBD acts; from two rounds on, XRBD strictly
+increases the count, by a margin that grows with depth.}
+\label{tab:xrbd_effect}
+\end{table}
+
+\paragraph{Bounds for the complete permutation.}
+Carried to the full permutation, the minimum active-\sbx{} count is established
+directly at every round (Table~\ref{tab:bounds}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+  \toprule
+  \textbf{Rounds} & \textbf{Min.\ active S-boxes} & \textbf{DP / corr$^2$ bound} \\
+  \midrule
+  1 & 5   & $2^{-30}$   \\
+  2 & 37  & $2^{-222}$  \\
+  3 & 69  & $2^{-414}$  \\
+  4 & 101 & $2^{-606}$  \\
+  5 & 133 & $2^{-798}$  \\
+  6 & 165 & $2^{-990}$  \\
+  7 & 197 & $2^{-1182}$ \\
+  8 & \textbf{229} & $\mathbf{2^{-1374}}$ \\
+  \bottomrule
+\end{tabular}
+\caption{Proven minimum active-\sbx{} counts for the complete round function
+(MILP, optimality gap closed), established directly at every round. The
+differential and linear counts coincide at every round
+(Section~\ref{sec:linear}); the DP/corr$^2$ column is $(2^{-6})^{\text{count}}$.}
+\label{tab:bounds}
+\end{table}
+
+\paragraph{Main result.}
+The eight-round minimum is $229$ active S-boxes, proven directly (not
+extrapolated). Hence no eight-round differential characteristic has probability
+above $2^{-1374}$. From two rounds onward each added round contributes exactly
+$32$ active S-boxes; we record this regularity but do not depend on it, since the
+eight-round value is itself proven.
+
+\section{Linear cryptanalysis}\label{sec:linear}
+
+At the byte-lane activity level the linear-trail model is the transpose of the
+differential model. The MDS branch number is invariant under transposition, and
+the remaining layers propagate activity identically in both directions, so the
+minimum number of linearly-active S-boxes equals the differential count at every
+round. With the S-box maximum squared correlation $2^{-6}$
+(Section~\ref{sec:foundations}), the eight-round bound on any single linear
+characteristic is likewise $2^{-1374}$. We present this as a wide-trail
+coincidence: the linear bound shares the structure of the differential model
+rather than being derived from an independent bit-level mask analysis.
+
+\section{Exhaustively verified foundations}\label{sec:foundations}
+
+The bounds rest on three properties, each verified by complete enumeration on the
+implemented constants.
+\begin{itemize}\itemsep2pt
+  \item \textbf{MDS branch number $9$.} All $12{,}869$ square submatrices of the
+        circulant matrix are nonsingular over $\mathrm{GF}(2^8)$ (reduction
+        polynomial $\mathtt{0x11D}$), equivalent to branch number $9$.
+  \item \textbf{S-box.} The ABYSSAL \sbx{} is a bijection with differential
+        uniformity $4$ ($\mathrm{DP}=2^{-6}$) and maximum linear bias $16$
+        (maximum squared correlation $2^{-6}$), confirmed by the full $256\times
+        256$ DDT and LAT.
+  \item \textbf{Permutation layers.} The \textsf{Pi} and \textsf{InkCloud} word
+        permutations are bijections (the InkCloud multiplier $7$ is invertible
+        modulo $32$, inverse $23$). A full inverse permutation has been
+        implemented and verified to round-trip with the forward permutation at
+        all round counts.
+\end{itemize}
+
+\section{Empirical distinguisher battery}\label{sec:empirical}
+
+Independently of the proven bounds, the permutation was tested against standard
+distinguishers over $10^6$ independent trials per test unless otherwise noted;
+all results below are \emph{empirical} (they exclude a detectable distinguisher
+at the sampled scale) and corroborate but do not extend the MILP bounds above.
+
+\textbf{Avalanche.} A single input-bit flip changes a mean of $0.500 \pm 0.001$
+of the output bits from round~$1$ onward (ideal: $0.5$; measured over $10^6$
+random states and bit positions). Full 2048-bit diffusion is achieved by
+round~$1$.
+
+\textbf{Rotational symmetry.} Comparing $P(\mathrm{rotate}(X, k))$ with
+$\mathrm{rotate}(P(X), k)$ gives mean Hamming distance $\approx 1024$ bits at
+all tested rotation offsets $k \in \{1, \ldots, 2047\}$ and all round counts
+($10^4$ trials per offset). No rotational relation was detected.
+
+\textbf{Integral / cube.} A saturated input byte (all 256 values) produces no
+balanced output coordinate at round~$1$ or beyond (XOR sum nonzero in all $256$
+output bytes, verified exhaustively). A cube-sum test with dimension~$12$
+($2^{12}$ inputs, $500$ random cube positions) shows the zero-sum property
+vanishing by round~$2$; no cube sum was zero at round~$3$ or beyond
+($p < 0.01$ false-positive threshold).
+
+\textbf{Zero-sum.} Neither a forward zero-sum nor a two-sided zero-sum
+distinguisher (the latter using the verified inverse permutation) was found over
+$10^5$ trials against the full permutation.
+
+\textbf{Algebraic degree.} The exact algebraic degree over sampled variable sets
+of size $\le 20$ reaches near-maximal value by round~$2$, consistent with the
+degree saturation analysis of~\cite{krakken-orig}.
+
+\section{Open problems}\label{sec:open}
+
+The following remain open and would strengthen or independently confirm the
+analysis: an independent bit-level linear model (rather than the transpose
+coincidence); a carry-aware ARX model and a division-property (MILP) degree and
+integral analysis; differential-cluster and linear-hull estimates; security
+analysis of sponge and authenticated-encryption modes built on the permutation;
+and, most importantly, independent external cryptanalysis. We provide the
+differential and linear MILP provers, the foundational proof scripts, the
+verified inverse permutation, and known-answer test vectors to support such
+analysis.
+
+\section{Conclusion}\label{sec:conclusion}
+
+We have proven, via exact gap-closed MILP, that the eight-round Krakken-2048
+permutation has at least $229$ active S-boxes against both differential and
+linear single-characteristic cryptanalysis, bounding any such characteristic by
+$2^{-1374}$, and we have isolated the XRBD layer as the source of the improvement
+over the SPN core. The bounds are proven rather than estimated, the underlying
+constants are verified by enumeration, and the scope of what is and is not
+established is stated explicitly. The design now warrants independent
+cryptanalysis, for which complete reproducible artifacts are provided.
+
+\begin{thebibliography}{9}
+
+\bibitem{scip}
+G.~Gamrath, D.~Anderson, K.~Bestuzheva, W.-J.~van~den~Heuvel, M.~Hojny,
+T.~Koch, P.~Maher, M.~Miltenberger, E.~Muller, M.~Pfetsch, F.~Puchert,
+D.~Rehfeldt, F.~Schl\"osser, C.~Serrano, Y.~Shinano, C.~Tawfik,
+S.~Vigerske, F.~Wegscheider, D.~Weninger, J.~Witzig,
+\textit{The SCIP Optimization Suite~9.1}, ZIB-Report 24-01, 2024.
+\url{https://www.scipopt.org}
+
+\bibitem{krakken-orig}
+J.-F. Lachance-Caumartin,
+\textit{Krakken-2048 Abyssal: An SPN-ARX Hybrid Permutation and the Case for
+Algebraic Structure Disruption}, Figshare preprint, May~2026.
+\url{https://doi.org/10.6084/m9.figshare.32527359}
+
+\bibitem{mouha2011}
+N.~Mouha, Q.~Wang, D.~Gu, B.~Preneel,
+\textit{Differential and Linear Cryptanalysis Using Mixed-Integer Linear
+Programming}, in: Inscrypt 2011, LNCS, vol.~7537, pp.~57--76, Springer, 2012.
+\url{https://doi.org/10.1007/978-3-642-34704-7_5}
+
+\bibitem{sun2014}
+S.~Sun, L.~Hu, P.~Wang, K.~Qiao, X.~Ma, L.~Song,
+\textit{Automatic Security Evaluation and (Related-key) Differential
+Characteristic Search: Application to SIMON, PRESENT, LBlock, DES(L) and Other
+Bit-oriented Block Ciphers}, in: ASIACRYPT 2014, LNCS, pp.~158--178, Springer, 2014.
+
+\bibitem{sasaki2017}
+Y.~Sasaki, Y.~Todo,
+\textit{New Algorithm for Modeling S-box in MILP Based Differential and Division
+Trail Search}, in: SecITC 2017, LNCS, vol.~10543, pp.~150--165, Springer, 2017.
+\url{https://doi.org/10.1007/978-3-319-69284-5_11}
+
+\bibitem{daemen2002}
+J.~Daemen, V.~Rijmen,
+\textit{The Design of Rijndael: AES --- The Advanced Encryption Standard},
+Springer, 2002.
+
+\bibitem{Whirlpool}
+P.~S.~L.~M.~Barreto, V.~Rijmen,
+\textit{The Whirlpool Hashing Function}, NESSIE submission, 2000 (revised 2003).
+
+\bibitem{nistshake}
+NIST, \textit{SHA-3 Standard: Permutation-Based Hash and Extendable-Output
+Functions}, FIPS PUB~202, 2015.
+
+\end{thebibliography}
+
+
+\appendix
+
+\section{Complete Specification}\label{app:spec}
+
+This appendix gives a self-contained specification of the eight-round
+Krakken-2048 permutation sufficient to implement and verify all results in
+this paper. All integer arithmetic is unsigned modulo $2^{64}$; all indices
+are zero-based.
+
+\subsection*{A.1\quad State representation}
+
+The state is an array $\mathbf{S}[0\ldots31]$ of $64$-bit words ($2048$ bits
+total), logically arranged as an $8\times4$ matrix: column $c$ occupies words
+$\mathbf{S}[4c], \mathbf{S}[4c+1], \mathbf{S}[4c+2], \mathbf{S}[4c+3]$ for
+$c\in\{0,\ldots,7\}$.
+
+\subsection*{A.2\quad Abyssal S-box}
+
+The \textsc{Abyssal} S-box $\mathcal{S}:\{0,\ldots,255\}\to\{0,\ldots,255\}$
+is defined by $\mathcal{S}(x)=A\cdot\mathrm{inv}(x)\oplus c$ where
+$\mathrm{inv}(x)$ is multiplicative inversion in
+$\mathrm{GF}(2^8)/\langle x^8+x^4+x^3+x^2+1\rangle$ (polynomial
+\texttt{0x11D}), $A$ is the $8\times8$ circulant matrix with seed byte
+\texttt{0x13}, and $c=\texttt{0xA5}$. The lookup table is given in
+Table~\ref{tab:sbox}.
+
+\begin{table}[h]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cccccccccccccccc}
+ & \texttt{0} & \texttt{1} & \texttt{2} & \texttt{3} & \texttt{4} & \texttt{5}
+ & \texttt{6} & \texttt{7} & \texttt{8} & \texttt{9} & \texttt{A} & \texttt{B}
+ & \texttt{C} & \texttt{D} & \texttt{E} & \texttt{F} \\
+\hline
+\texttt{0x} & A5&B6&DE&F7&18&37&8C&C1&89&DA&1E&85&31&F0&97&77 \\
+\texttt{1x} & 41&14&E8&C8&8A&04&B5&69&1D&2B&0F&2C&4E&19&CC&79 \\
+\texttt{2x} & D7&4D&7D&43&03&3A&13&92&32&D9&75&DF&AD&81&C3&F1 \\
+\texttt{3x} & F9&A7&E2&35&02&DD&61&A2&50&E1&09&C5&E3&71&CB&99 \\
+\texttt{4x} & 9C&B1&23&86&3B&93&24&E9&F6&B4&6A&66&FE&7A&3E&28 \\
+\texttt{5x} & 6E&F2&9B&F8&3F&2A&98&10&A1&FB&45&36&64&57&8F&72 \\
+\texttt{6x} & 8B&29&56&FD&F4&A4&ED&A6&76&EB&6B&4A&C7&5E&26&D0 \\
+\texttt{7x} & 5F&CA&87&52&01&16&67&B9&74&4B&CF&D2&60&2F&49&6F \\
+\texttt{8x} & 39&1C&5D&53&E6&3C&C6&7F&EA&E5&BE&00&65&88&83&E4 \\
+\texttt{9x} & 0C&38&2D&80&B0&AB&44&84&08&0D&B8&51&9A&2E&91&68 \\
+\texttt{Ax} & 40&0A&FC&82&BA&CE&0B&FA&1A&5B&62&22&C9&3D&8D&06 \\
+\texttt{Bx} & 55&D5&78&AE&27&9D&9E&AF&B7&4F&DC&9F&42&A3&BC&15 \\
+\texttt{Cx} & B2&DB&11&A9&5C&E7&7B&EF&FF&C2&25&EE&73&F5&D6&48 \\
+\texttt{Dx} & 4C&21&70&D1&30&54&A0&B3&94&07&58&AA&96&1B&1F&0E \\
+\texttt{Ex} & D8&17&E0&BB&46&6C&AC&A8&05&7E&8E&33&C4&D4&59&BD \\
+\texttt{Fx} & BF&F3&20&34&90&CD&EC&63&47&95&12&6D&D3&5A&C0&7C \\
+\end{tabular}
+\caption{Abyssal S-box (hexadecimal; row = high nibble, column = low nibble).
+Properties: nonlinearity $112$, differential uniformity $4$, algebraic
+degree $7$, zero fixed points.}
+\label{tab:sbox}
+\end{table}
+
+\subsection*{A.3\quad Round function steps}
+
+One round applies the following eight steps in order.
+
+\medskip\noindent
+\textbf{Theta.} For each column $c$, compute parity
+$P_c = \mathbf{S}[4c]\oplus\mathbf{S}[4c+1]\oplus\mathbf{S}[4c+2]\oplus\mathbf{S}[4c+3]$,
+then for each row $r\in\{0,1,2,3\}$:
+\[
+  \mathbf{S}[4c+r] \;\mathrel{\oplus}=\;
+  \mathrm{rotr}(P_{(c+7)\bmod 8},\,1)\;\oplus\; P_{(c+1)\bmod 8}.
+\]
+
+\medskip\noindent
+\textbf{Tentacle (MDS).} For each row $r$, let $v_c = \mathbf{S}[4c+r]$.
+Each word is treated as $8$ bytes; multiplication is in
+$\mathrm{GF}(2^8)/\langle\texttt{0x11D}\rangle$. The output is
+\[
+  w_c = \bigoplus_{i=0}^{7} \mathrm{GF\_mul}\!\left(v_{(c+i)\bmod 8},\; K_i\right),
+  \qquad K = [01,01,04,01,08,05,02,09]_{\mathrm{hex}}.
+\]
+This circulant matrix is the Whirlpool MDS matrix~\cite{Whirlpool} and has
+branch number $9$.
+
+\medskip\noindent
+\textbf{Rho.} Each word $\mathbf{S}[i]$ is rotated left by $\rho_i$ bits:
+\[
+  \rho = [32,1,62,28,36,44,15,61,\;6,19,24,55,3,10,43,17,\;
+          25,39,41,59,47,8,56,14,\;18,35,21,33,2,49,22,51].
+\]
+
+\medskip\noindent
+\textbf{Pi.} Words are permuted: word at position $(x, r)$
+(i.e.\ index $4x+r$) moves to column $(x+3r)\bmod 8$, row $r$ unchanged.
+
+\medskip\noindent
+\textbf{Chi.} For each row $r$ and each pair $p\in\{0,1,2,3\}$, let
+$a=\mathbf{S}[8p+r]$, $b=\mathbf{S}[8p+4+r]$:
+\[
+  a' = \mathcal{S}(a\oplus\mathrm{rotl}(b,32)),\qquad
+  b' = \mathcal{S}(b\oplus\mathrm{rotl}(a',32)).
+\]
+
+\medskip\noindent
+\textbf{XRBD.} Five stages $k=0,\ldots,4$ with distances
+$\delta_k=2^k$ and rotation constants
+$[r_0,r_1,r_2,r_3,r_4]=[13,23,37,41,53]$.
+At stage $k$, for each index $i$ with bit $k$ equal to $0$:
+\[
+  x' = \mathbf{S}[i]\oplus\mathbf{S}[i\oplus\delta_k],\qquad
+  y' = \mathbf{S}[i\oplus\delta_k]\oplus\mathrm{rotl}(x',r_k),\qquad
+  \mathbf{S}[i]\leftarrow x',\quad \mathbf{S}[i\oplus\delta_k]\leftarrow y'.
+\]
+
+\medskip\noindent
+\textbf{Pressure.} For each column $c$, let
+$(a,b,d_c,d)=(\mathbf{S}[4c],\mathbf{S}[4c+1],\mathbf{S}[4c+2],\mathbf{S}[4c+3])$
+(additions modulo $2^{64}$):
+\begin{align*}
+  a &\mathrel{+}= d_c \oplus (d_c \gg 17), &
+  b &\mathrel{+}= d   \oplus (d   \gg 17), \\
+  d_c &\mathrel{+}= a \oplus (a \ll 31), &
+  d   &\mathrel{+}= b \oplus (b \ll 31).
+\end{align*}
+Store $\mathbf{S}[4c]\leftarrow a$, $\mathbf{S}[4c+1]\leftarrow\mathrm{rotl}(b,7)$,
+$\mathbf{S}[4c+2]\leftarrow d_c$, $\mathbf{S}[4c+3]\leftarrow\mathrm{rotl}(d,19)$.
+
+\medskip\noindent
+\textbf{Iota.} XOR round constants: $\mathbf{S}[i]\mathrel{\oplus}=\mathrm{RC}[r][i]$
+for $i\in\{0,\ldots,31\}$, where $\mathrm{RC}[r]$ is the $r$-th row of the
+$8\times32$ constant table. Constants are derived by squeezing SHAKE-128
+on the UTF-8 string \texttt{"Krakken-2048 Abyssal v1 - Primary "}\ and
+decoding the output as $256$ little-endian $64$-bit integers; any zero value
+is replaced by \texttt{0xDEADBEEFCAFEBABE}.
+
+\medskip\noindent
+\textbf{InkCloud.} Each word $\mathbf{S}[i]$ is first rotated left by $11$
+bits, then scattered: $\mathrm{dest}[(7i)\bmod 32]\leftarrow\mathrm{src}[i]$
+for all $i\in\{0,\ldots,31\}$. The multiplier $7$ is invertible modulo $32$
+(inverse $23$), so this is a bijection on the word indices.
+
+\subsection*{A.4\quad Sponge parameters and padding}
+
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+State width & $2048$ bits ($256$ bytes) \\
+Rate        & $160$ bytes ($1280$ bits) \\
+Capacity    & $96$ bytes ($768$ bits) \\
+Rounds      & $8$ \\
+Padding     & Keccak multi-rate: $\texttt{0x06}$ at position $|m|\bmod 160$,
+              $\texttt{0x80}$ at byte $159$ \\
+            & (merged as $\texttt{0x86}$ when the message fills the final
+              block exactly) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{A.5\quad Known-answer test vectors}
+
+All vectors use a $256$-bit ($32$-byte) output digest computed by the scalar
+reference implementation (\texttt{krakken\_hash\_scalar}), rate $160$ bytes,
+$8$ rounds.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{lp{8.5cm}}
+\toprule
+\textbf{Input} & \textbf{Digest (hex)} \\
+\midrule
+\texttt{""} (empty, 0 bytes) &
+\texttt{e1c646acd24c1211dc58f38fe7cb95ec}
+\texttt{9ca41b7c57cff233e6faf1fac8b2e0dd} \\[4pt]
+\texttt{"abc"} (3 bytes) &
+\texttt{5062b998511e180f476907438a27183f}
+\texttt{fcd657031d141b3659f9f32611d9fe7c} \\[4pt]
+\texttt{0x00}$\times 159$ (rate${-}1$ bytes) &
+\texttt{6a7449835760839e3d2d629fc839eae6}
+\texttt{376348c8339fd0f34b8c75264083bc93} \\[4pt]
+\texttt{0x00}$\times 160$ (one full rate block) &
+\texttt{2d87727b66f7d07827cb1ca1a705da69}
+\texttt{4361b935bfb41b3a6b78cec93a837e13} \\[4pt]
+\texttt{0x00}$\times 320$ (two full rate blocks) &
+\texttt{290f56f6f29cb0faf5969404fab2290e}
+\texttt{db9aa01fd2d4acfcd00b29cf1c4da5ec} \\
+\bottomrule
+\end{tabular}
+\caption{Known-answer test vectors for Krakken-2048 (8 rounds, scalar
+reference implementation, 256-bit output). The 159-byte vector exercises the
+merged padding byte \texttt{0x86}; the 160- and 320-byte vectors exercise
+exact and double rate-block boundaries.}
+\label{tab:kat}
+\end{table}
+
+\noindent The empty-string vector matches the value stated in
+Section~\ref{sec:intro} and serves as the primary interoperability check.
+All five vectors were verified to produce identical output from both the
+scalar reference implementation (\texttt{krakken\_hash\_scalar}) and the
+AVX2 implementation (\texttt{krakken\_hash\_avx2}), confirming bit-exact
+equivalence between the two code paths across all boundary conditions
+(short input, rate$-1$, exact rate multiples).
+
+\begin{remark}
+The empty-string digest in the earlier preprint~\cite{krakken-orig}
+(\texttt{0c513a0b\ldots}) differs from the value above because that
+version used $10$ rounds. All vectors in this paper correspond to the
+current $8$-round design with the XRBD layer.
+\end{remark}
+
+\end{document}

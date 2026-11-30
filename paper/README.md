@@ -1,0 +1,93 @@
+# Krakken-2048 research manuscript
+
+## Current manuscript — 29 November 2026
+
+**Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence**  
+*An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
+Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)
+
+- [Revised manuscript (LaTeX source)](Krakken-2048_revised.tex)
+- [Original source SHA-256 manifest](Krakken-2048_source_manifest.sha256)
+- [Primary research corpus and evidence index](../research/README.md)
+
+The revised manuscript consolidates Research 01–18, including the observed five-to-six-round depth separation, exact algebraic and activity certificates, ideal-permutation comparisons and open security questions. It is an experimental research manuscript, not independent peer review or a proof of concrete security. The eight-round research configuration is retained. The author's supplied LaTeX source is preserved byte-for-byte.
+
+The PDF copies are prepared separately and have not yet been committed to this directory.
+
+## Historical draft — superseded
+
+[Original historical paper (LaTeX source)](archive/paper.tex): *Provable Differential and Linear Bounds for a Butterfly-Diffusion Permutation: The XRBD Layer and Krakken-2048.*
+
+**Do not rely on the historical draft's withdrawn security claims.** The earlier 229-active-S-box claim, its associated `2^-1374` characteristic bound, the per-round arithmetic progression and the quantitative XRBD ablation claim are superseded by the revised manuscript. The historical source is preserved unchanged for provenance only.
+
+## Manuscript input provenance
+
+The supplied manifest uses the filenames of the author's local input files, including `(1)` suffixes. The repository uses normalized ledger filenames. The original manifest is preserved without editing.
+
+All 19 source fingerprints were verified: seventeen ledgers match the repository snapshot below, Research 06 matches its exact historical revision, and the historical paper matches the original `paper.tex` hash. The current Research 06 contains subsequent NIST reproduction/publication provenance updates; it is not replaced with the older version.
+
+| Input | Exact verified source |
+| --- | --- |
+| Research 01 | [KRAKKEN_RESEARCH_01.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_01.md) |
+| Research 02 | [KRAKKEN_RESEARCH_02.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_02.md) |
+| Research 03 | [KRAKKEN_RESEARCH_03.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_03.md) |
+| Research 04 | [KRAKKEN_RESEARCH_04.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_04.md) |
+| Research 05 | [KRAKKEN_RESEARCH_05.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_05.md) |
+| Research 06 | [KRAKKEN_RESEARCH_06.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/4c1bdf3405313c3848d98f36961e9aa8415870ea/research/KRAKKEN_RESEARCH_06.md) |
+| Research 07 | [KRAKKEN_RESEARCH_07.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_07.md) |
+| Research 08 | [KRAKKEN_RESEARCH_08.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_08.md) |
+| Research 09 | [KRAKKEN_RESEARCH_09.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_09.md) |
+| Research 10 | [KRAKKEN_RESEARCH_10.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_10.md) |
+| Research 11 | [KRAKKEN_RESEARCH_11.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_11.md) |
+| Research 12 | [KRAKKEN_RESEARCH_12.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_12.md) |
+| Research 13 | [KRAKKEN_RESEARCH_13.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_13.md) |
+| Research 14 | [KRAKKEN_RESEARCH_14.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_14.md) |
+| Research 15 | [KRAKKEN_RESEARCH_15.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_15.md) |
+| Research 16 | [KRAKKEN_RESEARCH_16.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_16.md) |
+| Research 17 | [KRAKKEN_RESEARCH_17.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_17.md) |
+| Research 18 | [KRAKKEN_RESEARCH_18.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/b9b8f993f80123813a72784b04dda02bf44f0d80/research/KRAKKEN_RESEARCH_18.md) |
+| Earlier draft | [archive/paper.tex](archive/paper.tex) |
+
+The current [Research 06](../research/KRAKKEN_RESEARCH_06.md) remains the authoritative updated ledger for NIST replay provenance. Its SHA-256 differs from the manuscript input snapshot; the historical link above resolves that difference.
+
+To independently reconstruct the input set and verify it, run the following from the repository root in Bash:
+
+```bash
+(
+  set -euo pipefail
+  dir=$(mktemp -d)
+  trap 'rm -rf -- "$dir"' EXIT
+  for n in {01..18}; do
+    ref=b9b8f993f80123813a72784b04dda02bf44f0d80
+    if [[ "$n" == 06 ]]; then
+      ref=4c1bdf3405313c3848d98f36961e9aa8415870ea
+    fi
+    git show "$ref:research/KRAKKEN_RESEARCH_${n}.md" > "$dir/KRAKKEN_RESEARCH_${n}(1).md"
+  done
+  cp paper/archive/paper.tex "$dir/paper.tex"
+  cp paper/Krakken-2048_source_manifest.sha256 "$dir/"
+  (cd "$dir" && sha256sum -c Krakken-2048_source_manifest.sha256)
+)
+```
+
+Use a full clone or fetch the referenced history first if using a shallow checkout.
+
+## Reproduction packages
+
+The evidence releases remain separate from the manuscript files:
+
+- [Evidence v1.0 — Research 01–16](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0)
+- [Evidence v2.0 — Research 17](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0)
+- [Evidence v3.0 — Research 18](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0)
+
+See [reproduction instructions](../docs/REPRODUCIBILITY.md) for source pins, archive hashes, extraction and verification. Source fingerprint verification establishes byte identity, not validity of every underlying cryptanalytic certificate.
+
+## Build the revised manuscript
+
+From this directory, with a suitable TeX Live installation:
+
+```sh
+latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revised.tex
+```
+
+The manuscript contains AI-assisted research and synthesis disclosures. Please cite the dated revised manuscript and exact ledger IDs when discussing the current results.
