@@ -46,6 +46,7 @@ Add `-DKRAKKEN_FORCE_AVX2_ONLY` to test the fallback path. The pinned research r
 The revised manuscript, **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence** (29 November 2026), consolidates the eighteen research ledgers, the construction specification, exact mathematical results, reduced-round cryptanalysis, ideal-reference comparisons and the remaining open questions. It supersedes the earlier XRBD draft's withdrawn security claims and retains the original eight-round research configuration.
 
 - [Research paper and source provenance](paper/README.md)
+- [Revised manuscript — PDF](paper/Krakken-2048_revised.pdf)
 - [Revised manuscript — LaTeX source](paper/Krakken-2048_revised.tex)
 - [Original source manifest and historical draft](paper/README.md#manuscript-input-provenance)
 

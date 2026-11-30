@@ -12,7 +12,9 @@ Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.
 
 The revised manuscript consolidates Research 01–18, including the observed five-to-six-round depth separation, exact algebraic and activity certificates, ideal-permutation comparisons and open security questions. It is an experimental research manuscript, not independent peer review or a proof of concrete security. The eight-round research configuration is retained. The author's supplied LaTeX source is preserved byte-for-byte.
 
-The PDF copies are prepared separately and have not yet been committed to this directory.
+- [Revised manuscript (PDF)](Krakken-2048_revised.pdf)
+- [Historical draft (PDF; superseded)](archive/paper.pdf)
+- [File SHA-256 checksums](SHA256SUMS)
 
 ## Historical draft — superseded
 
