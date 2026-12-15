@@ -36,13 +36,15 @@ Please specify rounds **and** exact beginning/end layer boundaries. A fixed diff
 
 ## Current status
 
-The eighteen [research ledgers](research/README.md) document multiple local and reduced-round distinguishers plus numerous restrictions on their investigated continuations. They do **not** certify 128-bit collision resistance, 256-bit preimage resistance, a global eight-round differential probability or general full-round indistinguishability.
+The nineteen [research ledgers](research/README.md) document multiple local and reduced-round distinguishers plus numerous restrictions on their investigated continuations. They do **not** certify 128-bit collision resistance, 256-bit preimage resistance, a global eight-round differential probability or general full-round indistinguishability.
 
 [Research 17](research/KRAKKEN_RESEARCH_17.md) (November 28, 2026) completes a twelve-iteration ideal-permutation comparative study. The original eight-round permutation behaved comparably to the ideal reference under the investigated observations, with no significant fixed-production R8 deviation identified. This is a scoped finding, not a proof of security or a reason to reduce the round count. The challenge remains open: independent attempts to falsify these results and develop new attacks are welcome.
 
 [Research 18](research/KRAKKEN_RESEARCH_18.md) adds source-based adversarial analysis, including exact structural and sponge-framing results and their limitations. It does not establish practical eight-round attacks or concrete production security. The known reduced-round attacks remain in scope for generalization.
 
 [Research 18](research/KRAKKEN_RESEARCH_18.md) adds source-based adversarial analysis, including exact structural and sponge-framing results and their limitations. It does not establish practical eight-round attacks or concrete production security. The known reduced-round attacks remain in scope for generalization.
+
+[Research 19](research/KRAKKEN_RESEARCH_19.md) records the completed twelve-iteration independent scalar research campaign (December 15, 2026), with 60 permanent findings, and a subsequent provisional comparison against Research 01–18. The comparison classifies 24 findings as new relative to the historical record, 12 as strengthened, 18 as complementary, four as rediscoveries, one as independent verification and one as an apparent discrepancy reconciled by aligning input domains. The counts are provisional: full historical line-by-line review and deeper artifact-level verification remain outstanding. No practical eight-round break or concrete security guarantee was established.
 
 ## Disclosure
 

@@ -54,9 +54,9 @@ sha256sum krakken.c krakken.h krakken_multi.c
 
 Compare against [README](../README.md). The default challenge hash output is **32 bytes**; `docs/REFERENCE.md` describes the interface; `docs/TEST_VECTORS.md` lists expected output.
 
-## The eighteen ledgers
+## The nineteen ledgers
 
-[research/README.md](../research/README.md) links the 18 published research files. Research 07, 08, and 11 include dated updates; Research 12 documents the XRBD/Pressure/H159 probability research and internal replays; Research 13 documents five attack-research bundles, including H159 exchange squares, Yoyo experiments, a constructed-input two-round rotational/DDT test, and a rebound-surrogate audit; [Research 14](../research/KRAKKEN_RESEARCH_14.md) covers eight-round probability estimates, finite-witness equations, digest separation ranks, quartets, adaptive parity selection, and a November 22 full-digest collision-hunter checkpoint. [Research 15](../research/KRAKKEN_RESEARCH_15.md) covers compact probability sampling and exact differential grids; [Research 16](../research/KRAKKEN_RESEARCH_16.md) extends the differential certificates and records exact individual-round and bounded cumulative/inverse algebraic degrees. Historical links, script names and campaign notes remain in the ledgers. A later completed result may supersede an older open work-in-progress entry; prefer the newest quantified statement.
+[research/README.md](../research/README.md) links the 19 published research files. Research 07, 08, and 11 include dated updates; Research 12 documents the XRBD/Pressure/H159 probability research and internal replays; Research 13 documents five attack-research bundles, including H159 exchange squares, Yoyo experiments, a constructed-input two-round rotational/DDT test, and a rebound-surrogate audit; [Research 14](../research/KRAKKEN_RESEARCH_14.md) covers eight-round probability estimates, finite-witness equations, digest separation ranks, quartets, adaptive parity selection, and a November 22 full-digest collision-hunter checkpoint. [Research 15](../research/KRAKKEN_RESEARCH_15.md) covers compact probability sampling and exact differential grids; [Research 16](../research/KRAKKEN_RESEARCH_16.md) extends the differential certificates and records exact individual-round and bounded cumulative/inverse algebraic degrees. Historical links, script names and campaign notes remain in the ledgers. A later completed result may supersede an older open work-in-progress entry; prefer the newest quantified statement.
 
 Research 12 references `reproduce/xrbd_studies_20261118/` (XRBD/Pressure archives, scripts, compiler logs, and replays) and `reproduce/probability_foundation_20261118/` (H159 21-family first-round probability/fiber verification). Research 13 references `reproduce/exchange_bundle_v5_20261118/`, a preservation/replay directory for five attack ZIPs, checksums, scripts, witnesses, and aggregate JSONL campaigns. Research 12's probability follow-up records `Pr[A1=5]=2^-35` for each fixed H159 difference under uniform 159-byte base messages, not a two- or eight-round endpoint-differential probability bound. Research 14 cites `reproduce/related_digest_14/`, `reproduce/nibble_prediction_14/`, `reproduce/split_bounds_14/`, `reproduce/quartet_probability_14/` and `reproduce/affine_selection_14/`. These directories were listed by the operator in the reproduction tree now distributed via the release. Historical links may still not resolve in the GitHub source browser; consult the extracted inventory. Research 14 §14.12 records **operator-reported** collision-hunter progress, not an independently reproduced audit. Its source paths point outside the reproduction tree to `/home/user/Downloads/khash_collision_hunter/`; inclusion of the live SQLite database, WAL and executable is not established and they have not been audited. The input sequence is consecutive counters, so independent-uniform-message statistical claims are inapplicable. Read the evidence class and reproduce claims independently where possible. A numerical theorem must not be interpreted more broadly than its quantified population.
 
@@ -102,6 +102,29 @@ tar --zstd -xf Krakken_reproduce3.tar.zst -C reproduce3/
 Inspect the inventory before extraction, compare the checksum with the pinned archive digest above, and verify the original source fingerprints. Inspect the scripts before running them in an appropriate isolated environment.
 
 The ledger specifies `python3 verify_iteration10.py` followed by `python3 verify_iteration11.py` from the source directory, using the pinned original scalar C/H, Python 3 and a compatible C compiler on a little-endian host. The first driver replays iterations 1–9; the second checks the repeated-absorption and extended-squeeze suite. Preserve the associated scripts and evidence. Inspect the published archive inventory before execution; the companion files have not been independently inspected or replayed here.
+
+## Research 19 — incremental evidence
+
+[Research 19](../research/KRAKKEN_RESEARCH_19.md) records the completed twelve-iteration independent scalar research campaign (December 15, 2026), with 60 permanent findings, and a subsequent provisional comparison against Research 01–18. The comparison classifies 24 findings as new relative to the historical record, 12 as strengthened, 18 as complementary, four as rediscoveries, one as independent verification and one as an apparent discrepancy reconciled by aligning input domains. The counts are provisional: full historical line-by-line review and deeper artifact-level verification remain outstanding. No practical eight-round break or concrete security guarantee was established.
+
+Research 19 companion evidence is available in the [Research Evidence v4.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0), published December 15, 2026: [archive (457,866 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst) and [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst.sha256). GitHub reports archive SHA-256 `d4c366f5bac14cb172460af56d92816d6458aec009a26de2538db1ba1de102d9`. The operator reports 304 archived files, 303/303 final-manifest entries and 2/2 source fingerprints verified. Release metadata and asset digests were checked; the downloaded archive and underlying certificates have not been independently replayed here. The release predates the comparative study and remains unchanged. See [reproduction instructions](#research-19--incremental-evidence).
+
+Ledger SHA-256 (as supplied): `1e5bee67a08039952808093d72a039ba16724902b7175dcd67f7239bc3db5555`.
+
+Download in a separate working directory, verify the external checksum against the published digest, and inspect the archive inventory before extraction. To resolve the ledger's relative evidence links in a local repository checkout, extract into `research/reproduce4/` (do not commit this directory). Otherwise extract into a fresh `reproduce4/` directory and locate the referenced files there.
+
+```sh
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst'
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst.sha256'
+sha256sum -c Krakken_reproduce4.tar.zst.sha256
+zstd -t Krakken_reproduce4.tar.zst
+tar --zstd -tf Krakken_reproduce4.tar.zst
+mkdir reproduce4
+tar --zstd -xf Krakken_reproduce4.tar.zst -C reproduce4/
+(cd reproduce4 && sha256sum -c SOURCE_MANIFEST.sha256 && sha256sum -c FINAL_MANIFEST.sha256)
+```
+
+Consult the extracted `REPRODUCIBILITY.md`, `THEOREM_INDEX.md` and `FINAL_MATHEMATICAL_ASSESSMENT.md`. Preserve the verified archive and inspect experimental programs before running them in a separate copy; historical reproduction scripts may overwrite evidence. The comparison itself did not replay the executable certificates.
 
 ## H159 21-family witnesses
 

@@ -84,6 +84,10 @@ The evidence releases remain separate from the manuscript files:
 
 See [reproduction instructions](../docs/REPRODUCIBILITY.md) for source pins, archive hashes, extraction and verification. Source fingerprint verification establishes byte identity, not validity of every underlying cryptanalytic certificate.
 
+## Subsequent research (December 15, 2026)
+
+[Research 19](../research/KRAKKEN_RESEARCH_19.md) and its [Research Evidence v4.0 archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0) were published after the November 29 manuscript. The new ledger records the independent campaign and provisional historical comparison. It is not part of the manuscript's pinned Research 01–18 input snapshot; the manuscript and its provenance remain unchanged.
+
 ## Build the revised manuscript
 
 From this directory, with a suitable TeX Live installation:

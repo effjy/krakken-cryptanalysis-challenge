@@ -1,6 +1,6 @@
 # Open cryptanalysis questions
 
-The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All eighteen ledgers are preserved at [research/](../research/README.md).
+The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All nineteen ledgers are preserved at [research/](../research/README.md).
 
 ## Full eight-round targets
 
@@ -37,6 +37,8 @@ The goal is to find **new** attacks or independently falsify published claims, n
 **10. Break a theorem, not just the cipher.** Find a counterexample to an asserted equality, scope, rank, probability or modeling soundness. Document the exact ledger section, source revision, and witness.
 
 **11. Find something we missed.** No existing research program enumerates all conceivable attacks.
+
+**Research 19 frontier.** [Research 19](../research/KRAKKEN_RESEARCH_19.md) adds the independent campaign and provisional historical comparison. Consult its archived `OPEN_PROBLEMS.md` for remaining mathematical and implementation questions. The new results do not settle concrete production security.
 
 ## Research reporting discipline
 
