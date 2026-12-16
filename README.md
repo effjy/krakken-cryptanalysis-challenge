@@ -65,7 +65,7 @@ The **second revised edition** of **Krakken-2048: Design, Algebraic Structure an
 
 - [Research paper and source provenance](paper/README.md)
 - **[Second revised edition — LaTeX source (Research 01–20)](paper/Krakken-2048_revision_2.tex)**
-- Second revised edition — compiled PDF prepared; repository upload pending.
+- **[Second revised edition — PDF on Figshare (DOI: 10.6084/m9.figshare.35349820)](https://doi.org/10.6084/m9.figshare.35349820)**
 - [First revised edition — PDF (29 November 2026; Research 01–18)](paper/Krakken-2048_revised.pdf)
 - [First revised edition — LaTeX source](paper/Krakken-2048_revised.tex)
 - [Original source manifest and historical draft](paper/README.md#manuscript-input-provenance)

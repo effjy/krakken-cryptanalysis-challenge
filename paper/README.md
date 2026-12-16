@@ -6,14 +6,17 @@
 *An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
 Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)
 
+- **[Second revised edition — PDF on Figshare](https://doi.org/10.6084/m9.figshare.35349820)** (Research 01–20; DOI: 10.6084/m9.figshare.35349820)
 - **[Second revised edition — LaTeX source](Krakken-2048_revision_2.tex)** (Research 01–20)
 - [Complete mathematical results](../KRAKKEN_MATHEMATICAL_RESULTS.md)
 - [Research ledgers and evidence](../research/README.md)
 - [Published file checksums](SHA256SUMS)
 
-The corrected second edition incorporates Research 19–20, the exact degree-1443 proof and comparison, strengthened certificates, the general H159 first-Chi ceiling `2^-30`, and direct links to all twenty ledgers. It preserves the original construction and distinguishes conditional ideal-model benchmarks from unproved concrete security. The author's corrected LaTeX source is preserved byte-for-byte. The compiled 22-page PDF is prepared but its repository upload is pending; the first revised edition's PDF below is not the second edition.
+The corrected second edition incorporates Research 19–20, the exact degree-1443 proof and comparison, strengthened certificates, the general H159 first-Chi ceiling `2^-30`, and direct links to all twenty ledgers. It preserves the original construction and distinguishes conditional ideal-model benchmarks from unproved concrete security. The author's corrected LaTeX source is preserved byte-for-byte. The author reports publication of the 22-page PDF 1.4 compatibility copy on Figshare. This copy changes PDF structure, not the manuscript's scientific content. The PDF is linked through its DOI; a local repository copy is not yet present. The first revised edition's PDF below is not the second edition.
 
-Expected SHA-256 of the author's corrected second-edition PDF (pending upload): `2e87d2d3fc9891dd2ff9b5f9cee154824ccd70c8b51d83b62f1f063f4d488172`.
+**Citation:** Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition).* Figshare. [10.6084/m9.figshare.35349820](https://doi.org/10.6084/m9.figshare.35349820).
+
+The local compatibility PDF supplied for the Figshare deposit, `Krakken-2048_revision_2_figshare.pdf`, has size 588,311 bytes and SHA-256 `f00751c71bc6e5ae4d6e761c9638b12f65d793d646dd038efe3eca301a4197a7`. The hosted copy has not been independently downloaded and rehashed here.
 
 To compile the second edition with a suitable TeX Live installation, run `latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revision_2.tex` from this directory. A locally compiled PDF can differ in metadata from the author's supplied PDF.
 
