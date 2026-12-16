@@ -54,9 +54,9 @@ sha256sum krakken.c krakken.h krakken_multi.c
 
 Compare against [README](../README.md). The default challenge hash output is **32 bytes**; `docs/REFERENCE.md` describes the interface; `docs/TEST_VECTORS.md` lists expected output.
 
-## The nineteen ledgers
+## The twenty ledgers
 
-[research/README.md](../research/README.md) links the 19 published research files. Research 07, 08, and 11 include dated updates; Research 12 documents the XRBD/Pressure/H159 probability research and internal replays; Research 13 documents five attack-research bundles, including H159 exchange squares, Yoyo experiments, a constructed-input two-round rotational/DDT test, and a rebound-surrogate audit; [Research 14](../research/KRAKKEN_RESEARCH_14.md) covers eight-round probability estimates, finite-witness equations, digest separation ranks, quartets, adaptive parity selection, and a November 22 full-digest collision-hunter checkpoint. [Research 15](../research/KRAKKEN_RESEARCH_15.md) covers compact probability sampling and exact differential grids; [Research 16](../research/KRAKKEN_RESEARCH_16.md) extends the differential certificates and records exact individual-round and bounded cumulative/inverse algebraic degrees. Historical links, script names and campaign notes remain in the ledgers. A later completed result may supersede an older open work-in-progress entry; prefer the newest quantified statement.
+[research/README.md](../research/README.md) links the 20 published research files. Research 07, 08, and 11 include dated updates; Research 12 documents the XRBD/Pressure/H159 probability research and internal replays; Research 13 documents five attack-research bundles, including H159 exchange squares, Yoyo experiments, a constructed-input two-round rotational/DDT test, and a rebound-surrogate audit; [Research 14](../research/KRAKKEN_RESEARCH_14.md) covers eight-round probability estimates, finite-witness equations, digest separation ranks, quartets, adaptive parity selection, and a November 22 full-digest collision-hunter checkpoint. [Research 15](../research/KRAKKEN_RESEARCH_15.md) covers compact probability sampling and exact differential grids; [Research 16](../research/KRAKKEN_RESEARCH_16.md) extends the differential certificates and records exact individual-round and bounded cumulative/inverse algebraic degrees. Historical links, script names and campaign notes remain in the ledgers. A later completed result may supersede an older open work-in-progress entry; prefer the newest quantified statement.
 
 Research 12 references `reproduce/xrbd_studies_20261118/` (XRBD/Pressure archives, scripts, compiler logs, and replays) and `reproduce/probability_foundation_20261118/` (H159 21-family first-round probability/fiber verification). Research 13 references `reproduce/exchange_bundle_v5_20261118/`, a preservation/replay directory for five attack ZIPs, checksums, scripts, witnesses, and aggregate JSONL campaigns. Research 12's probability follow-up records `Pr[A1=5]=2^-35` for each fixed H159 difference under uniform 159-byte base messages, not a two- or eight-round endpoint-differential probability bound. Research 14 cites `reproduce/related_digest_14/`, `reproduce/nibble_prediction_14/`, `reproduce/split_bounds_14/`, `reproduce/quartet_probability_14/` and `reproduce/affine_selection_14/`. These directories were listed by the operator in the reproduction tree now distributed via the release. Historical links may still not resolve in the GitHub source browser; consult the extracted inventory. Research 14 §14.12 records **operator-reported** collision-hunter progress, not an independently reproduced audit. Its source paths point outside the reproduction tree to `/home/user/Downloads/khash_collision_hunter/`; inclusion of the live SQLite database, WAL and executable is not established and they have not been audited. The input sequence is consecutive counters, so independent-uniform-message statistical claims are inapplicable. Read the evidence class and reproduce claims independently where possible. A numerical theorem must not be interpreted more broadly than its quantified population.
 
@@ -125,6 +125,29 @@ tar --zstd -xf Krakken_reproduce4.tar.zst -C reproduce4/
 ```
 
 Consult the extracted `REPRODUCIBILITY.md`, `THEOREM_INDEX.md` and `FINAL_MATHEMATICAL_ASSESSMENT.md`. Preserve the verified archive and inspect experimental programs before running them in a separate copy; historical reproduction scripts may overwrite evidence. The comparison itself did not replay the executable certificates.
+
+## Research 20 — incremental evidence
+
+[Research 20](../research/KRAKKEN_RESEARCH_20.md) completes the Krakken Global Mathematical Assurance Study (KGMAS), with twelve iterations and 53 permanent findings, followed by SOL's document-based comparison against Research 01–19. SOL classifies 11 equivalent derivations, 16 strengthened results, 16 complementary results, eight new relative theorems and two corroborations, with no unresolved discrepancies or inconclusive classifications. These are relative contributions, not independent security gains or claims of worldwide priority. Historical certificates are accepted at their documented scope as the operator's previously verified baseline; local archive access limitations are not outstanding mathematical problems. No external peer review is claimed.
+
+Research 20 companion evidence is available in the [Research Evidence v5.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0), published December 16, 2026 (UTC): [archive (3,458,720 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst) and [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst.sha256). GitHub reports archive SHA-256 `284922fbacab81d2db6c99533ae6c63090697383b8b2d6baad4fdec97a4381d2`. The operator reports verified source (2/2), historical (19/19) and final (195/195) manifest records and archive checksum. Release metadata and the uploaded ledger fingerprints were checked; the downloaded archive and underlying experiments have not been independently replayed here. The release preserves the completed KGMAS campaign, including Astra's comparison, and predates SOL's subsequent independent comparative appendix. It remains unchanged.
+
+The published integrated ledger is byte-identical to the supplied final file (85,490 bytes; SHA-256 `068f13af2a49dff060b293056f4aabebbcc332a1c8492c3cdc032b0c904ce4a6`). Its initial 55,853 bytes match the pre-SOL integrated ledger (SHA-256 `aac6ed8b99b8a3045d90799cb2faf9db624a74dc38c4ea2557ee0a0afa0557c3`), independently checked from the supplied file. The archive contains the original campaign ledger and companion documents, not the later SOL appendix; do not expect its ledger to equal the final Git-tracked ledger. For relative evidence links, extract into `research/reproduce5/` in a local checkout; the evidence is not Git-tracked.
+
+Download and verify the archive in a separate working directory before extraction:
+
+```bash
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst'
+curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst.sha256'
+sha256sum -c Krakken_reproduce5.tar.zst.sha256
+zstd -t Krakken_reproduce5.tar.zst
+tar --zstd -tf Krakken_reproduce5.tar.zst
+mkdir reproduce5
+tar --zstd -xf Krakken_reproduce5.tar.zst -C reproduce5/
+(cd reproduce5 && sha256sum -c SOURCE_MANIFEST.sha256 && sha256sum -c HISTORICAL_MANIFEST.sha256 && sha256sum -c FINAL_MANIFEST.sha256)
+```
+
+The archive includes the pinned source and Research 01–19 snapshots, twelve iteration reports, the historical comparison, verification register, final assessment, programs, evidence and logs. Consult the archived reports for exact reproduction commands and toolchain requirements; earlier historical links may require separate releases. Preserve the archive and earlier releases. SOL's later comparison is in the Git-tracked ledger only and is a document comparison, not a rerun or external peer review.
 
 ## H159 21-family witnesses
 

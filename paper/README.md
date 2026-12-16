@@ -88,6 +88,8 @@ See [reproduction instructions](../docs/REPRODUCIBILITY.md) for source pins, arc
 
 [Research 19](../research/KRAKKEN_RESEARCH_19.md) and its [Research Evidence v4.0 archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0) were published after the November 29 manuscript. The new ledger records the independent campaign and provisional historical comparison. It is not part of the manuscript's pinned Research 01–18 input snapshot; the manuscript and its provenance remain unchanged.
 
+[Research 20](../research/KRAKKEN_RESEARCH_20.md) and its [Research Evidence v5.0 archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0) also postdate the November 29 manuscript. They record KGMAS (12 iterations, 53 findings) and the later SOL comparison in the published ledger; the archive predates that appendix. The manuscript's pinned Research 01–18 inputs, manuscript files and provenance remain unchanged.
+
 ## Build the revised manuscript
 
 From this directory, with a suitable TeX Live installation:

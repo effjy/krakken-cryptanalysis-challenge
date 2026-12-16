@@ -18,6 +18,14 @@ Research 19 companion evidence is available in the [Research Evidence v4.0 relea
 
 The separate [comparative ledger](../research/KRAKKEN_RESEARCH_19.md) preserves the independent findings and adds a provisional comparison with Research 01–18.
 
+## Research 20 evidence (published incremental release)
+
+Research 20 companion evidence is available in the [Research Evidence v5.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0), published December 16, 2026 (UTC): [archive (3,458,720 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst) and [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst.sha256). GitHub reports archive SHA-256 `284922fbacab81d2db6c99533ae6c63090697383b8b2d6baad4fdec97a4381d2`. The operator reports verified source (2/2), historical (19/19) and final (195/195) manifest records and archive checksum. Release metadata and the uploaded ledger fingerprints were checked; the downloaded archive and underlying experiments have not been independently replayed here. The release preserves the completed KGMAS campaign, including Astra's comparison, and predates SOL's subsequent independent comparative appendix. It remains unchanged.
+
+The published integrated ledger is byte-identical to the supplied final file (85,490 bytes; SHA-256 `068f13af2a49dff060b293056f4aabebbcc332a1c8492c3cdc032b0c904ce4a6`). Its initial 55,853 bytes match the pre-SOL integrated ledger (SHA-256 `aac6ed8b99b8a3045d90799cb2faf9db624a74dc38c4ea2557ee0a0afa0557c3`), independently checked from the supplied file. The archive contains the original campaign ledger and companion documents, not the later SOL appendix; do not expect its ledger to equal the final Git-tracked ledger. For relative evidence links, extract into `research/reproduce5/` in a local checkout; the evidence is not Git-tracked.
+
+See the [final Research 20 ledger](../research/KRAKKEN_RESEARCH_20.md) and [reproduction instructions](../docs/REPRODUCIBILITY.md#research-20--incremental-evidence).
+
 ## Artifact directly available in Git
 
 - [family_witnesses.json](family_witnesses.json) — 21 H159 input-difference families attaining the minimum first-round serial-Chi call count `A1=5`, including archived 159-byte message pairs, recorded round activity and affine-base metadata. See [Research 08](../research/KRAKKEN_RESEARCH_08.md) and [Research 10](../research/KRAKKEN_RESEARCH_10.md).

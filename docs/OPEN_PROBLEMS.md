@@ -1,6 +1,6 @@
 # Open cryptanalysis questions
 
-The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All nineteen ledgers are preserved at [research/](../research/README.md).
+The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All twenty ledgers are preserved at [research/](../research/README.md).
 
 ## Full eight-round targets
 
@@ -39,6 +39,8 @@ The goal is to find **new** attacks or independently falsify published claims, n
 **11. Find something we missed.** No existing research program enumerates all conceivable attacks.
 
 **Research 19 frontier.** [Research 19](../research/KRAKKEN_RESEARCH_19.md) adds the independent campaign and provisional historical comparison. Consult its archived `OPEN_PROBLEMS.md` for remaining mathematical and implementation questions. The new results do not settle concrete production security.
+
+**Research 20 frontier.** [Research 20](../research/KRAKKEN_RESEARCH_20.md) distinguishes established local, restricted and conditional results from genuinely open global guarantees. Its remaining questions include complete dependent differential endpoints and signed linear hulls, capacity irreducibility/aperiodicity and quantitative mixing, fixed-construction collision/preimage work factors with explicit resource models, and general adaptive-input guarantees. The historical forward all-mask degree floors (unrestricted R8 ≥21 and H159 ≥20) remain established; the new inverse R8 floor is ≥16. Whole binary coset-partition exclusion through codimension 21 is a historical degree consequence, not a proof excluding arbitrary nonlinear invariants. Exact global degrees and stronger global bounds remain open. Consult the archived `PROOF_OBLIGATIONS.md` and final assessment in [v5.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0). Historical certificate import is no longer treated as an open mathematical obligation; external scrutiny remains welcome.
 
 ## Research reporting discipline
 

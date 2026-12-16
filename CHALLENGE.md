@@ -36,7 +36,7 @@ Please specify rounds **and** exact beginning/end layer boundaries. A fixed diff
 
 ## Current status
 
-The nineteen [research ledgers](research/README.md) document multiple local and reduced-round distinguishers plus numerous restrictions on their investigated continuations. They do **not** certify 128-bit collision resistance, 256-bit preimage resistance, a global eight-round differential probability or general full-round indistinguishability.
+The twenty [research ledgers](research/README.md) document multiple local and reduced-round distinguishers plus numerous restrictions on their investigated continuations. They do **not** certify 128-bit collision resistance, 256-bit preimage resistance, a global eight-round differential probability or general full-round indistinguishability.
 
 [Research 17](research/KRAKKEN_RESEARCH_17.md) (November 28, 2026) completes a twelve-iteration ideal-permutation comparative study. The original eight-round permutation behaved comparably to the ideal reference under the investigated observations, with no significant fixed-production R8 deviation identified. This is a scoped finding, not a proof of security or a reason to reduce the round count. The challenge remains open: independent attempts to falsify these results and develop new attacks are welcome.
 
@@ -45,6 +45,10 @@ The nineteen [research ledgers](research/README.md) document multiple local and 
 [Research 18](research/KRAKKEN_RESEARCH_18.md) adds source-based adversarial analysis, including exact structural and sponge-framing results and their limitations. It does not establish practical eight-round attacks or concrete production security. The known reduced-round attacks remain in scope for generalization.
 
 [Research 19](research/KRAKKEN_RESEARCH_19.md) records the completed twelve-iteration independent scalar research campaign (December 15, 2026), with 60 permanent findings, and a subsequent provisional comparison against Research 01–18. The comparison classifies 24 findings as new relative to the historical record, 12 as strengthened, 18 as complementary, four as rediscoveries, one as independent verification and one as an apparent discrepancy reconciled by aligning input domains. The counts are provisional: full historical line-by-line review and deeper artifact-level verification remain outstanding. No practical eight-round break or concrete security guarantee was established.
+
+[Research 20](research/KRAKKEN_RESEARCH_20.md) completes the Krakken Global Mathematical Assurance Study (KGMAS), with twelve iterations and 53 permanent findings, followed by SOL's document-based comparison against Research 01–19. SOL classifies 11 equivalent derivations, 16 strengthened results, 16 complementary results, eight new relative theorems and two corroborations, with no unresolved discrepancies or inconclusive classifications. These are relative contributions, not independent security gains or claims of worldwide priority. Historical certificates are accepted at their documented scope as the operator's previously verified baseline; local archive access limitations are not outstanding mathematical problems. No external peer review is claimed.
+
+The 768-bit capacity is theoretically adequate for the intended classical generic collision (`2^128`) and independent-target preimage (`2^256`) benchmarks under the specified ideal public-permutation sponge model. The cumulative record has not demonstrated a practical compromise of the complete eight-round construction, but does not prove those fixed-construction work factors, general adaptive security, global differential/linear hull bounds or quantitative capacity mixing. The [v5.0 companion evidence](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0) preserves the original campaign; the published ledger adds SOL's later comparative assessment.
 
 ## Disclosure
 
