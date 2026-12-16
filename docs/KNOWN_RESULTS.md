@@ -4,6 +4,8 @@
 
 The [public Research 01–16 evidence release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0) is now available; see [reproduction instructions](REPRODUCIBILITY.md#download-the-research-evidence). Availability of the archive does not establish independent verification of its mathematical or experimental claims.
 
+For a concise mathematical specification and highlights, start with [Key results at a glance](../KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance). The [complete mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md) covers all twenty ledgers in 198 entries organized by subject, with historical references and corrections.
+
 ## Established activity bounds
 
 Write `A_r` for the number of active serial-Chi **byte S-box calls** in round `r`.

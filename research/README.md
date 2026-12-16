@@ -25,6 +25,8 @@ These twenty files form the Krakken cryptanalysis research corpus. Research **07
 | [KRAKKEN_RESEARCH_19.md](KRAKKEN_RESEARCH_19.md) | Independent twelve-iteration scalar campaign; 60 findings; provisional comparison with Research 01–18 (December 15) |
 | [KRAKKEN_RESEARCH_20.md](KRAKKEN_RESEARCH_20.md) | Global mathematical assurance study (12 iterations, 53 findings); subsequent SOL comparison against Research 01–19 |
 
+**[Complete mathematical results — key results at a glance](../KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance).** For a subject-based reference covering all twenty ledgers, see the [198-entry mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md). The original ledgers remain the primary scientific record.
+
 ## Reading order
 
 1. Start with [Known Results](../docs/KNOWN_RESULTS.md) for a brief current-status map.

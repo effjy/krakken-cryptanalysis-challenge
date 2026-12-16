@@ -6,6 +6,12 @@ Krakken-2048 is an **experimental 2048-bit permutation and sponge-based hash con
 
 **Status:** publicly available research target; **not independently certified**, **not standardized**, and **not recommended for production security**.
 
+## Complete mathematical results
+
+**[Krakken-2048 — Key results at a glance](KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance)** — start here for the principal mathematical properties: state 2048 bits, rate 1280 bits, capacity 768 bits, S-box nonlinearity 112, byte-level MDS branch number 9, and exact individual-round vectorial algebraic degree 1443.
+
+The [complete mathematical compendium](KRAKKEN_MATHEMATICAL_RESULTS.md) consolidates Research 01–20 into 198 principal entries across 16 subjects, with historical references, evidence classifications and 21 corrections. The quick-reference table links directly to detailed sections. These are scoped research results, not a certification or proof of fixed-construction security.
+
 ## The target
 
 | Item | Specification |
