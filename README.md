@@ -61,11 +61,13 @@ The development history from the 2016 **Tsuki** design through the reconstructed
 
 ## Research paper
 
-The revised manuscript, **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence** (29 November 2026), consolidates the eighteen research ledgers, the construction specification, exact mathematical results, reduced-round cryptanalysis, ideal-reference comparisons and the remaining open questions. It supersedes the earlier XRBD draft's withdrawn security claims and retains the original eight-round research configuration.
+The **second revised edition** of **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence** (16 December 2026) consolidates Research 01–20, including the exact individual-round vectorial degree of 1443, a sourced comparison of round degrees, stronger inverse-degree, differential and selected linear certificates, and updated sponge mathematics. It retains the original eight-round research configuration and supersedes the earlier XRBD draft's withdrawn security claims.
 
 - [Research paper and source provenance](paper/README.md)
-- [Revised manuscript — PDF](paper/Krakken-2048_revised.pdf)
-- [Revised manuscript — LaTeX source](paper/Krakken-2048_revised.tex)
+- **[Second revised edition — LaTeX source (Research 01–20)](paper/Krakken-2048_revision_2.tex)**
+- Second revised edition — compiled PDF prepared; repository upload pending.
+- [First revised edition — PDF (29 November 2026; Research 01–18)](paper/Krakken-2048_revised.pdf)
+- [First revised edition — LaTeX source](paper/Krakken-2048_revised.tex)
 - [Original source manifest and historical draft](paper/README.md#manuscript-input-provenance)
 
 The paper is a revised experimental research manuscript, not independent certification or a proof of production security.

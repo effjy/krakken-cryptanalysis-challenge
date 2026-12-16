@@ -1,6 +1,23 @@
 # Krakken-2048 research manuscript
 
-## Current manuscript — 29 November 2026
+## Current manuscript — second revised edition, 16 December 2026
+
+**Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence**  
+*An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
+Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)
+
+- **[Second revised edition — LaTeX source](Krakken-2048_revision_2.tex)** (Research 01–20)
+- [Complete mathematical results](../KRAKKEN_MATHEMATICAL_RESULTS.md)
+- [Research ledgers and evidence](../research/README.md)
+- [Published file checksums](SHA256SUMS)
+
+The corrected second edition incorporates Research 19–20, the exact degree-1443 proof and comparison, strengthened certificates, the general H159 first-Chi ceiling `2^-30`, and direct links to all twenty ledgers. It preserves the original construction and distinguishes conditional ideal-model benchmarks from unproved concrete security. The author's corrected LaTeX source is preserved byte-for-byte. The compiled 22-page PDF is prepared but its repository upload is pending; the first revised edition's PDF below is not the second edition.
+
+Expected SHA-256 of the author's corrected second-edition PDF (pending upload): `2e87d2d3fc9891dd2ff9b5f9cee154824ccd70c8b51d83b62f1f063f4d488172`.
+
+To compile the second edition with a suitable TeX Live installation, run `latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revision_2.tex` from this directory. A locally compiled PDF can differ in metadata from the author's supplied PDF.
+
+## First revised edition — 29 November 2026 (Research 01–18)
 
 **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence**  
 *An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
@@ -23,6 +40,8 @@ The revised manuscript consolidates Research 01–18, including the observed fiv
 **Do not rely on the historical draft's withdrawn security claims.** The earlier 229-active-S-box claim, its associated `2^-1374` characteristic bound, the per-round arithmetic progression and the quantitative XRBD ablation claim are superseded by the revised manuscript. The historical source is preserved unchanged for provenance only.
 
 ## Manuscript input provenance
+
+The following pinned source manifest and verification history apply to the **first revised edition** (29 November 2026), not the second revised edition.
 
 The supplied manifest uses the filenames of the author's local input files, including `(1)` suffixes. The repository uses normalized ledger filenames. The original manifest is preserved without editing.
 
@@ -81,16 +100,20 @@ The evidence releases remain separate from the manuscript files:
 - [Evidence v1.0 — Research 01–16](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0)
 - [Evidence v2.0 — Research 17](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0)
 - [Evidence v3.0 — Research 18](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0)
+- [Evidence v4.0 — Research 19](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0)
+- [Evidence v5.0 — Research 20](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0)
 
 See [reproduction instructions](../docs/REPRODUCIBILITY.md) for source pins, archive hashes, extraction and verification. Source fingerprint verification establishes byte identity, not validity of every underlying cryptanalytic certificate.
 
-## Subsequent research (December 15, 2026)
+## Research subsequent to the first revised edition (December 15–16, 2026)
+
+Research 19 and 20 are incorporated into the second revised edition above. The notes below describe their chronology relative to the preserved first revised edition.
 
 [Research 19](../research/KRAKKEN_RESEARCH_19.md) and its [Research Evidence v4.0 archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0) were published after the November 29 manuscript. The new ledger records the independent campaign and provisional historical comparison. It is not part of the manuscript's pinned Research 01–18 input snapshot; the manuscript and its provenance remain unchanged.
 
 [Research 20](../research/KRAKKEN_RESEARCH_20.md) and its [Research Evidence v5.0 archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0) also postdate the November 29 manuscript. They record KGMAS (12 iterations, 53 findings) and the later SOL comparison in the published ledger; the archive predates that appendix. The manuscript's pinned Research 01–18 inputs, manuscript files and provenance remain unchanged.
 
-## Build the revised manuscript
+## Build the first revised manuscript
 
 From this directory, with a suitable TeX Live installation:
 
