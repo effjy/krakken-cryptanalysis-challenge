@@ -29,8 +29,8 @@ These twenty files form the Krakken cryptanalysis research corpus. Research **07
 
 ## Reading order
 
-1. Start with [Known Results](../docs/KNOWN_RESULTS.md) for a brief current-status map.
-2. Read the **current-status** updates in ledgers 07, 08, 10, 11, 12, 13, 14, 15, 16 and 17 before relying on older work-in-progress summaries.
+1. Start with the [current manuscript](https://doi.org/10.6084/m9.figshare.35349820), [mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md) and [Known Results](../docs/KNOWN_RESULTS.md).
+2. Read the **current-status** updates in ledgers 07, 08, 10–20, especially Research 19–20 and the compendium's historical corrections, before relying on older work-in-progress summaries.
 3. Inspect theorem hypotheses and explicit quantifiers in the original statement.
 4. Check whether evidence is analytic, exhaustive, solver-backed, empirical or an independently replayed implementation audit.
 5. Try to falsify it. Submit witnesses, corrected proofs or independent reproductions.

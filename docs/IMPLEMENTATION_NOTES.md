@@ -8,7 +8,7 @@ The source is intentionally pinned so existing research remains reproducible. Do
 
 The repository contains the scalar implementation in `krakken.c` and public declarations/S-box in `krakken.h`.
 
-The header declares AVX2 entry points, but the supplied scalar translation unit does not define them. Unless a separate AVX2 implementation is explicitly added and pinned, cryptanalysis should use the scalar reference.
+The header declares AVX2 entry points, but the supplied scalar translation unit does not define them. The repository includes the pinned original AVX2 implementation in [`krakken_multi.c`](../krakken_multi.c) and a standalone Latitude v3 optimization in [`krakken_faster_lattitude_3.c`](../krakken_faster_lattitude_3.c). Use the scalar reference for mathematical claims unless the exact optimized target is identified. Finite equivalence tests do not prove universal equivalence.
 
 ## `rc_get(round)`
 

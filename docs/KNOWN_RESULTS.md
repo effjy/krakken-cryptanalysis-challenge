@@ -1,4 +1,4 @@
-# Current research map (December 15, 2026)
+# Current research map (December 17, 2026)
 
 **Read this as an attacker's index, not a security certification.** The 20 ledgers in [research/](../research/README.md), including November 17–18 updates to Research 07, 08 and 11, Research 12's XRBD/Pressure/H159 probability results, Research 13's exchange/Yoyo/rotational/rebound audit, Research 14's November 19–22 probability, separation-rank, adaptive-selection and collision-hunter checkpoint analyses, Research 15–16's November 25–26 differential and algebraic certificates, Research 17's November 28 comparative study, Research 18's source-based analysis, Research 19's independent campaign and provisional comparison, and Research 20's global mathematical assurance study, remain the primary records for exact quantified statements. Claims below summarize the supplied research and do not imply outside validation.
 
@@ -51,7 +51,7 @@ The ledger also records deterministic **separation-rank** bounds across every co
 
 ## Compact probability and differential certificates (Research 15)
 
-[Research 15](../research/KRAKKEN_RESEARCH_15.md) reports uniform-H159 eight-round collision probability `<2^-36` and maximum digest point probability `<2^-18.5` (joint confidence >99.188% under its four-wise independent random-coefficient model). For eight prescribed differences, uniform-H159 maximum differential point probability is `<2^-16.5`, zero probability `<2^-17.5`, and matching-difference probability `<2^-32` (joint confidence >99.10%). Separate 255-direction/651-plane population and exact grid results have their own quantifiers; the exact first- and second-order grid maxima are `2^-17` and `2^-16` for the specified directions and planes. These are not chosen-difference universal bounds or attack-work estimates.
+[Research 15](../research/KRAKKEN_RESEARCH_15.md) reports uniform-H159 eight-round collision probability `<2^-36` and maximum digest point probability `<2^-18.5` (original reported joint confidence >99.188% under its four-wise independent random-coefficient model). [Research 20](../research/KRAKKEN_RESEARCH_20.md), G08-05, refines the joint all-pass coverage to >99.3829% under the stated model, conditional on the reported pass; it does not independently verify the original sample pass. For eight prescribed differences, uniform-H159 maximum differential point probability is `<2^-16.5`, zero probability `<2^-17.5`, and matching-difference probability `<2^-32` (joint confidence >99.10%). Separate 255-direction/651-plane population and exact grid results have their own quantifiers; the exact first- and second-order grid maxima are `2^-17` and `2^-16` for the specified directions and planes. These are not chosen-difference universal bounds or attack-work estimates.
 
 ## Differential extensions and exact algebraic degree (Research 16)
 

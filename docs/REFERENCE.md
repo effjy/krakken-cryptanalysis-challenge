@@ -11,7 +11,7 @@ The scalar implementation uses a union exposing both:
 - `uint64_t w[32]`
 - `uint8_t b[256]`
 
-The current research/certificates use the little-endian byte interpretation of those words.
+The current research/certificates use the little-endian byte interpretation of those words. Lane index `4*c+y` corresponds to column `c` and row `y`.
 
 ## Full round
 
@@ -102,7 +102,7 @@ Round constants are generated once using the bundled SHAKE128 implementation wit
 
     Krakken-2048 Abyssal v1 - Primary 
 
-The derived bytes are decoded little-endian into 8 × 32 64-bit words and XORed wordwise at the round-constant layer.
+The ASCII domain string includes the final space after `Primary`, without the terminating NUL. SHAKE128 produces 2048 bytes, decoded little-endian into 8 × 32 64-bit words in round-major order. Any decoded zero word is replaced by `0xDEADBEEFCAFEBABE`. The resulting words are XORed wordwise at the round-constant layer.
 
 ## InkCloud
 
@@ -114,7 +114,7 @@ Then `temp` becomes the state.
 
 ## Hash interface
 
-The hash rate is 160 bytes.
+The hash initializes the state to zero. The rate is 160 bytes (1280 bits), the capacity is 96 bytes (768 bits), and the default challenge digest is 32 bytes (256 bits).
 
 For every complete 160-byte message block:
 

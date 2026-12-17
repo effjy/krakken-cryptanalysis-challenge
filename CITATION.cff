@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite the preferred manuscript and identify the repository commit and ledger IDs relevant to your work."
+title: "Krakken-2048 — Open Cryptanalysis Challenge"
+type: software
+authors:
+  - family-names: Lachance-Caumartin
+    given-names: Jean-François
+    orcid: "https://orcid.org/0009-0005-6377-1675"
+repository-code: "https://github.com/effjy/krakken-cryptanalysis-challenge"
+url: "https://github.com/effjy/krakken-cryptanalysis-challenge"
+abstract: "Experimental 2048-bit cryptographic permutation and sponge hash, published for open adversarial cryptanalysis, reproducibility and mathematical review."
+keywords:
+  - cryptography
+  - cryptanalysis
+  - sponge
+  - permutation
+  - hashing
+preferred-citation:
+  type: article
+  title: "Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition)"
+  authors:
+    - family-names: Lachance-Caumartin
+      given-names: Jean-François
+      orcid: "https://orcid.org/0009-0005-6377-1675"
+  year: 2026
+  doi: "10.6084/m9.figshare.35349820"
+  url: "https://doi.org/10.6084/m9.figshare.35349820"
