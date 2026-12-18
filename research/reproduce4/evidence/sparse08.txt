@@ -1,0 +1,5 @@
+base 6885 one-cell 39
+remaining 0 455 0 []
+remaining 1 66 0 []
+remaining 2 364 0 []
+remaining 3 286 0 []

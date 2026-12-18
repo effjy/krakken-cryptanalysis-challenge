@@ -1,0 +1,24 @@
+row 0 7 8
+min union 1 10
+min union 2 10
+min union 3 10
+min union 4 10
+row 1 281 5
+min union 1 6
+min union 2 7
+min union 3 8
+min union 4 8
+row 2 21 9
+min union 1 10
+min union 2 9
+min union 3 11
+min union 4 10
+row 3 8 8
+min union 1 9
+min union 2 10
+min union 3 11
+min union 4 12
+one row 0 Counter({1: 256})
+one row 1 Counter({2: 3064, 1: 1832})
+one row 2 Counter({1: 560})
+one row 3 Counter({1: 432})

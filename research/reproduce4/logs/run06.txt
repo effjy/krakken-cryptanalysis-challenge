@@ -1,0 +1,24 @@
++ export TMPDIR=/home/user/Krakken-Blind-Research
++ TMPDIR=/home/user/Krakken-Blind-Research
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
++ gcc --version
++ head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
++ python3 --version
+Python 3.12.3
++ gcc -O3 -shared -fPIC -pthread experiments/model04.c krakken.c -o experiments/check06.so
++ gcc -O3 -pthread experiments/three06.c krakken.c -o experiments/three06
++ python3 experiments/stability06.py
++ python3 experiments/pressure06.py
++ python3 experiments/review06.py
++ python3 experiments/short06.py
++ ./experiments/three06
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
+
+real	0m26.898s
+user	0m26.732s
+sys	0m0.107s

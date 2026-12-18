@@ -1,0 +1,40 @@
+all basis checks passed
+row,indices,keys 0 [1, 2, 3] 15
+2 Counter({0: 105})
+3 Counter({0: 455})
+4 Counter({0: 1365})
+5 Counter({0: 3003})
+row,indices,keys 0 [0, 1, 2, 3, 4] 15
+2 Counter({0: 105})
+row,indices,keys 1 [1, 2, 3] 12
+2 Counter({0: 66})
+3 Counter({0: 220})
+4 Counter({0: 494, 1: 1})
+5 Counter({0: 762, 1: 16, 2: 6, 3: 3, 4: 2, 6: 1, 5: 1, 7: 1})
+0x1cf383 {9: 332, 8: 8192, 78: 74, 76: 59392, 201: 23036}
+candidate 0x64bda0 {9: 1746, 8: 16384, 76: 5120, 142: 32777, 201: 3860} [2, 2, 2, 2, 2]
+ranks [31, 30, 29, 30, 31, 30, 29, 30]
+candidate 0x70a4c9 {9: 488, 8: 26624, 76: 9728, 142: 55307, 201: 9288} [2, 2, 2, 2, 2]
+ranks [31, 30, 29, 30, 31, 30, 29, 30]
+candidate 0xadb46a {9: 1134, 76: 23040, 142: 8197, 201: 784} [0, 2, 0, 2]
+ranks [29, 28, 26, 28, 29, 28, 26, 28]
+candidate 0xf6d8c7 {9: 536, 76: 60416, 142: 63502, 143: 1024, 201: 8908} [2, 2, 2, 2, 2]
+ranks [32, 32, 32, 32, 32, 32, 32, 32]
+row,indices,keys 1 [0, 1, 2, 3, 4] 12
+2 Counter({0: 65, 2: 1})
+0xfcc0ed854 {9: 286, 201: 31268}
+row,indices,keys 2 [1, 2, 3] 14
+2 Counter({0: 91})
+3 Counter({0: 364})
+4 Counter({0: 1001})
+5 Counter({0: 2002})
+row,indices,keys 2 [0, 1, 2, 3, 4] 14
+2 Counter({0: 91})
+row,indices,keys 3 [1, 2, 3] 13
+2 Counter({0: 78})
+3 Counter({0: 286})
+4 Counter({0: 715})
+5 Counter({0: 1287})
+row,indices,keys 3 [0, 1, 2, 3, 4] 13
+2 Counter({0: 78})
+six 2 0x40414

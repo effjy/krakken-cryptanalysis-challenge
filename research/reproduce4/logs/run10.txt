@@ -1,0 +1,39 @@
+krakken.c: OK
+krakken.h: OK
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+
+real	0m2.034s
+user	0m2.031s
+sys	0m0.000s
+
+real	0m0.606s
+user	0m0.604s
+sys	0m0.001s
+attain10
+
+real	0m0.115s
+user	0m0.103s
+sys	0m0.011s
+pair10
+
+real	0m0.985s
+user	0m0.972s
+sys	0m0.010s
+opt10
+
+real	0m2.489s
+user	0m2.477s
+sys	0m0.009s
+min10
+
+real	0m11.168s
+user	0m11.116s
+sys	0m0.032s
+unequal10
+
+real	0m1.469s
+user	0m1.454s
+sys	0m0.006s
+krakken.c: OK
+krakken.h: OK

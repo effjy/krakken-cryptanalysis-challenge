@@ -1,0 +1,22 @@
++ export TMPDIR=/home/user/Krakken-Blind-Research
++ TMPDIR=/home/user/Krakken-Blind-Research
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
++ gcc --version
++ head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
++ python3 --version
+Python 3.12.3
++ gcc -std=c11 -O3 -fPIC -shared -pthread experiments/model04.c krakken.c -o experiments/check04.so
++ python3 experiments/field04.py
++ python3 -u experiments/check04.py
+Traceback (most recent call last):
+  File "/home/user/Krakken-Blind-Research/experiments/check04.py", line 93, in <module>
+    assert add(P[0],v)
+           ^^^^^^^^^^^
+AssertionError
+
+real	0m35.183s
+user	0m34.993s
+sys	0m0.114s

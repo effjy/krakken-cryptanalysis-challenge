@@ -1,0 +1,5 @@
+round translations 8 differences 7
+indexed decomposition checks passed
+high pivots 2048 4097
+collision direction 257 0xf5eebc17 [23763, 24018, 43162, 43419]
+short checks passed

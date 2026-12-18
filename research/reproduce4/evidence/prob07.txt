@@ -1,0 +1,5 @@
+all nonzero S derivatives full affine span
+ranks [((3, 8), 8), ((4, 8), 32), ((4, 9), 16), ((4, 10), 8), ((5, 8), 8), ((5, 9), 16), ((5, 10), 16), ((5, 11), 8), ((6, 10), 8), ((6, 11), 8)] unseen odd []
+max (48, 244, 4278255360, 206)
+bound 11712
+scalar maximizing witness 48 0xff00ff00

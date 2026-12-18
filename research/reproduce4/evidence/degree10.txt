@@ -1,0 +1,21 @@
+raw dimensions 65536 65536
+ANF checksum 5c65fb37b8f8b2247c40aa4ddeaa90845366bab200c7d44095d9228fda5bbc70
+width threshold rows rank 256 13 697 256
+width threshold rows rank 1280 12 2517 1280
+width threshold rows rank 2560 11 6885 2560
+width threshold rows rank 3840 11 6885 3840
+0 16 627
+0 15 653
+0 14 0
+0 13 0
+0 12 0
+1 16 627
+1 15 653
+1 14 0
+1 13 0
+1 12 0
+2 16 634
+2 15 646
+2 14 0
+2 13 0
+2 12 0

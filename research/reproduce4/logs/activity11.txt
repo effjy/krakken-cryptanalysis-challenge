@@ -1,0 +1,9 @@
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+
+real	0m10.958s
+user	0m10.909s
+sys	0m0.007s
+
+real	0m6.430s
+user	0m6.401s
+sys	0m0.020s

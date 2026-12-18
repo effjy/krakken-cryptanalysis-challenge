@@ -1,0 +1,7 @@
+forward 18 2048
+sha bccb73d8bc86e0b2e5063269b39ebf6c6903686d1fc7a525c4c00aa76837c0ed
+degree, coordinates, cumulative rank, leading independent bits 18 987 1 1
+degree, coordinates, cumulative rank, leading independent bits 17 1061 19 15
+degree, coordinates, cumulative rank, leading independent bits 16 0 172 172
+degree, coordinates, cumulative rank, leading independent bits 15 0 988 986
+degree, coordinates, cumulative rank, leading independent bits 14 0 2048 2048

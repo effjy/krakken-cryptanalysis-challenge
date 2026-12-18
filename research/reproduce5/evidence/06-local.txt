@@ -1,0 +1,1 @@
+All 255 nonzero inverse derivatives have support 127 and full affine span

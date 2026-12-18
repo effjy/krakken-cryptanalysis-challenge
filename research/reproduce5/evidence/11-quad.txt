@@ -1,0 +1,2 @@
+input 2048 output 2048 window 72+72 rows 14457 columns 14393 rank 14393
+input 1272 output 2048 window 72+72 rows 13681 columns 13617 rank 13617

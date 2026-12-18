@@ -1,0 +1,9 @@
+orbit 2046 2046
+orbit 2047 2046
+orbit 2048 2047
+orbit 2049 2047
+orbit 2050 2048
+orbit hash 17781579050a1143953928e3f5fe1aed1e09b029da3a54f53fb62159207ea42b graph affine 4096
+159 affine full state, rate, three blocks 3320 2552 5112
+constant rank 8
+arbitrary reverse passes 128

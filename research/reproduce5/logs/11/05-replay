@@ -1,0 +1,30 @@
+Ubuntu clang version 18.1.3 (1ubuntu1)
+Python 3.12.3
+size 16384 directions 16383 representatives 134209536 zero 0 repeated 0
+size 262144 directions 2047 representatives 268304384 zero 0 repeated 0
+a02763bf6a7101f2132f4805aa75a0af5184b3989bf3fb0eab52dcbe3980c0d3  -
+23e6450f921b61cc040961c286597f9ce411fd1992d94dfb072d3ce0063dabd7  -
+minimum count U 16
+H counts by initial pair and total Counter({((6, 2), 20): 4, ((7, 1), 20): 1})
+R15.12 error under 0.0078 0.007771258425714292
+R15.9 error under 0.008984 0.0089838189796954
+L efe33bace5a72d296fae71a37f8579856740986b6476174c7ded6467af97b432
+cell exponents Counter({12: 32895, 7: 32130, 6: 510, 0: 1})
+full minimum and byte,value (322, 72, 8) total 65280
+remaining 6062
+processed 0
+new floor 316 72 8
+new floor 315 79 8
+processed 500
+processed 1000
+processed 1500
+processed 2000
+processed 2500
+processed 3000
+processed 3500
+processed 4000
+processed 4500
+processed 5000
+processed 5500
+processed 6000
+residual cases 6062 guaranteed exponent 315

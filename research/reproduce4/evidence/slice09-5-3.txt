@@ -1,0 +1,23 @@
+row 0 0 0 5 632 66706
+row 1 0 0 373 241200
+row 2 0 0 4 1280 158290
+row 3 0 0 4 632 69460
+expanded 6780 0 5 55
+expanded 8013 0 6 2820
+expanded 8013 1 5 71551
+candidate 13 key 1f4d low 0 rows 1b3b2802 8199291d 828d7345 828d7345
+candidate 13 key 1f4d low 0 rows 1b3b2802 81e6f61d 828d7345 828d7345
+candidate 13 key 1f4d low 0 rows 1b3b2802 81acfc1d 828d7345 828d7345
+candidate 13 key 1f4d low 0 rows 1b3b2802 81d3231d 828d7345 828d7345
+candidate 13 key 1f4d low 0 rows 1b3b2802 810e1e1d 828d7345 828d7345
+expanded 14968 0 5 62
+expanded 15311 0 5 64
+expanded 15988 0 5 64
+expanded 15988 1 4 786
+expanded 22416 0 5 64
+expanded 44466 0 5 65
+expanded 44466 1 4 800
+expanded 48832 0 5 67
+expanded 54513 0 5 69
+expanded 64910 0 5 77
+limits 11 12 13 cutoff 14 trials 145462

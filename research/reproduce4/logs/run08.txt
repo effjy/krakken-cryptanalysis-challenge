@@ -1,0 +1,37 @@
++ export TMPDIR=/home/user/Krakken-Blind-Research
++ TMPDIR=/home/user/Krakken-Blind-Research
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
++ gcc --version
++ head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
++ python3 --version
+Python 3.12.3
++ factor --version
++ head -1
+factor (GNU coreutils) 9.4
++ gcc -O3 -shared -fPIC -pthread experiments/model04.c krakken.c -o experiments/check08.so
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/rank08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/linear08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/orders08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/dom08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/sparse08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/witness08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/single08.py
++ for name in rank linear orders dom sparse witness single upper
++ python3 -u experiments/upper08.py
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
+
+real	0m36.541s
+user	0m36.203s
+sys	0m0.207s

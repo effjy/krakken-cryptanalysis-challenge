@@ -1,0 +1,15 @@
+254 254
+255 254
+256 254
+affine False rank 254 representable masks 64 singletons []
+constraints ['0x5b', '0xb4', '0xef']
+affine True rank 255 representable masks 128 singletons [0, 1, 3, 6]
+constraints ['0xb4']
+257 254
+258 255
+259 256
+260 256
+261 256
+262 256
+263 256
+264 256

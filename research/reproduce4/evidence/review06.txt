@@ -1,0 +1,2 @@
+transpose match 598 2392
+full rank five-operation directions 24

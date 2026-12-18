@@ -1,0 +1,9 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+17781579050a1143953928e3f5fe1aed1e09b029da3a54f53fb62159207ea42b
+orbit rank 2048
+G01 stream 72af8c2766c698a2788f571586d6016dfa7616700b511ffc60852ca5cf6dbef5
+capacity graph augmented rank 1537
+window width and minimum multiplicity 10 27
+window width and minimum multiplicity 11 8
+window width and minimum multiplicity 12 1

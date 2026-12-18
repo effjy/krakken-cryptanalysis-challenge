@@ -1,0 +1,20 @@
+L efe33bace5a72d296fae71a37f8579856740986b6476174c7ded6467af97b432
+cell exponents Counter({12: 32895, 7: 32130, 6: 510, 0: 1})
+full minimum and byte,value (322, 72, 8) total 65280
+remaining 6062
+processed 0
+new floor 316 72 8
+new floor 315 79 8
+processed 500
+processed 1000
+processed 1500
+processed 2000
+processed 2500
+processed 3000
+processed 3500
+processed 4000
+processed 4500
+processed 5000
+processed 5500
+processed 6000
+residual cases 6062 guaranteed exponent 315

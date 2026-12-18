@@ -1,0 +1,31 @@
+row 0 0 0 3 647 66757
+row 1 0 0 371 241211
+row 2 0 0 5 1254 158255
+row 3 0 0 3 633 69488
+expanded 4367 0 5 60
+expanded 4400 0 5 66
+expanded 6343 0 5 57
+candidate 13 key 18c7 low 0 rows 43bbd01f cd4cfc07 f6c25597 f6c25597
+expanded 7445 0 6 2880
+expanded 7445 1 4 788
+expanded 7445 3 5 79
+expanded 11408 1 4 784
+expanded 17873 0 5 69
+expanded 17873 1 4 795
+expanded 17879 1 4 794
+expanded 17879 2 5 178
+expanded 20031 0 5 61
+expanded 22187 0 5 67
+expanded 22187 1 4 793
+expanded 23760 0 5 69
+expanded 26176 0 5 66
+expanded 26958 0 5 64
+expanded 26958 1 4 798
+expanded 35948 0 5 69
+expanded 40263 0 5 68
+expanded 44221 0 5 68
+expanded 58547 0 5 75
+expanded 58547 1 4 798
+expanded 59869 0 5 67
+expanded 61959 0 5 72
+limits 11 12 14 cutoff 14 trials 13891

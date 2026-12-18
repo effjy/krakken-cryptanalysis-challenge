@@ -1,0 +1,9 @@
+In file included from experiments/finalpair12.cpp:2:
+experiments/two11.cpp: In function ‘int oldmain()’:
+experiments/two11.cpp:65:1: warning: no return statement in function returning non-void [-Wreturn-type]
+   65 | }
+      | ^
+
+real	0m9.105s
+user	0m9.071s
+sys	0m0.009s

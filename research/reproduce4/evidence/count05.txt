@@ -1,0 +1,9 @@
+24 directions verified, rank 40 at shortest prefix, two solutions per cell
+153 3 1189
+154 6 1197
+155 9 1205
+156 12 1213
+157 15 1221
+158 18 1229
+159 21 1237
+160 24 1245

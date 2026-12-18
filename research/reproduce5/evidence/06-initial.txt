@@ -1,0 +1,40 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+basis 68cfa533b7d3132a0def89c747805dece269b6b1ce1ea5db324745d13d17685f
+byte Walsh max 32
+cell Walsh max 8192
+bit 11 cells 96 maximum 1 / 2^ 432
+bit 466 cells 112 maximum 43046721 / 2^ 528
+bit 907 cells 80 maximum 1 / 2^ 360
+bit 1374 cells 104 maximum 1 / 2^ 468
+bit 1803 cells 112 maximum 1 / 2^ 544
+bit 210 cells 108 maximum 64596985700625 / 2^ 560
+bit 651 cells 96 maximum 1 / 2^ 488
+bit 1118 cells 92 maximum 1 / 2^ 516
+bit 1547 cells 88 maximum 1 / 2^ 396
+bit 2002 cells 108 maximum 2025 / 2^ 512
+bit 395 cells 80 maximum 1 / 2^ 360
+bit 862 cells 104 maximum 1265625 / 2^ 502
+bit 1291 cells 112 maximum 2401 / 2^ 560
+bit 1746 cells 118 maximum 212753583905625 / 2^ 596
+bit 139 cells 96 maximum 466948881 / 2^ 504
+bit 606 cells 114 maximum 363358044566015625 / 2^ 618
+bit 1035 cells 112 maximum 1275989841 / 2^ 524
+bit 1490 cells 112 maximum 18983603961 / 2^ 552
+bit 1931 cells 96 maximum 6561 / 2^ 444
+bit 350 cells 96 maximum 164025 / 2^ 448
+bit 779 cells 112 maximum 26904200625 / 2^ 608
+bit 1234 cells 122 maximum 5232355841750625 / 2^ 684
+bit 1675 cells 96 maximum 31640625 / 2^ 532
+bit 94 cells 108 maximum 490329056390625 / 2^ 602
+bit 523 cells 112 maximum 393824025 / 2^ 540
+bit 978 cells 120 maximum 16747366663125 / 2^ 582
+bit 1419 cells 104 maximum 2562890625 / 2^ 504
+bit 1886 cells 116 maximum 32292421875 / 2^ 564
+bit 267 cells 118 maximum 4485901784765625 / 2^ 628
+bit 722 cells 121 maximum 13734934084595390625 / 2^ 663
+bit 1163 cells 114 maximum 2179240250625 / 2^ 612
+bit 1630 cells 117 maximum 337790138592783515625 / 2^ 646
+H159 0 96 1152 1152 1 432
+H159 2 80 960 960 1 360
+H159 -1 48 576 576 1 216

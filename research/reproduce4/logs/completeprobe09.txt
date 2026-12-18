@@ -1,0 +1,48 @@
+row 0 0 0 0 4 268 16855 709877
+row 1 0 0 1 948 202874
+row 2 0 0 0 8 613 47512 2261188
+row 3 0 0 0 4 267 19580 920751
+expanded 436 0 8 5316
+expanded 436 1 5 283
+expanded 6026 0 9 59490
+expanded 6026 1 6 10363
+candidate 18 key 178a low 0 rows 4a9d10 5e5f07 5e5f07 5e5f07
+candidate 18 key 178a low 1 rows d38dfa c6efed 5e5f07 5e5f07
+candidate 18 key 178a low 1 rows adccf 1fb6d8 5e5f07 5e5f07
+candidate 18 key 178a low 1 rows bae9b5 af4ba2 5e5f07 5e5f07
+candidate 18 key 178a low 1 rows 4b9c10 5e5f07 5e5f07 5e5f07
+expanded 6443 1 5 288
+expanded 6443 3 7 448
+expanded 7775 1 5 273
+expanded 9875 0 7 293
+expanded 9875 1 5 282
+expanded 9875 3 7 453
+expanded 12251 0 7 295
+expanded 12251 1 5 275
+expanded 14439 0 7 302
+expanded 19575 1 5 284
+expanded 20318 1 5 288
+expanded 20327 1 5 282
+expanded 24411 1 5 283
+expanded 25918 0 8 5284
+expanded 25918 1 5 274
+expanded 32729 0 7 329
+expanded 32729 1 5 292
+expanded 32935 0 9 59546
+expanded 32935 1 7 171023
+expanded 32935 2 7 1044
+expanded 32935 3 7 451
+candidate 17 key 80a7 low 0 rows 514194 1f2314 cf5c7c cf5c7c
+candidate 18 key 80a7 low 0 rows 8160fc cf5c7c cf5c7c cf5c7c
+candidate 18 key 80a7 low 0 rows 812efc cf5c7c cf5c7c cf5c7c
+candidate 18 key 80a7 low 1 rows 805528 cfe6a8 cf5c7c cf5c7c
+candidate 18 key 80a7 low 1 rows 805528 cfaba8 cf5c7c cf5c7c
+candidate 18 key 80a7 low 1 rows b9aae0 f69960 cf5c7c cf5c7c
+candidate 18 key 80a7 low 1 rows 808afc cf5c7c cf5c7c cf5c7c
+expanded 33704 1 5 272
+expanded 34711 1 5 286
+expanded 34993 0 7 318
+expanded 37647 1 5 277
+expanded 40437 1 5 275
+expanded 49744 1 5 287
+limits 14 16 18 cutoff 19 trials 733884

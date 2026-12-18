@@ -1,0 +1,13 @@
+krakken.c: OK
+krakken.h: OK
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
++ gcc -O2 -shared -fPIC -pthread krakken.c -o experiments/scalar.so
++ python3 experiments/study.py
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
+
+real	0m2.056s
+user	0m2.025s
+sys	0m0.031s

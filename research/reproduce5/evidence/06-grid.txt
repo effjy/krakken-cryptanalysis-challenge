@@ -1,0 +1,3 @@
+masks 255 peak 704 signed 704 input 11894 output 9e
+masks 1023 peak 756 signed 756 input 11869 output 797ce7c50d3ce6d2
+a02763bf6a7101f2132f4805aa75a0af5184b3989bf3fb0eab52dcbe3980c0d3  -

@@ -1,0 +1,33 @@
+hash 8 3840
+sha 4a61a26159bf03b14cf0d6994e7b22388a874c6c52c502c8f6acb7cdf0e82ced
+degree, coordinates, cumulative rank, leading independent bits 8 1890 1 0
+degree, coordinates, cumulative rank, leading independent bits 7 1942 9 9
+degree, coordinates, cumulative rank, leading independent bits 6 8 37 36
+degree, coordinates, cumulative rank, leading independent bits 5 0 93 92
+degree, coordinates, cumulative rank, leading independent bits 4 0 163 163
+degree, coordinates, cumulative rank, leading independent bits 3 0 219 218
+degree, coordinates, cumulative rank, leading independent bits 2 0 247 246
+degree, coordinates, cumulative rank, leading independent bits 1 0 255 254
+degree, coordinates, cumulative rank, leading independent bits 0 0 256 254
+hash 16 3840
+sha 5c65fb37b8f8b2247c40aa4ddeaa90845366bab200c7d44095d9228fda5bbc70
+degree, coordinates, cumulative rank, leading independent bits 16 1888 1 0
+degree, coordinates, cumulative rank, leading independent bits 15 1952 17 13
+degree, coordinates, cumulative rank, leading independent bits 14 0 137 137
+degree, coordinates, cumulative rank, leading independent bits 13 0 697 696
+degree, coordinates, cumulative rank, leading independent bits 12 0 2517 2514
+degree, coordinates, cumulative rank, leading independent bits 11 0 3840 3840
+forward 16 2048
+sha eaf3eaa826cf9592c140491f30c04f9f36de088a09d3cb768eeb6c0af245dfc1
+degree, coordinates, cumulative rank, leading independent bits 16 1029 1 1
+degree, coordinates, cumulative rank, leading independent bits 15 1019 17 17
+degree, coordinates, cumulative rank, leading independent bits 14 0 137 137
+degree, coordinates, cumulative rank, leading independent bits 13 0 697 694
+degree, coordinates, cumulative rank, leading independent bits 12 0 2048 2048
+inverse 16 2048
+sha a9e70e65d279597edcf98d46dec8d6c91e35edbdf728ffbdbc2b9c92a98f6b2d
+degree, coordinates, cumulative rank, leading independent bits 16 1038 1 1
+degree, coordinates, cumulative rank, leading independent bits 15 1010 17 17
+degree, coordinates, cumulative rank, leading independent bits 14 0 137 136
+degree, coordinates, cumulative rank, leading independent bits 13 0 697 696
+degree, coordinates, cumulative rank, leading independent bits 12 0 2048 2048

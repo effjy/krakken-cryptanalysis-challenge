@@ -1,0 +1,5 @@
+basis 2048 OK
+word differences 0x4093072054220503 0x902a110281a04983 0x902a591789210953
+64 low-bit cases passed
+new bit 1887 0
+90 mask and values independently reconstructed

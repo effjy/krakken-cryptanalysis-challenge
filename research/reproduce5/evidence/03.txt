@@ -1,0 +1,12 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+Python 3.12.3
+stream fd1f68bb841edb1d659dfba35dae6d03d30e898d6cd6a5e48d80f1f6ca0f623d
+rank 1280
+rank 2048
+first ten pair rank 1280
+visible [3, 4, 8, 9, 12, 13, 17, 18, 22, 26, 27, 31] hidden [0, 2, 5, 7, 21, 23, 28, 30]
+last joint rank 1792
+all independent 1 16
+all independent 2 120
+all independent 3 560
+first deficient (0, 4, 8, 12) 448 of 512

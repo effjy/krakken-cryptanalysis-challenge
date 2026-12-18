@@ -1,0 +1,12 @@
+forward 0 bccb73d8bc86e0b2e5063269b39ebf6c6903686d1fc7a525c4c00aa76837c0ed
+individual >=14, pooled >=15 2048 988
+forward 18 5fd05ee3b14de009c0161e55eae6af5ace37e8a599c216db1751695a7da79c74
+individual >=14, pooled >=15 2048 1976
+forward 36 416579b51d6a6e17a33c17e05c1f89aa33a624ae7015ae4e8dfdd15e60af9cb0
+individual >=14, pooled >=15 2048 2048
+inverse 0 08c46ee50e657c0aa685d0d038b191d41fe93a4bf41f280bc2016d746dda0560
+individual >=14, pooled >=15 2048 988
+inverse 18 4ee31be00dcd6fc06de6e138d3f90db35694130713f652d54c3eac7925f86b67
+individual >=14, pooled >=15 2048 1976
+inverse 36 6d5456a703ad778a129666d7beb7efd6f546dce8a00209aed8439d526e4817e5
+individual >=14, pooled >=15 2048 2048

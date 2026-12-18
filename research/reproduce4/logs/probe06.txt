@@ -1,0 +1,4 @@
+k 2 constant projections [(0, 0), (1, 1)]
+k 3 constant projections [(0, 0)]
+2 0 524288 0 0 0 3
+2 0 524292 0 0 0 3

@@ -1,0 +1,12 @@
+square image 256
+input basis,output basis [1, 2, 4, 8, 16, 32, 64, 128] [19, 38, 76, 152, 49, 98, 196, 137]
+input basis,output basis [1, 4, 16, 64, 29, 116, 205, 19] [19, 76, 49, 196, 246, 219, 138, 4]
+input basis,output basis [1, 16, 29, 205, 76, 180, 143, 24] [19, 49, 246, 138, 16, 150, 104, 169]
+input basis,output basis [1, 29, 76, 143, 157, 106, 70, 93] [19, 246, 16, 104, 127, 24, 174, 50]
+input basis,output basis [1, 76, 157, 70, 95, 253, 217, 129] [19, 16, 127, 174, 20, 217, 247, 154]
+input basis,output basis [1, 95, 133, 130, 2, 190, 23, 25] [19, 20, 214, 175, 38, 40, 72, 186]
+input basis,output basis [1, 133, 2, 23, 4, 46, 8, 92] [19, 214, 38, 72, 76, 144, 152, 33]
+input basis,output basis [1, 157, 95, 217, 133, 230, 130, 18] [19, 127, 20, 247, 214, 69, 175, 23]
+solutions 8
+field multipliers []
+commuting scalars [0, 1]

@@ -1,0 +1,15 @@
+all nonzero S derivatives full affine span
+ranks [((3, 8), 8), ((4, 8), 32), ((4, 9), 16), ((4, 10), 8), ((5, 8), 8), ((5, 9), 16), ((5, 10), 16), ((5, 11), 8), ((6, 10), 8), ((6, 11), 8)] unseen odd []
+B power,fixed dimension 1 10
+B power,fixed dimension 2 20
+B power,fixed dimension 3 32
+B power,fixed dimension 6 64
+B power,fixed dimension 12 128
+B power,fixed dimension 24 256
+B power,fixed dimension 48 512
+B power,fixed dimension 64 640
+B power,fixed dimension 96 1024
+B power,fixed dimension 192 2048
+linear fixed dimension 1
+linear fixed dimension 3
+linear fixed dimension 3

@@ -1,0 +1,15 @@
+support 3 0 15 6 2867 Counter({6: 2807, 5: 60})
+support 3 1 12 4 806 Counter({4: 805, 3: 1})
+support 3 2 14 6 8988 Counter({6: 8781, 5: 205, 4: 2})
+support 3 3 13 6 3685 Counter({6: 3610, 5: 75})
+relaxed 3 21
+support 4 0 15 5 17127 Counter({5: 16855, 4: 268, 3: 4})
+support 4 1 12 3 949 Counter({3: 948, 2: 1})
+support 4 2 14 5 48133 Counter({5: 47512, 4: 613, 3: 8})
+support 4 3 13 5 19851 Counter({5: 19580, 4: 267, 3: 4})
+relaxed 4 14
+support 5 0 15 3 637 Counter({3: 632, 2: 5})
+support 5 1 12 2 373 Counter({2: 373})
+support 5 2 14 3 1284 Counter({3: 1280, 2: 4})
+support 5 3 13 3 636 Counter({3: 632, 2: 4})
+relaxed 5 11

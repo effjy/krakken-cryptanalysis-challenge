@@ -1,0 +1,49 @@
+row 0 0 0 0 0 0 60 2807 74554 1279620
+row 1 0 0 0 1 805 70704 2585464
+row 2 0 0 0 0 2 205 8781 257456 4480951
+row 3 0 0 0 0 0 75 3610 111615 2238288
+best 29 key 0000 low 0 rows 301 704 704 301
+best 28 key 0000 low 1 rows 30f 307 7691 7799
+best 26 key 0001 low 0 rows bce6 b8e6 601 1
+best 24 key 4ed8 low 1 rows a91f c585 1a5a c78e
+limits 22 23 26 optimum 24 trials 51997
+row 0 0 0 0 4 268 16855 709877
+row 1 0 0 1 948 202874
+row 2 0 0 0 8 613 47512 2261188
+row 3 0 0 0 4 267 19580 920751
+best 22 key 0000 low 1 rows 8d0e8c 19add1 85e62 9d6c3f
+best 21 key 0034 low 0 rows 7bc8fb bb8f0f 4d16a7 e5c753
+best 20 key 08f5 low 1 rows 7c5f3 cc39f6 a8d07b 888976
+best 19 key 64c8 low 1 rows e7b55c 37b2a0 d65646 970bde
+limits 14 16 18 optimum 19 trials 23455
+row 0 0 0 5 632 66706
+row 1 0 0 373 241200
+row 2 0 0 4 1280 158290
+row 3 0 0 4 632 69460
+best 15 key 0b3c low 1 rows 69f2d329 f6382ea2 25165f83 c3eae803
+best 14 key 3614 low 0 rows dae6bddc 4fbf5de0 e3c30ccc 5e57eac6
+limits 11 12 13 optimum 14 trials 8196
+row 0 0 0 0 0 1 73 2749 74536 1280040
+row 1 0 0 0 1 804 70692 2585611
+row 2 0 0 0 0 3 197 8783 257606 4480417
+row 3 0 0 0 0 4 78 3597 111313 2239769
+best 29 key 0000 low 0 rows 40fb 63e6 46f5 65e8
+best 28 key 0002 low 1 rows 79b2 75b3 bd34 b435
+best 27 key 003e low 1 rows a7fa 496b 7427 e7b6
+best 26 key 02da low 0 rows 7c5f b92c cd13 bc62
+best 25 key 37d4 low 0 rows 9ff6 c684 c210 3355
+limits 20 23 25 optimum 25 trials 70065
+row 0 0 0 0 0 288 16971 709614
+row 1 0 0 1 956 202844
+row 2 0 0 0 5 619 47639 2260629
+row 3 0 0 0 2 288 19462 921249
+best 22 key 0001 low 0 rows 67bb2e 2c10cd bf54ff f68d1c
+best 20 key 0003 low 0 rows 19b559 77e275 65dd9b de4b7
+best 19 key 2c3f low 0 rows 13b6ab 67cc0c 2d2f99 278212
+limits 17 18 19 optimum 19 trials 6388
+row 0 0 0 3 647 66757
+row 1 0 0 371 241211
+row 2 0 0 5 1254 158255
+row 3 0 0 3 633 69488
+best 15 key 12ca low 1 rows bd083d93 e370f2 c87fd2d2 e029cca1
+limits 11 12 14 optimum 15 trials 17834

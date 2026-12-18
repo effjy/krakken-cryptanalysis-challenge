@@ -1,0 +1,9 @@
+hashes 504c644137cbaa0a2e254a3a04653a2457313eeb0cef26ab1e1c8ff6745cb260 8dddcd99d3f31b1630191d0287db5beecea02a405384e258e6526c53ea4bce0c
+input bytes, group, augmented rank 256 0 4097
+input bytes, group, augmented rank 256 1 4097
+input bytes, group, augmented rank 256 2 4097
+input bytes, group, augmented rank 256 3 4097
+input bytes, group, augmented rank 159 0 3321
+input bytes, group, augmented rank 159 1 3321
+input bytes, group, augmented rank 159 2 3321
+input bytes, group, augmented rank 159 3 3321

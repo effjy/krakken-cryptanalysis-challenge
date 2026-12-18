@@ -1,0 +1,8 @@
+0 21 Counter({0: 5985})
+1 16 Counter({0: 1818, 1: 2})
+2 20 Counter({0: 4845})
+3 18 Counter({0: 3060})
+
+real	0m1.718s
+user	0m1.706s
+sys	0m0.007s

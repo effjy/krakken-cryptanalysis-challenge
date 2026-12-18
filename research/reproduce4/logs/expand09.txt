@@ -1,0 +1,127 @@
+row 0 0 0 0 0 0 60 2807 74554 1279620
+row 1 0 0 0 1 805 70704 2585464
+row 2 0 0 0 0 2 205 8781 257456 4480951
+row 3 0 0 0 0 0 75 3610 111615 2238288
+expanded 50034 0 9 230
+limits 22 23 26 optimum 24 trials 1224
+row 0 0 0 0 4 268 16855 709877
+row 1 0 0 1 948 202874
+row 2 0 0 0 8 613 47512 2261188
+row 3 0 0 0 4 267 19580 920751
+expanded 436 0 8 5316
+expanded 436 1 5 283
+expanded 6026 0 9 59490
+expanded 6026 1 6 10363
+best 18 key 178a low 0 rows 4a9d10 5e5f07 5e5f07 5e5f07
+best 18 key 178a low 1 rows d38dfa c6efed 5e5f07 5e5f07
+expanded 6443 1 5 288
+expanded 6443 3 7 448
+expanded 7775 1 5 273
+expanded 9875 0 7 293
+expanded 9875 1 5 282
+expanded 9875 3 7 453
+expanded 12251 0 7 295
+expanded 12251 1 5 275
+expanded 14439 0 7 302
+expanded 19575 1 5 284
+expanded 20318 1 5 288
+expanded 20327 1 5 282
+expanded 24411 1 5 283
+expanded 25918 0 8 5284
+expanded 25918 1 5 274
+expanded 32729 0 7 329
+expanded 32729 1 5 292
+expanded 32935 0 9 59546
+expanded 32935 1 7 171023
+expanded 32935 2 7 1044
+expanded 32935 3 7 451
+best 17 key 80a7 low 0 rows 514194 1f2314 cf5c7c cf5c7c
+best 18 key 80a7 low 1 rows 805528 cfe6a8 cf5c7c cf5c7c
+expanded 33704 1 5 272
+expanded 34711 1 5 286
+expanded 34993 0 7 318
+expanded 37647 1 5 277
+expanded 40437 1 5 275
+expanded 49744 1 5 287
+limits 14 16 18 optimum 19 trials 733884
+row 0 0 0 5 632 66706
+row 1 0 0 373 241200
+row 2 0 0 4 1280 158290
+row 3 0 0 4 632 69460
+expanded 6780 0 5 55
+expanded 8013 0 6 2820
+expanded 8013 1 5 71551
+best 13 key 1f4d low 0 rows 1b3b2802 8199291d 828d7345 828d7345
+expanded 14968 0 5 62
+expanded 15311 0 5 64
+expanded 15988 0 5 64
+expanded 15988 1 4 786
+expanded 22416 0 5 64
+expanded 44466 0 5 65
+expanded 44466 1 4 800
+expanded 48832 0 5 67
+expanded 54513 0 5 69
+expanded 64910 0 5 77
+limits 11 12 13 optimum 14 trials 145462
+row 0 0 0 0 0 1 73 2749 74536 1280040
+row 1 0 0 0 1 804 70692 2585611
+row 2 0 0 0 0 3 197 8783 257606 4480417
+row 3 0 0 0 0 4 78 3597 111313 2239769
+expanded 34583 0 9 197
+expanded 34583 1 7 662
+expanded 43262 0 9 237
+expanded 46648 0 9 214
+expanded 46648 1 7 663
+expanded 46648 3 9 477
+expanded 49429 0 9 239
+expanded 49429 1 7 676
+limits 20 23 25 optimum 24 trials 7243
+row 0 0 0 0 0 288 16971 709614
+row 1 0 0 1 956 202844
+row 2 0 0 0 5 619 47639 2260629
+row 3 0 0 0 2 288 19462 921249
+expanded 2891 0 7 278
+expanded 2891 1 5 269
+expanded 5336 1 5 273
+expanded 13453 0 7 288
+expanded 17417 1 5 284
+expanded 20641 0 7 312
+expanded 22217 0 7 293
+expanded 22217 1 5 281
+expanded 25700 0 7 329
+expanded 25700 1 5 280
+expanded 29175 1 5 274
+expanded 33231 1 5 273
+expanded 62476 1 5 280
+limits 17 18 19 optimum 19 trials 17617
+row 0 0 0 3 647 66757
+row 1 0 0 371 241211
+row 2 0 0 5 1254 158255
+row 3 0 0 3 633 69488
+expanded 4367 0 5 60
+expanded 4400 0 5 66
+expanded 6343 0 5 57
+best 13 key 18c7 low 0 rows 43bbd01f cd4cfc07 f6c25597 f6c25597
+expanded 7445 0 6 2880
+expanded 7445 1 4 788
+expanded 7445 3 5 79
+expanded 11408 1 4 784
+expanded 17873 0 5 69
+expanded 17873 1 4 795
+expanded 17879 1 4 794
+expanded 17879 2 5 178
+expanded 20031 0 5 61
+expanded 22187 0 5 67
+expanded 22187 1 4 793
+expanded 23760 0 5 69
+expanded 26176 0 5 66
+expanded 26958 0 5 64
+expanded 26958 1 4 798
+expanded 35948 0 5 69
+expanded 40263 0 5 68
+expanded 44221 0 5 68
+expanded 58547 0 5 75
+expanded 58547 1 4 798
+expanded 59869 0 5 67
+expanded 61959 0 5 72
+limits 11 12 14 optimum 14 trials 13891

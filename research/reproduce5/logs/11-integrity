@@ -1,0 +1,21 @@
+baseline files 115
+13 byte-identical replay outputs plus nested 06 comparisons
+02 split records agree
+17781579050a1143953928e3f5fe1aed1e09b029da3a54f53fb62159207ea42b confirmed
+23e6450f921b61cc040961c286597f9ce411fd1992d94dfb072d3ce0063dabd7 confirmed
+3ff43f997a528d357a3f9fc66d0d77a0e12c223db18aff30a99a2967768063f4 confirmed
+4e5b3321b03f6d9eebab6d8aba8b72f224ed3c177c1161a48bd8a3d4d689aada confirmed
+504c644137cbaa0a2e254a3a04653a2457313eeb0cef26ab1e1c8ff6745cb260 confirmed
+5777c0748a53b4a8b028540f679c44c6b58f0805dcb0cf5e51b4b6f24f0eed15 confirmed
+68cfa533b7d3132a0def89c747805dece269b6b1ce1ea5db324745d13d17685f confirmed
+72af8c2766c698a2788f571586d6016dfa7616700b511ffc60852ca5cf6dbef5 confirmed
+8dddcd99d3f31b1630191d0287db5beecea02a405384e258e6526c53ea4bce0c confirmed
+a02763bf6a7101f2132f4805aa75a0af5184b3989bf3fb0eab52dcbe3980c0d3 confirmed
+a7f5d6606ff3174a0b95b285238c968ffedc5c0407609c3df7493eed0b57a720 confirmed
+c336e19324d6fc5c2a83e616a526a17b0d2a7c6316ca468fc0a6a636401e8509 confirmed
+efe33bace5a72d296fae71a37f8579856740986b6476174c7ded6467af97b432 confirmed
+f2a826525e8b0269094b3f960f23388ff7e78707a0632754e80125d5c487b901 confirmed
+fd1f68bb841edb1d659dfba35dae6d03d30e898d6cd6a5e48d80f1f6ca0f623d confirmed
+distinct prior evidence hash strings 15
+register 50 Counter({'A': 50, 'R': 31, 'C': 8, 'I': 6, 'H': 4, 'X': 3, 'S': 3, 'U': 2})
+origins Counter({'K': 21, 'G': 13, 'P': 10, 'E': 6})

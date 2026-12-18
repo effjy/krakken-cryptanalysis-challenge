@@ -1,0 +1,4 @@
+minimum count U 16
+H counts by initial pair and total Counter({((6, 2), 20): 4, ((7, 1), 20): 1})
+R15.12 error under 0.0078 0.007771258425714292
+R15.9 error under 0.008984 0.0089838189796954

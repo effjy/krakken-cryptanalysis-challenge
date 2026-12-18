@@ -1,0 +1,7 @@
+L efe33bace5a72d296fae71a37f8579856740986b6476174c7ded6467af97b432
+directions, distinct supports 40545 20996
+cells min,max 31 68
+largest union rank 915
+record rank, byte, XOR, cells 915 129 49 68
+maximum rank 915 minimum free bits 357
+unrestricted maximum cells 68

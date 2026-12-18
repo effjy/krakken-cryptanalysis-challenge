@@ -1,0 +1,4 @@
+1 cells 128 sets rank 16
+2 cells 8128 sets rank 32
+3 cells 341376 sets rank 48
+4 cells 10668000 sets rank 64

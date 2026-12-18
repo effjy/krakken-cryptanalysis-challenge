@@ -1,0 +1,5 @@
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+size 16384 directions 16383 representatives 134209536 zero 0 repeated 0
+size 262144 directions 2047 representatives 268304384 zero 0 repeated 0
+a02763bf6a7101f2132f4805aa75a0af5184b3989bf3fb0eab52dcbe3980c0d3  -
+23e6450f921b61cc040961c286597f9ce411fd1992d94dfb072d3ce0063dabd7  -

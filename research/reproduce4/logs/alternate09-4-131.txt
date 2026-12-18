@@ -1,0 +1,55 @@
+row 0 0 0 0 0 288 16971
+row 1 0 0 1 956 202844
+row 2 0 0 0 5 619 47639 2260629
+row 3 0 0 0 2 288 19462 921249
+expanded 2891 0 7 278
+expanded 2891 1 5 269
+expanded 5280 0 6 11
+expanded 5336 1 5 273
+expanded 9261 0 6 17
+expanded 9640 0 6 11
+expanded 11413 0 6 10
+expanded 11751 0 6 11
+expanded 12346 0 6 13
+expanded 13453 0 7 288
+expanded 16314 0 6 8
+expanded 17417 0 6 16
+expanded 17417 1 5 284
+expanded 19350 0 6 9
+expanded 20641 0 7 312
+expanded 21128 0 6 13
+expanded 22217 0 7 293
+expanded 22217 1 5 281
+expanded 24125 0 6 19
+expanded 24358 0 6 18
+expanded 25700 0 7 329
+expanded 25700 1 5 280
+expanded 25839 0 6 12
+expanded 28582 0 6 13
+expanded 28713 0 6 10
+expanded 28847 0 6 7
+expanded 29175 0 6 11
+expanded 29175 1 5 274
+expanded 31343 0 6 15
+expanded 33231 0 6 10
+expanded 33231 1 5 273
+expanded 35504 0 6 16
+expanded 36811 0 6 9
+expanded 37487 0 6 8
+expanded 39290 0 6 17
+expanded 39696 0 6 13
+expanded 39717 0 6 13
+expanded 42186 0 6 10
+expanded 42683 0 6 6
+expanded 42988 0 6 7
+expanded 44058 0 6 4
+expanded 44208 0 6 14
+expanded 48021 0 6 14
+expanded 52823 0 6 11
+expanded 53241 0 6 11
+expanded 55092 0 6 9
+expanded 56210 0 6 18
+expanded 61262 0 6 5
+expanded 62476 0 6 11
+expanded 62476 1 5 280
+limits 17 17 18 cutoff 19 trials 17617

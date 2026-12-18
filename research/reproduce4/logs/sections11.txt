@@ -1,0 +1,38 @@
+
+## K11-04 | Absorption, entropy and squeezing
+
+Analytical theorem. Write a state as (R,C) with 1280 rate and 768 capacity bits. For k free full blocks from zero, let N_k(c) count histories ending at capacity c, including multiplicity. Define M_cd by counting rate strings r with capacity of F(r,c) equal to d. Row and column sums are exactly 2^1280 by bijectivity. Each history at c can choose every pre-permutation rate exactly once. Thus N_{k+1}=N_k M in row convention. The multiplicity of a particular next state y is N_k(capacity(F inverse(y))). Fixed suffixes merely relabel states. This counting argument needs no random model. Exact support after the step is 2^1280 times the number of positive N_k, and K10-04 gives at least 769×2^1280 states after two blocks.
+
+For an independent uniform new block the capacity law evolves by the doubly stochastic M/2^1280. It is a mixture of permutations in the sense that each new mass is a convex average of old masses with both sums one. Jensen's inequality gives nondecreasing capacity Shannon entropy, nonincreasing maximum mass and nonincreasing sum of squares. The full-state Shannon entropy after the step is exactly 1280+H(C), a gain of 1280−H(R|C). Equality of old and new state entropy requires uniform conditional rates on all occupied capacities. Min-entropy and collision entropy after the step likewise equal 1280 plus their respective previous capacity entropies by direct replication of masses. No irreducibility, convergence speed or uniformity on reachable states follows. With a correlated block chosen equal to R the pre-permutation rate instead collapses to zero.
+
+For any state law and t≥1 successive full rate observations Y, the compatible initial states are a subset of the first rate fiber. Consequently H(state)−768 ≤ H(Y) ≤ min(H(state),1280t), and all future observations together add at most 768 conditional bits after the first rate. For uniform initial state each marginal is uniform and the total correlation (sum of marginal entropies minus joint entropy) is at least 1280t−2048, hence at least 512 bits for two blocks. For a q-bit first prefix the corresponding remaining entropy ceiling is 2048−q for q≤1280. These bounds describe information, without specifying any efficient predictor. Finite permutation trajectories are periodic from their start. Reading a shorter output takes the same initial bytes because output length never enters the permutation. No ideal-permutation premise is used.
+
+## K11-05 | First-chi substitution counts
+
+Exact finite proof with K10-01/02 definitions. For equal final lengths and arbitrary common pre-absorption states the newly attained minima are 24 at 33–40, 22 at 41–56 and 21 at 57–64. The complete current table follows.
+
+| Bytes | Initial zero | Arbitrary common state |
+|---|---|---|
+|1–8|67,65,64,63,62,61,61,60|57–68 bounds|
+|9–24|25|25|
+|25–40|24|24|
+|41–56|22|22|
+|57–64|21|21|
+|65–72|14–21 bounds|14–21 bounds|
+|73–88|12–21 bounds|12–21 bounds|
+|89–120|11|11|
+|121|8|8|
+|122–152|6|6|
+|153–159|5|5|
+
+The first row bounds follow from K10's local minimum and two operations per cell on a 34-cell direction. Other inherited rows use K10-01/02 and K05-05. Empty equal pairs cannot differ. Unequal lengths remain separate. In particular K10-02 gives 12 at m=88–95 for 8≤n<m and at least 12 for smaller n. K07-04's fixed-direction tests do not exclude alternative differences.
+
+Write U for rate XOR occupying columns 0,1 and T=theta(U). Nonzero parity of either column forces every row of T active through exterior column 7 or 2. Each row is supported within 7,0,1,2. shift11 applies the K10 kernel enumeration to these four columns. For each row at one byte offset enumerate every possible cell mask of size b=6,4,6,6 respectively over reachable positions. Eliminate the 32 input bit images outside that mask and expand all nonzero kernel images. This includes every smaller mask by extension. Results contain 2818,781,9008,3579 images with local minima 7,4,6,7. Different slices occupy disjoint routed bits, hence cell masks unite. Of all shifted pairs fitting the caps only adjacent offsets survive, two pairs in row zero and 19 in row three costing ≥10 and ≥9. No three offsets are mutually adjacent on the eight-cycle. Thus rows together cost at least 24. Kernel work scales with binomial support counts plus expansion and four quadratic mask comparisons per row.
+
+With zero parity T=U. two11 enumerates 65535 nonzero two-column byte values per row. The local cost for aligned differences p,q is one per occupied cell plus one if p differs from q and no u solves S(u) XOR S(u XOR p XOR q)=q. For one slice the row minima are 12,6,11,11. For multiple slices the minimum pair unions are 11,8,11,11. Three active rows therefore cost ≥28. A lone row cannot have zero column parities. Two rows must be identical in both columns.
+
+For row pairs 01,02,03,12,13,23 the one-slice minima are 22,26,26,23,21,26. Grouping values by cell mask, test every mask pair at separations 1–4 using cyclic rotation. The packed mask reverses byte order, so the second value is placed at offset 8−j. Only adjacent slices allow union below 22. All qualifying value pairs (41,3,23 in pairs 01,12,13) cost at least 30. A third slice cannot fit. These are exact exclusions costing four quadratic comparisons per distinct mask set (at most 5553 masks) plus rescoring the survivors. Sentinel 999 means empty or unscored for single-row union tests.
+
+Through length 40 only one lane of column one is available, so zero parity forces it zero and K10's length-32 bound applies. Through 56 pair 13 cannot use column one, again reducing that pair to the one-column bound. At 41 the repeated column-byte pair (2,2) in rows 0,1 attains 22. At 57 the pair (117,90) in rows 1,3 attains 21. Witnesses use respectively 15 and 19 raw bytes, 13 and 15 occupied cells. Full target ranks 32 and 72 for jointly cancelling first S inputs allow arbitrary common offsets and longer prefixes. The saved padded pairs were checked by actual scalar chi output byte weight, exact by S bijectivity.
+
+For 65–72 any nonzero column two has nonzero parity, forcing all four T rows via column three. Each has a slice in at most five columns, so branch nine and the K02-02 routing bound give 4+2+4+4=14. Through 88, if a row vanishes the K10-02 three-column argument forces endpoint parities zero and two or more rows cost at least 12. A single active row could occupy only interior column one, forcing a nonzero rotated copy in U lane 11, unavailable through 88. Hence the stated lower bounds. The length-57 witness supplies both upper bounds. The cell table alone would not establish the operation table.

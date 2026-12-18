@@ -1,0 +1,17 @@
+row 0 0 0 0 0 0 60 2807 74554
+row 1 0 0 0 1 805 70704 2585464
+row 2 0 0 0 0 2 205 8781 257456 4480951
+row 3 0 0 0 0 0 75 3610 111615 2238288
+expanded 18509 0 8 20
+expanded 23757 0 8 14
+expanded 29320 0 8 12
+expanded 34060 0 8 39
+expanded 34590 0 8 41
+expanded 34817 0 8 19
+expanded 40052 0 8 12
+expanded 42419 0 8 38
+expanded 46652 0 8 20
+expanded 50007 0 8 17
+expanded 50034 0 9 230
+expanded 62330 0 8 16
+limits 22 22 25 cutoff 24 trials 1224

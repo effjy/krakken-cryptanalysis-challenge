@@ -1,0 +1,63 @@
++ export TMPDIR=/home/user/Krakken-Blind-Research
++ TMPDIR=/home/user/Krakken-Blind-Research
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
++ gcc --version
++ head -1
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
++ g++ --version
++ head -1
+g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
++ python3 --version
+Python 3.12.3
++ gcc -O3 -fPIC -c krakken.c -o experiments/src09.o
++ gcc -O3 -pthread -shared -fPIC experiments/model04.c experiments/src09.o -o experiments/check09.so
++ g++ -O3 -std=c++17 -pthread experiments/slice09.cpp experiments/src09.o -o experiments/slice09
++ for r in 3 131
++ for s in 3 4 5
++ case $s in
++ set -- 8 6 8 8
++ ./experiments/slice09 3 3 8 6 8 8
++ ./experiments/slice09 3 3 7 6 8 8
++ python3 - 3 3
++ for s in 3 4 5
++ case $s in
++ set -- 6 4 6 6
++ ./experiments/slice09 4 3 6 4 6 6
++ ./experiments/slice09 4 3 5 4 6 6
++ python3 - 4 3
++ for s in 3 4 5
++ case $s in
++ set -- 4 3 4 4
++ ./experiments/slice09 5 3 4 3 4 4
++ ./experiments/slice09 5 3 3 3 4 4
++ python3 - 5 3
++ for r in 3 131
++ for s in 3 4 5
++ case $s in
++ set -- 8 6 8 8
++ ./experiments/slice09 3 131 8 6 8 8
++ ./experiments/slice09 3 131 7 6 8 8
++ python3 - 3 131
++ for s in 3 4 5
++ case $s in
++ set -- 6 4 6 6
++ ./experiments/slice09 4 131 6 4 6 6
++ ./experiments/slice09 4 131 5 4 6 6
++ python3 - 4 131
++ for s in 3 4 5
++ case $s in
++ set -- 4 3 4 4
++ ./experiments/slice09 5 131 4 3 4 4
++ ./experiments/slice09 5 131 3 3 4 4
++ python3 - 5 131
++ python3 -u experiments/extend09.py
++ python3 -u experiments/global09.py
++ sha256sum -c SOURCE_MANIFEST.sha256
+krakken.c: OK
+krakken.h: OK
+
+real	0m59.946s
+user	0m58.891s
+sys	0m0.949s

@@ -1,0 +1,20 @@
+row 0 cap 5 images 17292 hist Counter({9: 7716, 8: 5147, 10: 3245, 7: 1071, 6: 107, 5: 6})
+pair 1 922 13
+pair 2 922 0
+pair 3 922 0
+pair 4 922 6
+row 2 cap 5 images 48193 hist Counter({9: 18862, 8: 16828, 10: 6608, 7: 5358, 6: 511, 5: 25, 4: 1})
+pair 1 886 1
+pair 2 886 56
+pair 3 886 1
+pair 4 886 0
+row 3 cap 5 images 19872 hist Counter({8: 7129, 9: 6966, 7: 2835, 10: 2448, 6: 469, 5: 24, 4: 1})
+pair 1 833 169
+pair 2 833 0
+pair 3 833 1
+pair 4 833 0
+row 1 cap 3 images 938 hist Counter({5: 364, 4: 319, 6: 175, 3: 80})
+pair 1 30 0
+pair 2 30 0
+pair 3 30 0
+pair 4 30 0
