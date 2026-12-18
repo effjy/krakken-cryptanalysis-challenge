@@ -112,7 +112,7 @@ We welcome full-round attacks, reduced-round advances, counterexamples to publis
 
 ## Research evidence downloads
 
-The five versioned companion archives preserve the operator's research evidence. The two large collections are release-only to keep clones lightweight. Research 19 and 20 artifacts can also be browsed directly in [reproduce4/](research/reproduce4/) and [reproduce5/](research/reproduce5/). See the [research evidence access index](research/README.md#evidence-access-at-a-glance) if a historical ledger link points outside the Git checkout.
+The five versioned companion archives preserve the operator's research evidence. The two large collections are release-only to keep clones lightweight. Research 18–20 artifacts can also be browsed directly in [reproduce3/](research/reproduce3/), [reproduce4/](research/reproduce4/) and [reproduce5/](research/reproduce5/). See the [research evidence access index](research/README.md#evidence-access-at-a-glance) if a historical ledger link points outside the Git checkout.
 
 | Release | Coverage | Compressed archive | SHA-256 manifest |
 | --- | --- | --- | --- |
