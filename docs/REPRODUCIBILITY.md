@@ -1,6 +1,6 @@
 # Reproduce and challenge Krakken results
 
-This document distinguishes the Git checkout, the published research evidence release and historical artifacts whose inclusion or independent validation is not established.
+This document distinguishes the Git checkout, the published research evidence releases and historical artifacts whose inclusion or independent validation is not established. The [research evidence access index](../research/README.md#evidence-access-at-a-glance) provides direct downloads. The large `reproduce/` and `reproduce2/` collections remain release-only to avoid burdening every clone; the Research 19 and 20 evidence directories are also directly browsable in Git.
 
 ## Download the research evidence
 
@@ -23,7 +23,7 @@ mkdir -p reproduce
 tar --zstd -xf Krakken_reproduce_complete.tar.zst -C reproduce/
 ```
 
-Use a fresh working directory and inspect the archive inventory before extraction or execution. Allow space for both compressed and extracted files. The archive contains the **contents** of the reproduction tree, not an outer `reproduce/` directory; extract into that directory to resolve historical paths. Never execute unfamiliar archived binaries or scripts without inspection; use a suitable isolated environment for replays.
+Use a fresh working directory and inspect the archive inventory before extraction or execution. Allow space for both compressed and extracted files. The archive contains the **contents** of the reproduction tree, not an outer `reproduce/` directory; extract into that directory in a standalone working area, or into `research/reproduce/` in a Git checkout to resolve ledger-relative paths where the archived layout matches. Other historical paths may require consulting the extracted inventory. Never execute unfamiliar archived binaries or scripts without inspection; use a suitable isolated environment for replays.
 
 The operator verified the archived NIST package, including the dataset and both reports, before publication. The following commands repeat that integrity check (see Research 06 for the pinned individual digests):
 
@@ -111,7 +111,7 @@ Research 19 companion evidence is available in the [Research Evidence v4.0 relea
 
 Ledger SHA-256 (as supplied): `1e5bee67a08039952808093d72a039ba16724902b7175dcd67f7239bc3db5555`.
 
-Download in a separate working directory, verify the external checksum against the published digest, and inspect the archive inventory before extraction. To resolve the ledger's relative evidence links in a local repository checkout, extract into `research/reproduce4/` (do not commit this directory). Otherwise extract into a fresh `reproduce4/` directory and locate the referenced files there.
+Download in a separate working directory, verify the external checksum against the published digest, and inspect the archive inventory before extraction. The ledger's relative evidence paths now resolve in the [Git-tracked `research/reproduce4/` directory](../research/reproduce4/). For an archive-based reproduction, extract into a separate fresh `reproduce4/` directory and locate the referenced files there; verify the archived manifest rather than overwriting the checkout.
 
 ```sh
 curl -fLO 'https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst'
@@ -132,7 +132,7 @@ Consult the extracted `REPRODUCIBILITY.md`, `THEOREM_INDEX.md` and `FINAL_MATHEM
 
 Research 20 companion evidence is available in the [Research Evidence v5.0 release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0), published December 16, 2026 (UTC): [archive (3,458,720 bytes)](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst) and [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst.sha256). GitHub reports archive SHA-256 `284922fbacab81d2db6c99533ae6c63090697383b8b2d6baad4fdec97a4381d2`. The operator reports verified source (2/2), historical (19/19) and final (195/195) manifest records and archive checksum. Release metadata and the uploaded ledger fingerprints were checked; the downloaded archive and underlying experiments have not been independently replayed here. The release preserves the completed KGMAS campaign, including Astra's comparison, and predates SOL's subsequent independent comparative appendix. It remains unchanged.
 
-The published integrated ledger is byte-identical to the supplied final file (85,490 bytes; SHA-256 `068f13af2a49dff060b293056f4aabebbcc332a1c8492c3cdc032b0c904ce4a6`). Its initial 55,853 bytes match the pre-SOL integrated ledger (SHA-256 `aac6ed8b99b8a3045d90799cb2faf9db624a74dc38c4ea2557ee0a0afa0557c3`), independently checked from the supplied file. The archive contains the original campaign ledger and companion documents, not the later SOL appendix; do not expect its ledger to equal the final Git-tracked ledger. For relative evidence links, extract into `research/reproduce5/` in a local checkout; the evidence is not Git-tracked.
+The published integrated ledger is byte-identical to the supplied final file (85,490 bytes; SHA-256 `068f13af2a49dff060b293056f4aabebbcc332a1c8492c3cdc032b0c904ce4a6`). Its initial 55,853 bytes match the pre-SOL integrated ledger (SHA-256 `aac6ed8b99b8a3045d90799cb2faf9db624a74dc38c4ea2557ee0a0afa0557c3`), independently checked from the supplied file. The archive contains the original campaign ledger and companion documents, not the later SOL appendix; do not expect its ledger to equal the final Git-tracked ledger. The ledger's relative evidence paths now resolve in the [Git-tracked `research/reproduce5/` directory](../research/reproduce5/). For archive-based reproduction, extract into a separate fresh directory and verify the archived manifest.
 
 Download and verify the archive in a separate working directory before extraction:
 
