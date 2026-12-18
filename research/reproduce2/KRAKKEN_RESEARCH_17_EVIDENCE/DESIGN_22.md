@@ -1,0 +1,2 @@
+# Second panel: matched 22D reference (fixed before drawing these bytes)
+One independent 2^22-byte OS-random reference projection, same three DDT statistics as the 17D comparison, compare to Research 02 -036. Chosen to match the major existing theorem; one replicate only, not a calibrated global significance test. No rerolls. Preserve input bytes, exact output and checks. This extension was decided after seeing the 17D results; report that chronology.

@@ -1,0 +1,4 @@
+actual 16 candidate training/validation counts independently verified; two-sided sensitivity flags [(1, 'parity'), (1, 'balanced_table')]
+ideal 16 candidate training/validation counts independently verified; two-sided sensitivity flags []
+historical R1 bit0 ones 0
+1024 Clang selected-byte cross-checks pass; all 32 selected balanced predicates verified

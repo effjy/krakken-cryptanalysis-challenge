@@ -1,0 +1,205 @@
+{
+  "sources": {
+    "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+    "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+  },
+  "ledger_inputs": {
+    "KRAKKEN_RESEARCH_01.md": "9c975990dde7899883d19825494509c1238227b0e0c35995e155ed9c808aeddc",
+    "KRAKKEN_RESEARCH_02.md": "348f6976a4daaf3bf0c85600ceb8f88888902e4ab7f333bb842ef32529ebd152",
+    "KRAKKEN_RESEARCH_03.md": "75ee82f4a0f8258ab783d67f304ad5421f8b575f7da4b2476081f254319b7312",
+    "KRAKKEN_RESEARCH_04.md": "ec460efbfba14d7294d12799227dd032b3aa8e4e84a7b5e8fb6dd930c492aed8",
+    "KRAKKEN_RESEARCH_05.md": "624d6f8c63176f634ec4b74e427438caf34ad739be639719c0f0905de40d0600",
+    "KRAKKEN_RESEARCH_06.md": "e876bf713abb27c56cc674e8ff5b5dbf685da4bafe4a46c34cde8c768e7c4f5d",
+    "KRAKKEN_RESEARCH_07.md": "266da2eb395d72a3b284ed9d5b10be0fe30bd2b87ef246311ffa041a24d31e86",
+    "KRAKKEN_RESEARCH_08.md": "3c40806e238636cbd31154c69ec6901411f6f611ed7acff315a927769dd13131",
+    "KRAKKEN_RESEARCH_09.md": "0fe9d19c3b547165f8f72a31a91534d7f5c490e7b692cf7f0cac7481bb0af1d5",
+    "KRAKKEN_RESEARCH_10.md": "b225bd2073f53cd5ccfbdcaebfa6754de091cf561e5c1ccf5da876160ea72e2a",
+    "KRAKKEN_RESEARCH_11.md": "d6daaec6ecf7f52e236862469603295954aa1819a21c542d33ccddbeca7c366b",
+    "KRAKKEN_RESEARCH_12.md": "fc989c4c54de306a56be4e88e95f03c53cddde06c7a0dd8e46ebe6803872c11d",
+    "KRAKKEN_RESEARCH_13.md": "5fa0dff2a0fe7e70e9b49c0f3508664a8cda8f25cb949b19f4306a0eb17ed7ba",
+    "KRAKKEN_RESEARCH_14.md": "921a279b2e08ea4357070ee8aa084d7b4e45478c7d24a8fe063d17cb6b7d1b57",
+    "KRAKKEN_RESEARCH_15.md": "158286d1aa42187e721cfb291ac64133a1bd1f85b83643b77864f855a9083ca8",
+    "KRAKKEN_RESEARCH_16.md": "bdde6f8897055fcac41de0357b54a80a2558d3443e36ac595b8dde3d9b08a88c"
+  },
+  "archives": [
+    {
+      "iteration": 1,
+      "archive": "KRAKKEN_RESEARCH_17_EVIDENCE.zip",
+      "sha256": "77e054cc226db6adf18c344a7e5293fbd362e593c64488e74d60f1428f8b3fb8",
+      "bytes": 8399051,
+      "manifest_entries": 15,
+      "errors": [],
+      "source_matches": {},
+      "prior_ledger_hash": null,
+      "prior_prefix_bytes": null,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 2,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_2_EVIDENCE.zip",
+      "sha256": "0f83b73d9e270df5aa48ad69df64f3d04da25bfb1a43c7453f2acdf953ae1f6b",
+      "bytes": 71460141,
+      "manifest_entries": 18,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": null,
+      "prior_prefix_bytes": null,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 3,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_3_EVIDENCE.zip",
+      "sha256": "924ff814bd281ac9ab401671baa787f82b625d238cc147dfe7f5e79519f76fea",
+      "bytes": 68574429,
+      "manifest_entries": 20,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "43fc1c6545edecb7cefa911d90d8f3f98ed25c3795b941db171c978e02e08ca6",
+      "prior_prefix_bytes": 33851,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 4,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_4_EVIDENCE.zip",
+      "sha256": "4b05ac6ee5bbff32fc6f27a32c4deeb8ad6e0cc5c7d9f0e4e0d46ae8f627f4bd",
+      "bytes": 88170458,
+      "manifest_entries": 33,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "114b3f5bce8da5cddcc18c01cf37d2834d15509675e4793ce0c8b7f151eb4e38",
+      "prior_prefix_bytes": 43548,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 5,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_5_EVIDENCE.zip",
+      "sha256": "bdb30085d97e81a6fe267021d56bfd34a38bfe86548abfa1c0be624af9ab6e4f",
+      "bytes": 38542991,
+      "manifest_entries": 33,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "26abdbbc3ed79df015da0551fa76cac2a186abc70fa453aa263b822b34b27991",
+      "prior_prefix_bytes": 55439,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 6,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_6_EVIDENCE.zip",
+      "sha256": "fb0bf2ac49fc4d0781497c3a3857cbe77cdc56a4356a91606f0b0e92744ff683",
+      "bytes": 36356869,
+      "manifest_entries": 24,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "f9b8099a8e9a78339ac59fdd402f6f9cbd9b315f00c994e8a3cecb7d13af1180",
+      "prior_prefix_bytes": 67890,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 7,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_7_EVIDENCE.zip",
+      "sha256": "b88aaad102ebd7cddb65e4fb44abd1e6bea3782747323a33c73f49abfb837638",
+      "bytes": 29601067,
+      "manifest_entries": 21,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "bcee6e3f112e4153fb104f157c5452c231a008afd21f7b2eac37dbe12dc4ada4",
+      "prior_prefix_bytes": 78046,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 8,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_8_EVIDENCE.zip",
+      "sha256": "dadbb02154780c6afebf5e17439be2d2b28750cfd3264b42b9d1d86c0ed403e1",
+      "bytes": 28373996,
+      "manifest_entries": 28,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "a332c6fe433f0c178349c1a135910b2b6e0777cfd0c9c15ff81e55f52710bab0",
+      "prior_prefix_bytes": 90080,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 9,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_9_EVIDENCE.zip",
+      "sha256": "e65741b6206f47b3f02430539732f5dba0d29f0baf424b6f2986783f40df4002",
+      "bytes": 169193672,
+      "manifest_entries": 28,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "c1419d03b9f332a6fe7116a0035d806aa5b409280bd257f95ef58c4d5dfafebb",
+      "prior_prefix_bytes": 100963,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 10,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_10_EVIDENCE.zip",
+      "sha256": "97468eaf3a5b59f2c4d6d37ba4c22330d44a6bae31214a97ec21152b3a09c769",
+      "bytes": 57993380,
+      "manifest_entries": 26,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "bf1eb0312fcc02e5e9e083e04a213b05eed8018cb07d1a630716df9c65c3b74d",
+      "prior_prefix_bytes": 110652,
+      "zip_crc": "PASS"
+    },
+    {
+      "iteration": 11,
+      "archive": "KRAKKEN_RESEARCH_17_ITERATION_11_EVIDENCE.zip",
+      "sha256": "a78464197600d7e5c7c6c8a35325ebcaaf5449490b912a8a9d7aeb1a354d1f8c",
+      "bytes": 103397364,
+      "manifest_entries": 98,
+      "errors": [],
+      "source_matches": {
+        "krakken.c": "4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6",
+        "krakken.h": "83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c"
+      },
+      "prior_ledger_hash": "a080df4b728bf4580b717482a3cc16105c602cafe17aa574f3d22856569fc50f",
+      "prior_prefix_bytes": 121444,
+      "zip_crc": "PASS"
+    }
+  ],
+  "ideal_bound_exponents": {
+    "64": -639,
+    "128": -511,
+    "192": -383,
+    "256": -255
+  },
+  "zero_event_upper95": {
+    "1024": 0.002921244635388028,
+    "2304": 0.0012993860873960197,
+    "4096": 0.0007311125564754343,
+    "4160": 0.0007198687204710677
+  },
+  "rank_failure_upper_exponents": {
+    "2048x2304": -255,
+    "4096x4160": -63,
+    "2048x4096": -2047
+  }
+}

@@ -1,0 +1,17 @@
+graph rank 456
+actual 1 rank 456 456 s12 512 512 zero 65536 65536 flags 32
+actual 2 rank 697 697 s12 4096 4096 zero 3973 4212 flags 0
+actual 3 rank 697 697 s12 4096 4096 zero 3877 4189 flags 0
+actual 4 rank 697 697 s12 4096 4096 zero 4014 4176 flags 0
+actual 5 rank 697 697 s12 4096 4096 zero 3971 4190 flags 0
+actual 6 rank 697 697 s12 4096 4096 zero 4058 4214 flags 0
+actual 7 rank 697 697 s12 4096 4096 zero 3938 4169 flags 0
+actual 8 rank 697 697 s12 4096 4096 zero 3969 4197 flags 0
+ideal 1 rank 697 697 s12 4096 4096 zero 3937 4248 flags 0
+ideal 2 rank 697 697 s12 4096 4096 zero 4047 4208 flags 0
+ideal 3 rank 697 697 s12 4096 4096 zero 4016 4139 flags 0
+ideal 4 rank 697 697 s12 4096 4096 zero 3956 4220 flags 0
+ideal 5 rank 697 697 s12 4096 4096 zero 3970 4226 flags 0
+ideal 6 rank 697 697 s12 4096 4096 zero 3958 4221 flags 0
+ideal 7 rank 697 697 s12 4096 4096 zero 4029 4188 flags 0
+ideal 8 rank 697 697 s12 4096 4096 zero 3960 4167 flags 0

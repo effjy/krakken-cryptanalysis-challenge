@@ -1,0 +1,677 @@
+{
+  "cube": [
+    {
+      "round": 1,
+      "ones": [
+        0,
+        0,
+        0
+      ],
+      "p": [
+        4.656612873077393e-10,
+        4.656612873077393e-10,
+        4.656612873077393e-10
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 3,
+      "zero_coordinates": [
+        11,
+        907,
+        1374
+      ],
+      "one_coordinates": [],
+      "mean_weight": 1026.84375
+    },
+    {
+      "round": 2,
+      "ones": [
+        15,
+        19,
+        20
+      ],
+      "p": [
+        0.860050065908581,
+        0.37708558747544885,
+        0.21532714972272515
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1029.03125
+    },
+    {
+      "round": 3,
+      "ones": [
+        11,
+        13,
+        13
+      ],
+      "p": [
+        0.11018416518345475,
+        0.37708558747544885,
+        0.37708558747544885
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1020.40625
+    },
+    {
+      "round": 4,
+      "ones": [
+        15,
+        14,
+        16
+      ],
+      "p": [
+        0.860050065908581,
+        0.5966148958541453,
+        1.0
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1017.15625
+    },
+    {
+      "round": 5,
+      "ones": [
+        21,
+        21,
+        16
+      ],
+      "p": [
+        0.11018416518345475,
+        0.11018416518345475,
+        1.0
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.25
+    },
+    {
+      "round": 6,
+      "ones": [
+        9,
+        11,
+        17
+      ],
+      "p": [
+        0.020061607006937265,
+        0.11018416518345475,
+        0.860050065908581
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1026.375
+    },
+    {
+      "round": 7,
+      "ones": [
+        19,
+        16,
+        21
+      ],
+      "p": [
+        0.37708558747544885,
+        1.0,
+        0.11018416518345475
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1022.6875
+    },
+    {
+      "round": 8,
+      "ones": [
+        16,
+        15,
+        19
+      ],
+      "p": [
+        1.0,
+        0.860050065908581,
+        0.37708558747544885
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1025.09375
+    }
+  ],
+  "rx": [
+    {
+      "round": 1,
+      "ones": [
+        2
+      ],
+      "p": [
+        0.0
+      ],
+      "log2_p_upper_if_underflow": [
+        -16355.999911936822
+      ],
+      "constant_coordinates": 31,
+      "zero_coordinates": [
+        281,
+        478,
+        479,
+        480,
+        733,
+        734,
+        735,
+        736,
+        825,
+        990,
+        991,
+        992,
+        1080,
+        1081,
+        1216,
+        1247,
+        1248,
+        1337,
+        1472,
+        1504,
+        1559,
+        1560,
+        1561,
+        1592,
+        1593,
+        1728,
+        1760,
+        1817,
+        2014,
+        2015,
+        2016
+      ],
+      "one_coordinates": [],
+      "mean_weight": 816.2213745117188
+    },
+    {
+      "round": 2,
+      "ones": [
+        8070
+      ],
+      "p": [
+        0.057635163944638926
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.0233154296875
+    },
+    {
+      "round": 3,
+      "ones": [
+        8294
+      ],
+      "p": [
+        0.11275071521006089
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.923095703125
+    },
+    {
+      "round": 4,
+      "ones": [
+        8238
+      ],
+      "p": [
+        0.4771240751356483
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.9434204101562
+    },
+    {
+      "round": 5,
+      "ones": [
+        8301
+      ],
+      "p": [
+        0.09001309081270649
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.9803466796875
+    },
+    {
+      "round": 6,
+      "ones": [
+        8126
+      ],
+      "p": [
+        0.3061009200510708
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.8507080078125
+    },
+    {
+      "round": 7,
+      "ones": [
+        8178
+      ],
+      "p": [
+        0.8329368416695518
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.232666015625
+    },
+    {
+      "round": 8,
+      "ones": [
+        8128
+      ],
+      "p": [
+        0.32110610750808266
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.9122924804688
+    }
+  ],
+  "cube_ref": [
+    {
+      "round": 1,
+      "ones": [
+        11,
+        15,
+        17
+      ],
+      "p": [
+        0.11018416518345475,
+        0.860050065908581,
+        0.860050065908581
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1015.9375
+    },
+    {
+      "round": 2,
+      "ones": [
+        23,
+        14,
+        14
+      ],
+      "p": [
+        0.020061607006937265,
+        0.5966148958541453,
+        0.5966148958541453
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1021.6875
+    },
+    {
+      "round": 3,
+      "ones": [
+        21,
+        19,
+        15
+      ],
+      "p": [
+        0.11018416518345475,
+        0.37708558747544885,
+        0.860050065908581
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1028.75
+    },
+    {
+      "round": 4,
+      "ones": [
+        18,
+        15,
+        18
+      ],
+      "p": [
+        0.5966148958541453,
+        0.860050065908581,
+        0.5966148958541453
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1022.78125
+    },
+    {
+      "round": 5,
+      "ones": [
+        16,
+        16,
+        18
+      ],
+      "p": [
+        1.0,
+        1.0,
+        0.5966148958541453
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1020.09375
+    },
+    {
+      "round": 6,
+      "ones": [
+        15,
+        23,
+        21
+      ],
+      "p": [
+        0.860050065908581,
+        0.020061607006937265,
+        0.11018416518345475
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1025.1875
+    },
+    {
+      "round": 7,
+      "ones": [
+        18,
+        15,
+        14
+      ],
+      "p": [
+        0.5966148958541453,
+        0.860050065908581,
+        0.5966148958541453
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1022.40625
+    },
+    {
+      "round": 8,
+      "ones": [
+        15,
+        18,
+        17
+      ],
+      "p": [
+        0.860050065908581,
+        0.5966148958541453,
+        0.860050065908581
+      ],
+      "log2_p_upper_if_underflow": [
+        null,
+        null,
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1022.53125
+    }
+  ],
+  "rx_ref": [
+    {
+      "round": 1,
+      "ones": [
+        8140
+      ],
+      "p": [
+        0.421000867562386
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.1935424804688
+    },
+    {
+      "round": 2,
+      "ones": [
+        8199
+      ],
+      "p": [
+        0.9191043519989276
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.1587524414062
+    },
+    {
+      "round": 3,
+      "ones": [
+        8258
+      ],
+      "p": [
+        0.3061009200510708
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.1380615234375
+    },
+    {
+      "round": 4,
+      "ones": [
+        8323
+      ],
+      "p": [
+        0.04144052195522043
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1024.2692260742188
+    },
+    {
+      "round": 5,
+      "ones": [
+        8173
+      ],
+      "p": [
+        0.7725345810003338
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.9307250976562
+    },
+    {
+      "round": 6,
+      "ones": [
+        8275
+      ],
+      "p": [
+        0.19737485118295928
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.776611328125
+    },
+    {
+      "round": 7,
+      "ones": [
+        8176
+      ],
+      "p": [
+        0.8086357788929667
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.9335327148438
+    },
+    {
+      "round": 8,
+      "ones": [
+        8101
+      ],
+      "p": [
+        0.15734144181977797
+      ],
+      "log2_p_upper_if_underflow": [
+        null
+      ],
+      "constant_coordinates": 0,
+      "zero_coordinates": [],
+      "one_coordinates": [],
+      "mean_weight": 1023.7156982421875
+    }
+  ],
+  "primary_bonferroni_threshold": 0.0003125,
+  "primary_flags": [
+    [
+      "cube",
+      1,
+      0
+    ],
+    [
+      "cube",
+      1,
+      1
+    ],
+    [
+      "cube",
+      1,
+      2
+    ],
+    [
+      "rx",
+      1,
+      0
+    ]
+  ]
+}

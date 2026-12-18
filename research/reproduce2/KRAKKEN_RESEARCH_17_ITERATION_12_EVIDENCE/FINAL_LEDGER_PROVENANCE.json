@@ -1,0 +1,8 @@
+{
+  "prior_size": 130608,
+  "prior_sha256": "d74ccc1f443470e7cedef1a6e8a166b2bd318633bf112657b39b95a27dc9dee3",
+  "final_size": 149978,
+  "final_sha256": "c57317aff38053d0f0f35d8a88842319893b101a41f351fe6a01b0215c37804f",
+  "append_sha256": "a8d66ab243d5baca7ed62248ea4c35a85ff48cb65077378770f2263d28a1f7d5",
+  "prefix_preserved": true
+}

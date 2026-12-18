@@ -1,0 +1,156 @@
+{
+  "17": {
+    "refs": 32,
+    "cells_per_ref": 33554176,
+    "cells_total": 1073733632,
+    "direct_histogram_checks": 192,
+    "metrics": {
+      "min": {
+        "min": 330,
+        "max": 356,
+        "median": 347.0,
+        "mean": 345.4375
+      },
+      "max": {
+        "min": 686,
+        "max": 740,
+        "median": 697.0,
+        "mean": 699.8125
+      },
+      "max_l1": {
+        "min": 7812,
+        "max": 8140,
+        "median": 7904.0,
+        "mean": 7937.125
+      }
+    },
+    "ranks": {
+      "R1": {
+        "min": {
+          "value": 356,
+          "refs_le": 32,
+          "refs_ge": 2,
+          "descriptive_two_sided_rank_p": 0.18181818181818182
+        },
+        "max": {
+          "value": 698,
+          "refs_le": 21,
+          "refs_ge": 16,
+          "descriptive_two_sided_rank_p": 1
+        },
+        "max_l1": {
+          "value": 7976,
+          "refs_le": 25,
+          "refs_ge": 8,
+          "descriptive_two_sided_rank_p": 0.5454545454545454
+        }
+      },
+      "R2": {
+        "min": {
+          "value": 344,
+          "refs_le": 14,
+          "refs_ge": 23,
+          "descriptive_two_sided_rank_p": 0.9090909090909091
+        },
+        "max": {
+          "value": 692,
+          "refs_le": 8,
+          "refs_ge": 27,
+          "descriptive_two_sided_rank_p": 0.5454545454545454
+        },
+        "max_l1": {
+          "value": 7868,
+          "refs_le": 6,
+          "refs_ge": 26,
+          "descriptive_two_sided_rank_p": 0.42424242424242425
+        }
+      },
+      "R8": {
+        "min": {
+          "value": 344,
+          "refs_le": 14,
+          "refs_ge": 23,
+          "descriptive_two_sided_rank_p": 0.9090909090909091
+        },
+        "max": {
+          "value": 690,
+          "refs_le": 5,
+          "refs_ge": 29,
+          "descriptive_two_sided_rank_p": 0.36363636363636365
+        },
+        "max_l1": {
+          "value": 7960,
+          "refs_le": 22,
+          "refs_ge": 10,
+          "descriptive_two_sided_rank_p": 0.6666666666666666
+        }
+      }
+    },
+    "analytic": {
+      "mean": 512,
+      "sd": 31.937438845342623,
+      "fixed_row_mean_tv": 0.024877046430480623,
+      "p_cell_le_observed_min": 1.4412496154454643e-08,
+      "p_cell_ge_observed_max": 6.729080871292298e-08,
+      "expected_count_le": 0.48359943256589427,
+      "expected_count_ge": 2.257887638735751
+    }
+  },
+  "22": {
+    "refs": 1,
+    "cells_per_ref": 1073741568,
+    "cells_total": 1073741568,
+    "direct_histogram_checks": 6,
+    "metrics": {
+      "min": {
+        "min": 15308,
+        "max": 15308,
+        "median": 15308,
+        "mean": 15308
+      },
+      "max": {
+        "min": 17564,
+        "max": 17564,
+        "median": 17564,
+        "mean": 17564
+      },
+      "max_l1": {
+        "min": 46636,
+        "max": 46636,
+        "median": 46636,
+        "mean": 46636
+      }
+    },
+    "ranks": {
+      "R8": {
+        "min": {
+          "value": 15308,
+          "refs_le": 1,
+          "refs_ge": 1,
+          "descriptive_two_sided_rank_p": 1
+        },
+        "max": {
+          "value": 17464,
+          "refs_le": 0,
+          "refs_ge": 1,
+          "descriptive_two_sided_rank_p": 1
+        },
+        "max_l1": {
+          "value": 46884,
+          "refs_le": 1,
+          "refs_ge": 0,
+          "descriptive_two_sided_rank_p": 1
+        }
+      }
+    },
+    "analytic": {
+      "mean": 16384,
+      "sd": 180.66543665017943,
+      "fixed_row_mean_tv": 0.004399069097521976,
+      "p_cell_le_observed_min": 8.992811253641023e-10,
+      "p_cell_ge_observed_max": 1.7042129597871377e-09,
+      "expected_count_le": 0.9655955256212558,
+      "expected_count_ge": 1.8298842956477621
+    }
+  }
+}

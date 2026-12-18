@@ -1,0 +1,9 @@
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include "krakken.h"
+void theta_scalar(uint64_t*);void tentacle_mds_scalar(uint64_t*);void rho_scalar(uint64_t*);void pi_scalar(uint64_t*);void chi_scalar(uint64_t*);void butterfly_diffusion_scalar(uint64_t*);void pressure_arx_scalar(uint64_t*);void beta_iota_scalar(uint64_t*,int);void ink_cloud_shuffle(uint64_t*);
+static void step(uint64_t*x,int r){theta_scalar(x);tentacle_mds_scalar(x);rho_scalar(x);pi_scalar(x);chi_scalar(x);butterfly_diffusion_scalar(x);pressure_arx_scalar(x);beta_iota_scalar(x,r);ink_cloud_shuffle(x);}
+static void rd(FILE*f,void*x,size_t n){if(!f||fread(x,1,n,f)!=n)abort();} static void wr(FILE*f,void*x,size_t n){if(!f||fwrite(x,1,n,f)!=n)abort();}
+int main(int argc,char**argv){uint64_t d[24][32],x[32],y[32],a[32],b[32],z[32];FILE*f=fopen("directions.bin","rb");rd(f,d,sizeof d);fclose(f);init_rc_vectors();if(argc==2&&!strcmp(argv[1],"train")){f=fopen("train_bases.bin","rb");FILE*o=fopen("train.bin","wb");for(int k=0;k<24;k++)for(int i=0;i<512;i++){rd(f,x,256);memcpy(a,x,256);for(int j=0;j<32;j++)y[j]=b[j]=x[j]^d[k][j];for(int r=0;r<8;r++){step(x,r);step(y,r);for(int j=0;j<32;j++)z[j]=x[j]^y[j];wr(o,z,256);if(i==0){uint64_t u[32],v[32];memcpy(u,a,256);memcpy(v,b,256);krakken_permute_scalar_rounds(u,r+1);krakken_permute_scalar_rounds(v,r+1);if(memcmp(u,x,256)||memcmp(v,y,256))abort();}}}fclose(f);fclose(o);return 0;}if(argc!=7)abort();int k=atoi(argv[1]),r=atoi(argv[2]),byte=atoi(argv[3]),n=atoi(argv[4]);f=fopen(argv[5],"rb");FILE*o=fopen(argv[6],"wb");for(int i=0;i<n;i++){rd(f,x,256);for(int j=0;j<32;j++)y[j]=x[j]^d[k][j];krakken_permute_scalar_rounds(x,r);krakken_permute_scalar_rounds(y,r);unsigned char v=((unsigned char*)x)[byte]^((unsigned char*)y)[byte];wr(o,&v,1);}fclose(f);fclose(o);return 0;}

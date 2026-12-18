@@ -1,0 +1,1 @@
+PASS: 512 full training states, 520 validation pairs at indexed prefixes (1040 full outputs), 16 direct max Walsh witnesses and 32 direct training differential sums.

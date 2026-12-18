@@ -1,0 +1,242 @@
+[
+  {
+    "depth": 1,
+    "actual": {
+      "D_zero": 4160,
+      "E_zero": 4160,
+      "D_bit0_ones": 0,
+      "E_bit0_ones": 0,
+      "D_aug_rank": 1,
+      "E_aug_rank": 1,
+      "joint_aug_rank": 1,
+      "D_mean_weight": 0.0,
+      "E_mean_weight": 0.0,
+      "D_p": 0.0,
+      "E_p": 0.0
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2116,
+      "E_bit0_ones": 2072,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.1627403846153,
+      "E_mean_weight": 1024.294951923077,
+      "D_p": 0.2709780816971643,
+      "E_p": 0.8161025327094823
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 2,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2071,
+      "E_bit0_ones": 2120,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.1754807692307,
+      "E_mean_weight": 1024.4716346153846,
+      "D_p": 0.79211212857166,
+      "E_p": 0.22062975529103485
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2068,
+      "E_bit0_ones": 2048,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.092548076923,
+      "E_mean_weight": 1024.2269230769232,
+      "D_p": 0.721396051095649,
+      "E_p": 0.32868172881862656
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 3,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2038,
+      "E_bit0_ones": 2050,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.2,
+      "E_mean_weight": 1024.0134615384616,
+      "D_p": 0.19813706647381385,
+      "E_p": 0.3603212241114728
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2077,
+      "E_bit0_ones": 2124,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1023.915625,
+      "E_mean_weight": 1023.9689903846154,
+      "D_p": 0.9382097501918326,
+      "E_p": 0.1773691277193318
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 4,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2093,
+      "E_bit0_ones": 2077,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1023.8716346153847,
+      "E_mean_weight": 1023.8632211538461,
+      "D_p": 0.6983106294558846,
+      "E_p": 0.9382097501918326
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2099,
+      "E_bit0_ones": 2092,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1023.7788461538462,
+      "E_mean_weight": 1024.4310096153847,
+      "D_p": 0.5662026840239109,
+      "E_p": 0.721396051095649
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 5,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2135,
+      "E_bit0_ones": 2001,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.0836538461538,
+      "E_mean_weight": 1023.9122596153846,
+      "D_p": 0.09102104877593813,
+      "E_p": 0.014915596496502577
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2042,
+      "E_bit0_ones": 2106,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.0189903846153,
+      "E_mean_weight": 1023.748076923077,
+      "D_p": 0.2448969269307007,
+      "E_p": 0.42911003401795594
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 6,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2049,
+      "E_bit0_ones": 2052,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1023.5692307692308,
+      "E_mean_weight": 1024.0581730769231,
+      "D_p": 0.3442695599530504,
+      "E_p": 0.393806757324565
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2089,
+      "E_bit0_ones": 2057,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.139423076923,
+      "E_mean_weight": 1024.1165865384614,
+      "D_p": 0.79211212857166,
+      "E_p": 0.48537220657981234
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 7,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2140,
+      "E_bit0_ones": 2055,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1023.9966346153847,
+      "E_mean_weight": 1023.9521634615385,
+      "D_p": 0.06502218632963819,
+      "E_p": 0.4474301566734312
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2059,
+      "E_bit0_ones": 2092,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.1483173076922,
+      "E_mean_weight": 1023.896875,
+      "D_p": 0.5249912588067039,
+      "E_p": 0.721396051095649
+    },
+    "ideal_bridge_cached": 0
+  },
+  {
+    "depth": 8,
+    "actual": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2132,
+      "E_bit0_ones": 2090,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1023.9826923076923,
+      "E_mean_weight": 1023.9932692307692,
+      "D_p": 0.11026641994979189,
+      "E_p": 0.7683169551041796
+    },
+    "ideal": {
+      "D_zero": 0,
+      "E_zero": 0,
+      "D_bit0_ones": 2049,
+      "E_bit0_ones": 2114,
+      "D_aug_rank": 2049,
+      "E_aug_rank": 2049,
+      "joint_aug_rank": 4097,
+      "D_mean_weight": 1024.2533653846153,
+      "E_mean_weight": 1023.8019230769231,
+      "D_p": 0.3442695599530504,
+      "E_p": 0.2989012308365219
+    },
+    "ideal_bridge_cached": 0
+  }
+]

@@ -1,0 +1,14 @@
+run.c:7:178: warning: argument 1 of type 'uint64_t *' {aka 'long unsigned int *'} declared as a pointer [-Warray-parameter=]
+    7 | void theta_scalar(uint64_t*);void tentacle_mds_scalar(uint64_t*);void rho_scalar(uint64_t*);void pi_scalar(uint64_t*);void chi_scalar(uint64_t*);void butterfly_diffusion_scalar(uint64_t*);void pressure_arx_scalar(uint64_t*);void beta_iota_scalar(uint64_t*,int);void ink_cloud_shuffle(uint64_t*);
+      |                                                                                                                                                                                  ^~~~~~~~~
+In file included from run.c:5:
+krakken.h:18:42: note: previously declared as an array 'uint64_t[32]' {aka 'long unsigned int[32]'}
+   18 | void butterfly_diffusion_scalar(uint64_t state[32]);
+      |                                 ~~~~~~~~~^~~~~~~~~
+run.c: In function 'main':
+run.c:22:1: warning: this 'if' clause does not guard... [-Wmisleading-indentation]
+   22 | if(argc<2)abort();int n=atoi(argv[1]);FILE*f=fopen("valid_bases.bin","rb"),*o=fopen("valid.bin","wb"),*m=fopen("winners.txt","r");if(!f||!o||!m)abort();int winners[8];for(int r=0;r<8;r++)if(fscanf(m,"%d",&winners[r])!=1)abort();for(int i=0;i<n;i++){uint64_t x[32],y[32];rd(f,x,256);for(int j=0;j<32;j++)y[j]=x[j]^d[j];for(int r=0;r<8;r++){step(x,r);step(y,r);for(int j=0;j<32;j++)t[j]=x[j]^y[j];unsigned char a=bit(t,210)|((bit(t,11)^bit(t,1419)^bit(t,1630))<<1)|(bit(t,winners[r])<<2);wr(o,&a,1);}}fclose(f);fclose(o);fclose(m);return 0;}
+      | ^~
+run.c:22:19: note: ...this statement, but the latter is misleadingly indented as if it were guarded by the 'if'
+   22 | if(argc<2)abort();int n=atoi(argv[1]);FILE*f=fopen("valid_bases.bin","rb"),*o=fopen("valid.bin","wb"),*m=fopen("winners.txt","r");if(!f||!o||!m)abort();int winners[8];for(int r=0;r<8;r++)if(fscanf(m,"%d",&winners[r])!=1)abort();for(int i=0;i<n;i++){uint64_t x[32],y[32];rd(f,x,256);for(int j=0;j<32;j++)y[j]=x[j]^d[j];for(int r=0;r<8;r++){step(x,r);step(y,r);for(int j=0;j<32;j++)t[j]=x[j]^y[j];unsigned char a=bit(t,210)|((bit(t,11)^bit(t,1419)^bit(t,1630))<<1)|(bit(t,winners[r])<<2);wr(o,&a,1);}}fclose(f);fclose(o);fclose(m);return 0;}
+      |                   ^~~

@@ -1,0 +1,2 @@
+PASS: 512 defects reproduced through original public reduced-round API (1024 direct calls).
+PASS: 512 full-state defects and 512 active-call counts match GCC/Clang.

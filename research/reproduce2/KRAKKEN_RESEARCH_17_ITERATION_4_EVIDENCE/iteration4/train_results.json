@@ -1,0 +1,456 @@
+{
+  "coordinates": [
+    11,
+    466,
+    907,
+    1374,
+    1803,
+    210,
+    651,
+    1118,
+    1547,
+    2002,
+    395,
+    862,
+    1291,
+    1746,
+    139,
+    606,
+    1035,
+    1490,
+    1931,
+    350,
+    779,
+    1234,
+    1675,
+    94,
+    523,
+    978,
+    1419,
+    1886,
+    267,
+    722,
+    1163,
+    1630,
+    63,
+    127,
+    191,
+    255,
+    319,
+    383,
+    447,
+    511,
+    575,
+    639,
+    703,
+    767,
+    831,
+    895,
+    959,
+    1023,
+    1087,
+    1151,
+    1215,
+    1279,
+    1343,
+    1407,
+    1471,
+    1535,
+    1599,
+    1663,
+    1727,
+    1791,
+    1855,
+    1919,
+    1983,
+    2047
+  ],
+  "actual": [
+    {
+      "round": 1,
+      "max": 908,
+      "output_index": 3,
+      "input_mask": 1544,
+      "signed": -908,
+      "p_adjusted": 1.7156335280287823e-05,
+      "group_max": [
+        908,
+        804,
+        646
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        74.0,
+        216.0,
+        360.0,
+        488.0
+      ],
+      "winner": 0,
+      "winner_sum": 8192,
+      "bit210_sum": -1008,
+      "zeros": 154633
+    },
+    {
+      "round": 2,
+      "max": 658,
+      "output_index": 37,
+      "input_mask": 543,
+      "signed": 658,
+      "p_adjusted": 1.0,
+      "group_max": [
+        594,
+        658,
+        634
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 1188,
+      "winner_sum": 304,
+      "bit210_sum": 110,
+      "zeros": 9714
+    },
+    {
+      "round": 3,
+      "max": 634,
+      "output_index": 31,
+      "input_mask": 552,
+      "signed": -634,
+      "p_adjusted": 1.0,
+      "group_max": [
+        634,
+        622,
+        612
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 68,
+      "winner_sum": -322,
+      "bit210_sum": -26,
+      "zeros": 10535
+    },
+    {
+      "round": 4,
+      "max": 642,
+      "output_index": 86,
+      "input_mask": 1924,
+      "signed": -642,
+      "p_adjusted": 1.0,
+      "group_max": [
+        600,
+        606,
+        642
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        420.0
+      ],
+      "winner": 724,
+      "winner_sum": -364,
+      "bit210_sum": 64,
+      "zeros": 9156
+    },
+    {
+      "round": 5,
+      "max": 674,
+      "output_index": 25,
+      "input_mask": 9809,
+      "signed": -674,
+      "p_adjusted": 1.0,
+      "group_max": [
+        674,
+        620,
+        590
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        420.0
+      ],
+      "winner": 1753,
+      "winner_sum": 298,
+      "bit210_sum": 8,
+      "zeros": 8698
+    },
+    {
+      "round": 6,
+      "max": 642,
+      "output_index": 7,
+      "input_mask": 11942,
+      "signed": -642,
+      "p_adjusted": 1.0,
+      "group_max": [
+        642,
+        638,
+        626
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 285,
+      "winner_sum": 304,
+      "bit210_sum": -20,
+      "zeros": 8892
+    },
+    {
+      "round": 7,
+      "max": 614,
+      "output_index": 82,
+      "input_mask": 10939,
+      "signed": -614,
+      "p_adjusted": 1.0,
+      "group_max": [
+        598,
+        594,
+        614
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 1052,
+      "winner_sum": -346,
+      "bit210_sum": 158,
+      "zeros": 10439
+    },
+    {
+      "round": 8,
+      "max": 668,
+      "output_index": 22,
+      "input_mask": 12395,
+      "signed": 668,
+      "p_adjusted": 1.0,
+      "group_max": [
+        668,
+        604,
+        616
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        420.0
+      ],
+      "winner": 1302,
+      "winner_sum": 326,
+      "bit210_sum": -2,
+      "zeros": 10009
+    }
+  ],
+  "ideal": [
+    {
+      "round": 1,
+      "max": 630,
+      "output_index": 49,
+      "input_mask": 3806,
+      "signed": -630,
+      "p_adjusted": 1.0,
+      "group_max": [
+        618,
+        630,
+        604
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        420.0
+      ],
+      "winner": 1497,
+      "winner_sum": 372,
+      "bit210_sum": -70,
+      "zeros": 10734
+    },
+    {
+      "round": 2,
+      "max": 640,
+      "output_index": 45,
+      "input_mask": 15030,
+      "signed": 640,
+      "p_adjusted": 1.0,
+      "group_max": [
+        630,
+        640,
+        620
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 243,
+      "winner_sum": 314,
+      "bit210_sum": 102,
+      "zeros": 7385
+    },
+    {
+      "round": 3,
+      "max": 610,
+      "output_index": 93,
+      "input_mask": 2890,
+      "signed": -610,
+      "p_adjusted": 1.0,
+      "group_max": [
+        608,
+        588,
+        610
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 1724,
+      "winner_sum": -404,
+      "bit210_sum": -32,
+      "zeros": 8201
+    },
+    {
+      "round": 4,
+      "max": 648,
+      "output_index": 39,
+      "input_mask": 16255,
+      "signed": -648,
+      "p_adjusted": 1.0,
+      "group_max": [
+        622,
+        648,
+        618
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 328,
+      "winner_sum": -342,
+      "bit210_sum": 96,
+      "zeros": 7974
+    },
+    {
+      "round": 5,
+      "max": 616,
+      "output_index": 56,
+      "input_mask": 786,
+      "signed": -616,
+      "p_adjusted": 1.0,
+      "group_max": [
+        600,
+        616,
+        584
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        420.0
+      ],
+      "winner": 1082,
+      "winner_sum": 352,
+      "bit210_sum": 82,
+      "zeros": 9098
+    },
+    {
+      "round": 6,
+      "max": 656,
+      "output_index": 29,
+      "input_mask": 5692,
+      "signed": 656,
+      "p_adjusted": 1.0,
+      "group_max": [
+        656,
+        600,
+        608
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        420.0
+      ],
+      "winner": 1777,
+      "winner_sum": -326,
+      "bit210_sum": -122,
+      "zeros": 10409
+    },
+    {
+      "round": 7,
+      "max": 620,
+      "output_index": 23,
+      "input_mask": 1584,
+      "signed": -620,
+      "p_adjusted": 1.0,
+      "group_max": [
+        620,
+        620,
+        586
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        330.0,
+        422.0
+      ],
+      "winner": 2032,
+      "winner_sum": -324,
+      "bit210_sum": 26,
+      "zeros": 10841
+    },
+    {
+      "round": 8,
+      "max": 680,
+      "output_index": 69,
+      "input_mask": 3512,
+      "signed": 680,
+      "p_adjusted": 1.0,
+      "group_max": [
+        594,
+        632,
+        680
+      ],
+      "rms": 128.0,
+      "quantiles": [
+        86.0,
+        210.0,
+        328.0,
+        420.0
+      ],
+      "winner": 1897,
+      "winner_sum": 364,
+      "bit210_sum": 22,
+      "zeros": 11039
+    }
+  ]
+}
