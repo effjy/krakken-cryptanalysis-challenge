@@ -1,0 +1,19 @@
+inverse 7 16
+forward 13 8
+source lane 0 certified degrees 26 through 832 in steps of 13
+source lane 1 certified degrees 26 through 832 in steps of 13
+source lane 4 certified degrees 26 through 832 in steps of 13
+source lane 5 certified degrees 26 through 832 in steps of 13
+source lane 8 certified degrees 26 through 832 in steps of 13
+source lane 9 certified degrees 26 through 832 in steps of 13
+source lane 12 certified degrees 26 through 832 in steps of 13
+source lane 13 certified degrees 26 through 832 in steps of 13
+source lane 16 certified degrees 26 through 832 in steps of 13
+source lane 17 certified degrees 26 through 832 in steps of 13
+source lane 20 certified degrees 26 through 832 in steps of 13
+source lane 21 certified degrees 26 through 832 in steps of 13
+source lane 24 certified degrees 26 through 832 in steps of 13
+source lane 25 certified degrees 26 through 832 in steps of 13
+source lane 28 certified degrees 26 through 832 in steps of 13
+source lane 29 certified degrees 26 through 832 in steps of 13
+all eight indexed schedules and pair inversions checked on 32 states

@@ -1,0 +1,2 @@
+16 maximal determinants and all their row-prefix ranks certified
+H159 public digest XOR b78773594b5b85764e9852b266a247ff48c52041feb53fe8f9bdf23ef68960ed

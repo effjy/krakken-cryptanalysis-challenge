@@ -1,0 +1,2 @@
+finite-model occupancy and two-block squeeze laws verified
+public comparisons, derived public P calls, counted model P calls 2607 51494 21683
