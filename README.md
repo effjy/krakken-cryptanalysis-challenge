@@ -184,6 +184,14 @@ make -C tools/khash check
 
 The utility streams files using the original 160-byte-rate sponge and prints its 256-bit digest. See [standalone build and compatibility tests](tools/khash/README.md).
 
+## Related project — Krakken-Disk
+
+For readers interested in how the author has used Krakken in an encrypted-volume application, see **[Krakken-Disk v21.0.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/krakken-disk-v21.0.0)**.
+
+[Download the distribution archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/krakken-disk-v21.0.0/krakken-disk.v21.0.0.tar.gz) · [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/krakken-disk-v21.0.0/krakken-disk.v21.0.0.tar.gz.sha256)
+
+This separate software project illustrates an application of Krakken; its publication does not establish the security of the encrypted-volume implementation.
+
 ## Project history
 
 The [development history](docs/DEVELOPMENT_HISTORY.md) documents the author's account from Tsuki (2016) to the June 2026 redesign and distinguishes surviving records from recollections. The [previous detailed README](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/10083a866407141e3f3fdeb16be6fec672f82ce6/README.md) remains preserved in Git history.
