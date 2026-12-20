@@ -20,7 +20,29 @@ The local compatibility PDF supplied for the Figshare deposit, `Krakken-2048_rev
 
 To compile the second edition with a suitable TeX Live installation, run `latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revision_2.tex` from this directory. A locally compiled PDF can differ in metadata from the author's supplied PDF.
 
+## Current research corpus — Research 01–20
+
+All twenty published ledgers support the current second revised edition. These links lead to the current repository versions, **not a newly certified manuscript-input checksum manifest**. For subject descriptions and reading order, see the [research index](../research/README.md) and [mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md).
+
+| Research 01–10 | Research 11–20 |
+| --- | --- |
+| [KRAKKEN_RESEARCH_01.md](../research/KRAKKEN_RESEARCH_01.md) | [KRAKKEN_RESEARCH_11.md](../research/KRAKKEN_RESEARCH_11.md) |
+| [KRAKKEN_RESEARCH_02.md](../research/KRAKKEN_RESEARCH_02.md) | [KRAKKEN_RESEARCH_12.md](../research/KRAKKEN_RESEARCH_12.md) |
+| [KRAKKEN_RESEARCH_03.md](../research/KRAKKEN_RESEARCH_03.md) | [KRAKKEN_RESEARCH_13.md](../research/KRAKKEN_RESEARCH_13.md) |
+| [KRAKKEN_RESEARCH_04.md](../research/KRAKKEN_RESEARCH_04.md) | [KRAKKEN_RESEARCH_14.md](../research/KRAKKEN_RESEARCH_14.md) |
+| [KRAKKEN_RESEARCH_05.md](../research/KRAKKEN_RESEARCH_05.md) | [KRAKKEN_RESEARCH_15.md](../research/KRAKKEN_RESEARCH_15.md) |
+| [KRAKKEN_RESEARCH_06.md](../research/KRAKKEN_RESEARCH_06.md) | [KRAKKEN_RESEARCH_16.md](../research/KRAKKEN_RESEARCH_16.md) |
+| [KRAKKEN_RESEARCH_07.md](../research/KRAKKEN_RESEARCH_07.md) | [KRAKKEN_RESEARCH_17.md](../research/KRAKKEN_RESEARCH_17.md) |
+| [KRAKKEN_RESEARCH_08.md](../research/KRAKKEN_RESEARCH_08.md) | [KRAKKEN_RESEARCH_18.md](../research/KRAKKEN_RESEARCH_18.md) |
+| [KRAKKEN_RESEARCH_09.md](../research/KRAKKEN_RESEARCH_09.md) | [KRAKKEN_RESEARCH_19.md](../research/KRAKKEN_RESEARCH_19.md) |
+| [KRAKKEN_RESEARCH_10.md](../research/KRAKKEN_RESEARCH_10.md) | [KRAKKEN_RESEARCH_20.md](../research/KRAKKEN_RESEARCH_20.md) |
+
+[Browse supporting evidence and download complete archives](../research/README.md#evidence-access-at-a-glance). The historical provenance table below is intentionally limited to Research 01–18, the inputs to the November 29 first revised edition.
+
 ## First revised edition — 29 November 2026 (Research 01–18)
+
+> [!NOTE]
+> Superseded by the second revised edition of December 16, 2026. Retained with its original source files and historical input provenance for reproducibility.
 
 **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence**  
 *An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
@@ -43,6 +65,8 @@ The revised manuscript consolidates Research 01–18, including the observed fiv
 **Do not rely on the historical draft's withdrawn security claims.** The earlier 229-active-S-box claim, its associated `2^-1374` characteristic bound, the per-round arithmetic progression and the quantitative XRBD ablation claim are superseded by the revised manuscript. The historical source is preserved unchanged for provenance only.
 
 ## Manuscript input provenance
+
+**Historical first-edition input snapshot — Research 01–18 only.** For the current twenty-ledger corpus, use the [current research corpus](#current-research-corpus--research-0120) above. The pinned table and verification commands below are preserved for the first revised edition and must not be interpreted as the complete current research index.
 
 The following pinned source manifest and verification history apply to the **first revised edition** (29 November 2026), not the second revised edition.
 
@@ -98,13 +122,17 @@ Use a full clone or fetch the referenced history first if using a shallow checko
 
 ## Reproduction packages
 
-The evidence releases remain separate from the manuscript files:
+The original versioned evidence releases remain separate from the manuscript files. Research 17–20 also have directly browsable evidence directories.
 
-- [Evidence v1.0 — Research 01–16](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0)
-- [Evidence v2.0 — Research 17](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0)
-- [Evidence v3.0 — Research 18](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0)
-- [Evidence v4.0 — Research 19](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0)
-- [Evidence v5.0 — Research 20](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0)
+| Research | Browse on GitHub | Original complete release |
+| --- | --- | --- |
+| 01–16 | Archive download required for the preserved reproduction tree | [Evidence v1.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0) |
+| 17 | [Selected evidence — all twelve iterations](../research/reproduce2/) | [Evidence v2.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0) |
+| 18 | [reproduce3/](../research/reproduce3/) | [Evidence v3.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0) |
+| 19 | [reproduce4/](../research/reproduce4/) | [Evidence v4.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0) |
+| 20 | [reproduce5/](../research/reproduce5/) | [Evidence v5.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0) |
+
+Research 17's browsing collection omits 67 large binary files; see the [omitted-dataset inventory](../research/reproduce2/OMITTED_DATASETS.tsv). Use the complete original archives for full reproduction and manifest verification. Some historical paths may require consulting the extracted archive inventory. Later comparative appendices may appear only in the published ledgers. Direct downloads and checksum links are available in the [evidence access index](../research/README.md#evidence-access-at-a-glance).
 
 See [reproduction instructions](../docs/REPRODUCIBILITY.md) for source pins, archive hashes, extraction and verification. Source fingerprint verification establishes byte identity, not validity of every underlying cryptanalytic certificate.
 
@@ -124,4 +152,4 @@ From this directory, with a suitable TeX Live installation:
 latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revised.tex
 ```
 
-The manuscript contains AI-assisted research and synthesis disclosures. Please cite the dated revised manuscript and exact ledger IDs when discussing the current results.
+The manuscript contains AI-assisted research and synthesis disclosures. Please cite the current second revised edition (December 16, 2026) and exact ledger IDs when discussing current results; cite earlier editions only when discussing their historical contents.
