@@ -1,11 +1,10 @@
-[![Page Views](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge.svg?label=Page%20Views&color=007ec6)](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge/)
-
 # Krakken-2048 — Open Cryptanalysis Challenge
 
 [![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35349820-blue)](https://doi.org/10.6084/m9.figshare.35349820)
 [![Reference checks](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml)
 [![Research](https://img.shields.io/badge/Research-01%E2%80%9320-blue)](research/README.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--6377--1675-green)](https://orcid.org/0009-0005-6377-1675)
+[![Page Views](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge.svg?label=Page%20Views&color=007ec6)](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge/)
 
 > **Break Krakken.** Examine the implementation. Challenge the proofs. Find a weakness the existing research missed.
 
