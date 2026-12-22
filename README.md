@@ -1,3 +1,5 @@
+[![Page Views](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge.svg?label=Page%20Views&color=007ec6)](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge/)
+
 # Krakken-2048 — Open Cryptanalysis Challenge
 
 [![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35349820-blue)](https://doi.org/10.6084/m9.figshare.35349820)
