@@ -186,9 +186,9 @@ The utility streams files using the original 160-byte-rate sponge and prints its
 
 ## Related project — Krakken-Disk
 
-For readers interested in how the author has used Krakken in an encrypted-volume application, see **[Krakken-Disk v21.0.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/krakken-disk-v21.0.0)**.
+For readers interested in how the author has used Krakken in an encrypted-volume application, see **[Krakken-Disk v22.0.1](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/krakken-disk-v22.0.1)**.
 
-[Download the distribution archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/krakken-disk-v21.0.0/krakken-disk.v21.0.0.tar.gz) · [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/krakken-disk-v21.0.0/krakken-disk.v21.0.0.tar.gz.sha256)
+[Download the distribution archive](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/krakken-disk-v22.0.1/krakken-disk.v22.0.1.tar.gz) · [SHA-256 checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/krakken-disk-v22.0.1/krakken-disk.v22.0.1.tar.gz.sha256)
 
 This separate software project illustrates an application of Krakken; its publication does not establish the security of the encrypted-volume implementation.
 
