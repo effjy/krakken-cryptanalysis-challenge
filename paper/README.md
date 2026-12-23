@@ -7,16 +7,17 @@
 Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)
 
 - **[Second revised edition — PDF on Figshare](https://doi.org/10.6084/m9.figshare.35349820)** (Research 01–20; DOI: 10.6084/m9.figshare.35349820)
+- **[Second revised edition — PDF on GitHub](Krakken-2048_revision_2_figshare.pdf)** (byte-verified archival copy of the author's supplied deposit file)
 - **[Second revised edition — LaTeX source](Krakken-2048_revision_2.tex)** (Research 01–20)
 - [Complete mathematical results](../KRAKKEN_MATHEMATICAL_RESULTS.md)
 - [Research ledgers and evidence](../research/README.md)
 - [Published file checksums](SHA256SUMS)
 
-The corrected second edition incorporates Research 19–20, the exact degree-1443 proof and comparison, strengthened certificates, the general H159 first-Chi ceiling `2^-30`, and direct links to all twenty ledgers. It preserves the original construction and distinguishes conditional ideal-model benchmarks from unproved concrete security. The author's corrected LaTeX source is preserved byte-for-byte. The author reports publication of the 22-page PDF 1.4 compatibility copy on Figshare. This copy changes PDF structure, not the manuscript's scientific content. The PDF is linked through its DOI; a local repository copy is not yet present. The first revised edition's PDF below is not the second edition.
+The corrected second edition incorporates Research 19–20, the exact degree-1443 proof and comparison, strengthened certificates, the general H159 first-Chi ceiling `2^-30`, and direct links to all twenty ledgers. It preserves the original construction and distinguishes conditional ideal-model benchmarks from unproved concrete security. The author's corrected LaTeX source is preserved byte-for-byte. The author reports publication of the 22-page PDF 1.4 compatibility copy on Figshare. This copy changes PDF structure, not the manuscript's scientific content. The DOI remains the primary publication reference; the author's supplied compatibility PDF is now also preserved in this repository. The first revised edition's PDF below is not the second edition.
 
 **Citation:** Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition).* Figshare. [10.6084/m9.figshare.35349820](https://doi.org/10.6084/m9.figshare.35349820).
 
-The local compatibility PDF supplied for the Figshare deposit, `Krakken-2048_revision_2_figshare.pdf`, has size 588,311 bytes and SHA-256 `f00751c71bc6e5ae4d6e761c9638b12f65d793d646dd038efe3eca301a4197a7`. The hosted copy has not been independently downloaded and rehashed here.
+The [compatibility PDF supplied for the Figshare deposit](Krakken-2048_revision_2_figshare.pdf) has size 588,311 bytes and SHA-256 `f00751c71bc6e5ae4d6e761c9638b12f65d793d646dd038efe3eca301a4197a7`. The GitHub copy was independently rehashed on December 23, 2026 and matches the author's local fingerprint. The PDF served by Figshare has not been independently downloaded and rehashed here.
 
 To compile the second edition with a suitable TeX Live installation, run `latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revision_2.tex` from this directory. A locally compiled PDF can differ in metadata from the author's supplied PDF.
 
@@ -58,7 +59,21 @@ The revised manuscript consolidates Research 01–18, including the observed fiv
 - [Historical draft (PDF; superseded)](archive/paper.pdf)
 - [File SHA-256 checksums](SHA256SUMS)
 
-## Historical draft — superseded
+## Historical manuscripts — superseded
+
+> [!WARNING]
+> These editions are retained solely for historical and scientific provenance. They are not current specifications or evidence of the security claims made in them. For current results, use the second revised edition above.
+
+| Manuscript date | Preserved manuscript | Historical significance |
+| --- | --- | --- |
+| May 26, 2026 | [Krakken-2048 Abyssal: An SPN-ARX Hybrid Permutation and the Case for Algebraic Structure Disruption](archive/Krakken-2048_Abyssal_2026-05-26.pdf) | Original ten-round, eight-layer design, before XRBD |
+| May 31, 2026 | [XRBD: A Bijective Butterfly Diffusion Layer with Optimal Dependency Expansion for Wide-State Cryptographic Permutations](archive/Krakken-2048_XRBD_2026-05-31.pdf) | Introduction of XRBD and the eight-round, nine-layer Butterfly design |
+| June 5, 2026 | [Provable Differential and Linear Bounds for a Butterfly-Diffusion Permutation: The XRBD Layer and Krakken-2048](archive/Krakken-2048_XRBD_Bounds_2026-06-05.pdf) | Original dated historical PDF; its security claims are superseded |
+| November 30, 2026 | [Historical XRBD draft with superseded warning](archive/paper.pdf) | Previously preserved warning-marked copy; distinct from the June 5 PDF |
+
+The three recovered PDFs are preserved unchanged. Their SHA-256 fingerprints were independently verified against the GitHub file contents on December 23, 2026. See the [historical archive index](archive/README.md) for provenance, limitations and verification instructions.
+
+### Previously preserved historical draft
 
 [Original historical paper (LaTeX source)](archive/paper.tex): *Provable Differential and Linear Bounds for a Butterfly-Diffusion Permutation: The XRBD Layer and Krakken-2048.*
 
