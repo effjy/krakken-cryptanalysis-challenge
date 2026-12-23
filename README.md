@@ -18,14 +18,21 @@ Krakken-2048 is an **experimental 2048-bit cryptographic permutation and sponge-
 
 ## Research paper
 
-**Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition)**  
-Jean-François Lachance-Caumartin · December 2026 · Research 01–20
+### [Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition)](https://doi.org/10.6084/m9.figshare.35349820)
 
-[**Read the current paper on Figshare (PDF)**](https://doi.org/10.6084/m9.figshare.35349820) · [LaTeX source](paper/Krakken-2048_revision_2.tex) · [Manuscript history and provenance](paper/README.md)
+*An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*
 
-DOI: **10.6084/m9.figshare.35349820**
+**Author:** Jean-François Lachance-Caumartin · [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)  
+**Published:** 16 December 2026 · Figshare · Research 01–20  
+**DOI:** [10.6084/m9.figshare.35349820](https://doi.org/10.6084/m9.figshare.35349820)
 
-This edition supersedes the withdrawn claims of the original XRBD draft and incorporates the completed Research 01–20. Earlier editions remain available for scientific provenance; cite the current edition for current claims.
+[**Read or download the Second Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35349820) · [LaTeX source](paper/Krakken-2048_revision_2.tex) · [Manuscript history and provenance](paper/README.md)
+
+**Research overview.** The manuscript presents Krakken-2048, an experimental 2048-bit cryptographic permutation and sponge-based hash construction combining a substitution–permutation network (SPN), XOR-rotation butterfly diffusion and modular-addition nonlinearities (ARX). It specifies the eight-round design, 1280-bit sponge rate, 768-bit capacity and default 256-bit digest, and consolidates twenty research ledgers covering algebraic degree, differential and linear cryptanalysis, structural properties, reduced-round distinguishers and reproducible mathematical certificates.
+
+Among its principal results are the exact individual-round vectorial algebraic degree of 1443 and an eight-round minimum nonzero output-parity degree of at least 21 on unrestricted inputs. The paper distinguishes exact results, finite certificates and statistical observations from conditional ideal-permutation benchmarks; concrete computational resistance and general indistinguishability remain open.
+
+This Second Revised Edition is the current consolidated manuscript. It supersedes the earlier drafts and their withdrawn claims. Historical materials retained in this repository are provided for scientific provenance; cite the current Figshare edition for current claims.
 
 ## Start here
 
