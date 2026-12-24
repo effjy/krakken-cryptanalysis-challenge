@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this research, please cite the preferred manuscript and identify the repository commit and ledger IDs relevant to your work."
+message: "If you use this research, please cite the preferred manuscript and identify the repository commit and ledger IDs relevant to your work. Software is MIT-licensed and original non-software research material is CC BY 4.0, subject to the scope and exceptions in LICENSE.md."
 title: "Krakken-2048 — Open Cryptanalysis Challenge"
 type: software
 authors:

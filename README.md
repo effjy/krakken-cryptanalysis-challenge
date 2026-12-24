@@ -214,4 +214,18 @@ Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Stru
 
 Use [CITATION.cff](CITATION.cff) or GitHub's **Cite this repository** control. Cite exact ledger IDs and source commits when reporting a cryptanalytic result.
 
-The current Figshare manuscript is published under CC BY 4.0 as reported by the author. No repository-wide software license is implied by this manuscript license or by public access to the code. Existing authorship and license terms are unchanged.
+### Licensing
+
+Copyright © 2026 Jean-François Lachance-Caumartin.
+
+Krakken-2048 uses a mixed licensing model to encourage open scientific investigation, reproducibility and independent cryptanalysis:
+
+- **Software and source code:** [MIT License](LICENSES/MIT.txt).
+- **Scientific manuscripts, research ledgers, mathematical documentation and original non-software research materials:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSES/CC-BY-4.0.txt).
+- **Krakken-Disk:** MIT License, as provided with its distribution.
+
+These grants cover material the copyright holder has authority to license. Third-party materials and artifacts carrying separate licensing terms remain subject to their respective terms.
+
+See [LICENSE.md](LICENSE.md) for the licensing scope, exceptions and attribution guidance. The [LICENSES/](LICENSES/) directory contains the complete license texts.
+
+When using or extending this research, please cite the preferred scientific manuscript, relevant ledger identifiers and applicable source revisions. Licensing does not imply security certification, endorsement or suitability for production use.
