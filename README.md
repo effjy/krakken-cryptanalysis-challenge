@@ -94,7 +94,7 @@ H159 is the valid padded 159-byte message domain. Activity floors are not attain
 
 ## Mathematical and cryptanalytic assessment
 
-**Krakken-2048 has mathematically established conditional sponge security benchmarks under the ideal-permutation model. Its construction-specific properties have been investigated through extensive cryptanalytic research, exact mathematical certificates, methodologically independent research campaigns, including blind and AI-assisted investigations, and comparative experiments supporting consistency with ideal-permutation behavior within the evaluated domains.**
+**Under the ideal-permutation model, established sponge security results provide conditional, generic benchmarks for Krakken-2048's sponge parameters. Its construction-specific properties have been investigated through extensive cryptanalytic research, exact mathematical certificates, methodologically independent research campaigns, including blind and AI-assisted investigations, and comparative experiments supporting consistency with ideal-permutation behavior within the evaluated domains.**
 
 | Classical ideal-model comparison | Generic scale |
 | --- | ---: |
