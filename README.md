@@ -8,6 +8,16 @@
 
 > **Break Krakken.** Examine the implementation. Challenge the proofs. Find a weakness the existing research missed.
 
+## 🔬 Found a weakness? Want to participate?
+
+Independent cryptanalysis, mathematical counterexamples, new discoveries and reproducibility studies are welcome. You do not need to break the full permutation to make a valuable scientific contribution.
+
+[![Submit a research finding](https://img.shields.io/badge/SUBMIT_A_RESEARCH_FINDING-8B0000?style=for-the-badge)](https://github.com/effjy/krakken-cryptanalysis-challenge/issues/new?template=cryptanalysis-result.md)
+[![Participate in the challenge](https://img.shields.io/badge/PARTICIPATE_IN_THE_CHALLENGE-0066CC?style=for-the-badge)](CHALLENGE.md)
+[![Report a bug](https://img.shields.io/badge/REPORT_A_BUG-228B22?style=for-the-badge)](https://github.com/effjy/krakken-cryptanalysis-challenge/issues/new?template=implementation-bug.md)
+
+Research submissions and ordinary implementation reports are public GitHub issues. A GitHub account is required to submit, but repository membership is not. For submission criteria and contribution terms, see [CHALLENGE.md](CHALLENGE.md) and [CONTRIBUTING.md](CONTRIBUTING.md). Do not include private data, credentials or secrets in public issues.
+
 Krakken-2048 is an **experimental 2048-bit cryptographic permutation and sponge-based hash construction** by Jean-François Lachance-Caumartin, published for independent adversarial scrutiny.
 
 | Research campaigns | Consolidated mathematical entries | Evidence releases | Development history |
