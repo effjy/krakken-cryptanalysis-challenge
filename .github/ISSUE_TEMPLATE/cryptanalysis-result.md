@@ -13,7 +13,7 @@ State the result in one precise paragraph.
 ## Target
 
 - Source commit/hash:
-- Domain: H / P / L / U / R / other
+- Domain: H / H159 / P / L / R / other (see [CHALLENGE.md](https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/CHALLENGE.md) for definitions)
 - Rounds/checkpoint:
 - Output length, if hash attack:
 
