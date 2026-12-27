@@ -1,10 +1,10 @@
-# Current research map (December 17, 2026)
+# Current research map (updated December 27, 2026)
 
-**Read this as an attacker's index, not a security certification.** The 20 ledgers in [research/](../research/README.md), including November 17–18 updates to Research 07, 08 and 11, Research 12's XRBD/Pressure/H159 probability results, Research 13's exchange/Yoyo/rotational/rebound audit, Research 14's November 19–22 probability, separation-rank, adaptive-selection and collision-hunter checkpoint analyses, Research 15–16's November 25–26 differential and algebraic certificates, Research 17's November 28 comparative study, Research 18's source-based analysis, Research 19's independent campaign and provisional comparison, and Research 20's global mathematical assurance study, remain the primary records for exact quantified statements. Claims below summarize the supplied research and do not imply outside validation.
+**Read this as an attacker's index, not a security certification.** The 30 ledgers in [research/](../research/README.md), including November 17–18 updates to Research 07, 08 and 11, Research 12's XRBD/Pressure/H159 probability results, Research 13's exchange/Yoyo/rotational/rebound audit, Research 14's November 19–22 probability, separation-rank, adaptive-selection and collision-hunter checkpoint analyses, Research 15–16's November 25–26 differential and algebraic certificates, Research 17's November 28 comparative study, Research 18's source-based analysis, Research 19's independent campaign and provisional comparison, Research 20's global mathematical assurance study, and Research 21–30's subsequent degree and mathematical-model studies, remain the primary records for exact quantified statements. Claims below summarize the supplied research and do not imply outside validation.
 
 The [public Research 01–16 evidence release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0) is now available; see [reproduction instructions](REPRODUCIBILITY.md#download-the-research-evidence). Availability of the archive does not establish independent verification of its mathematical or experimental claims.
 
-For a concise mathematical specification and highlights, start with [Key results at a glance](../KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance). The [complete mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md) covers all twenty ledgers in 198 entries organized by subject, with historical references and corrections.
+For a concise mathematical specification and highlights, start with [Key results at a glance](../KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance). The [complete mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md) preserves 198 entries from Research 01–20, with historical references and corrections, and includes a separate Research 21–30 supplement.
 
 ## Established activity bounds
 
@@ -120,3 +120,20 @@ The record does **not** certify:
 - **Open:** relevant security question not settled by the documents.
 
 To challenge a claim, report the exact theorem identifier and a reproducible contradictory witness or argument. [Challenge instructions](../CHALLENGE.md).
+
+## Research 21–30 — new research coverage
+
+| Ledger | Subject and contribution |
+| --- | --- |
+| [Research 21](../research/KRAKKEN_RESEARCH_21.md) | Algebraic degree and cumulative degree saturation; historical certificate replay and general composition bounds |
+| [Research 22](../research/KRAKKEN_RESEARCH_22.md) | Spectral gaps and quantitative mixing (note 000115); exact absorption compression and restricted contraction certificates |
+| [Research 23](../research/KRAKKEN_RESEARCH_23.md) | Quantum sponge indifferentiability (note 000094); ideal-model scope and three probability corollaries |
+| [Research 24](../research/KRAKKEN_RESEARCH_24.md) | AES-like t-wise independence (notes 000113/000114); ensemble hypotheses and three finite-law results |
+| [Research 25](../research/KRAKKEN_RESEARCH_25.md) | Statistical independence and round complexity (note 000114); three conditional and product-law probability results |
+| [Research 26](../research/KRAKKEN_RESEARCH_26.md) | Algebraic degree falls and regularity (note 000093); three graded algebra and restriction-filtration results |
+| [Research 27](../research/KRAKKEN_RESEARCH_27.md) | Quantum collision-finding memory bounds (note 000095); three finite-dimensional state-rank results |
+| [Research 28](../research/KRAKKEN_RESEARCH_28.md) | Indifferentiability of public permutation combinations (note 000098); three group-action probability results |
+| [Research 29](../research/KRAKKEN_RESEARCH_29.md) | Tweakable SPN constructions and disk encryption (note 000107); three bipartite marginal-map results |
+| [Research 30](../research/KRAKKEN_RESEARCH_30.md) | Cryptographic composition and quantum security (note 000117; companion 000140); three finite-probability results |
+
+Research 21 closes its degree study with exact individual-round maximum degree 1443; cumulative saturation is not established. Research 22 gives exact restricted contraction for every individual nonzero capacity parity in both orientations of each prefix under independent uniform full-rate absorption (squared norm at most `1 - 2^-2045`), not a bound on the unrestricted operator norm. Research 23–30 retain explicit model boundaries and general mathematical deductions. No concrete fixed-permutation quantum indifferentiability, global capacity mixing gap, regularity threshold, resource estimate or disk-encryption security guarantee follows. See the [classified supplement](../KRAKKEN_MATHEMATICAL_RESULTS.md#research-2130--supplement).

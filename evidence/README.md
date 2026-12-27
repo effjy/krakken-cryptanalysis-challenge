@@ -39,3 +39,7 @@ See the [final Research 20 ledger](../research/KRAKKEN_RESEARCH_20.md) and [repr
 Use [Reproducibility](../docs/REPRODUCIBILITY.md) for basic structural checks. Replaying the reference C permutation is required to independently verify activity claims.
 
 **A witness is not a lower-bound certificate.** The release is separate from Git-tracked files. Do not infer that every historical auxiliary artifact is included or independently verified solely because the ledgers reference it; inspect the archive inventory.
+
+## Research 21–30 evidence
+
+The new original ledgers and SHA-256 sidecars are published in [research/](../research/README.md). Ten separate release archives are planned (`reproduce6/`–`reproduce15/`); see the [release mapping and status](../research/README.md#evidence-access-at-a-glance) and [verification instructions](../docs/REPRODUCIBILITY.md#research-2130--incremental-evidence). Private full-workspace checkpoints, parent archives and handoffs are excluded from public distribution. Publication of the ledgers is not an independent replay of the underlying certificates or upstream Lean proof groups.

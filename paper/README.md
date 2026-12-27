@@ -21,22 +21,24 @@ The [compatibility PDF supplied for the Figshare deposit](Krakken-2048_revision_
 
 To compile the second edition with a suitable TeX Live installation, run `latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revision_2.tex` from this directory. A locally compiled PDF can differ in metadata from the author's supplied PDF.
 
-## Current research corpus — Research 01–20
+<a id="current-research-corpus--research-0120"></a>
 
-All twenty published ledgers support the current second revised edition. These links lead to the current repository versions, **not a newly certified manuscript-input checksum manifest**. For subject descriptions and reading order, see the [research index](../research/README.md) and [mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md).
+## Current research corpus — Research 01–30
 
-| Research 01–10 | Research 11–20 |
-| --- | --- |
-| [KRAKKEN_RESEARCH_01.md](../research/KRAKKEN_RESEARCH_01.md) | [KRAKKEN_RESEARCH_11.md](../research/KRAKKEN_RESEARCH_11.md) |
-| [KRAKKEN_RESEARCH_02.md](../research/KRAKKEN_RESEARCH_02.md) | [KRAKKEN_RESEARCH_12.md](../research/KRAKKEN_RESEARCH_12.md) |
-| [KRAKKEN_RESEARCH_03.md](../research/KRAKKEN_RESEARCH_03.md) | [KRAKKEN_RESEARCH_13.md](../research/KRAKKEN_RESEARCH_13.md) |
-| [KRAKKEN_RESEARCH_04.md](../research/KRAKKEN_RESEARCH_04.md) | [KRAKKEN_RESEARCH_14.md](../research/KRAKKEN_RESEARCH_14.md) |
-| [KRAKKEN_RESEARCH_05.md](../research/KRAKKEN_RESEARCH_05.md) | [KRAKKEN_RESEARCH_15.md](../research/KRAKKEN_RESEARCH_15.md) |
-| [KRAKKEN_RESEARCH_06.md](../research/KRAKKEN_RESEARCH_06.md) | [KRAKKEN_RESEARCH_16.md](../research/KRAKKEN_RESEARCH_16.md) |
-| [KRAKKEN_RESEARCH_07.md](../research/KRAKKEN_RESEARCH_07.md) | [KRAKKEN_RESEARCH_17.md](../research/KRAKKEN_RESEARCH_17.md) |
-| [KRAKKEN_RESEARCH_08.md](../research/KRAKKEN_RESEARCH_08.md) | [KRAKKEN_RESEARCH_18.md](../research/KRAKKEN_RESEARCH_18.md) |
-| [KRAKKEN_RESEARCH_09.md](../research/KRAKKEN_RESEARCH_09.md) | [KRAKKEN_RESEARCH_19.md](../research/KRAKKEN_RESEARCH_19.md) |
-| [KRAKKEN_RESEARCH_10.md](../research/KRAKKEN_RESEARCH_10.md) | [KRAKKEN_RESEARCH_20.md](../research/KRAKKEN_RESEARCH_20.md) |
+The first twenty ledgers support the current second revised edition. Research 21–30 are subsequent research, not inputs to the December 16 manuscript. These links lead to the current repository versions, **not a newly certified manuscript-input checksum manifest**. For subject descriptions and reading order, see the [research index](../research/README.md) and [mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md).
+
+| Research 01–10 | Research 11–20 | Research 21–30 (post-publication) |
+| --- | --- | --- |
+| [KRAKKEN_RESEARCH_01.md](../research/KRAKKEN_RESEARCH_01.md) | [KRAKKEN_RESEARCH_11.md](../research/KRAKKEN_RESEARCH_11.md) | [KRAKKEN_RESEARCH_21.md](../research/KRAKKEN_RESEARCH_21.md) |
+| [KRAKKEN_RESEARCH_02.md](../research/KRAKKEN_RESEARCH_02.md) | [KRAKKEN_RESEARCH_12.md](../research/KRAKKEN_RESEARCH_12.md) | [KRAKKEN_RESEARCH_22.md](../research/KRAKKEN_RESEARCH_22.md) |
+| [KRAKKEN_RESEARCH_03.md](../research/KRAKKEN_RESEARCH_03.md) | [KRAKKEN_RESEARCH_13.md](../research/KRAKKEN_RESEARCH_13.md) | [KRAKKEN_RESEARCH_23.md](../research/KRAKKEN_RESEARCH_23.md) |
+| [KRAKKEN_RESEARCH_04.md](../research/KRAKKEN_RESEARCH_04.md) | [KRAKKEN_RESEARCH_14.md](../research/KRAKKEN_RESEARCH_14.md) | [KRAKKEN_RESEARCH_24.md](../research/KRAKKEN_RESEARCH_24.md) |
+| [KRAKKEN_RESEARCH_05.md](../research/KRAKKEN_RESEARCH_05.md) | [KRAKKEN_RESEARCH_15.md](../research/KRAKKEN_RESEARCH_15.md) | [KRAKKEN_RESEARCH_25.md](../research/KRAKKEN_RESEARCH_25.md) |
+| [KRAKKEN_RESEARCH_06.md](../research/KRAKKEN_RESEARCH_06.md) | [KRAKKEN_RESEARCH_16.md](../research/KRAKKEN_RESEARCH_16.md) | [KRAKKEN_RESEARCH_26.md](../research/KRAKKEN_RESEARCH_26.md) |
+| [KRAKKEN_RESEARCH_07.md](../research/KRAKKEN_RESEARCH_07.md) | [KRAKKEN_RESEARCH_17.md](../research/KRAKKEN_RESEARCH_17.md) | [KRAKKEN_RESEARCH_27.md](../research/KRAKKEN_RESEARCH_27.md) |
+| [KRAKKEN_RESEARCH_08.md](../research/KRAKKEN_RESEARCH_08.md) | [KRAKKEN_RESEARCH_18.md](../research/KRAKKEN_RESEARCH_18.md) | [KRAKKEN_RESEARCH_28.md](../research/KRAKKEN_RESEARCH_28.md) |
+| [KRAKKEN_RESEARCH_09.md](../research/KRAKKEN_RESEARCH_09.md) | [KRAKKEN_RESEARCH_19.md](../research/KRAKKEN_RESEARCH_19.md) | [KRAKKEN_RESEARCH_29.md](../research/KRAKKEN_RESEARCH_29.md) |
+| [KRAKKEN_RESEARCH_10.md](../research/KRAKKEN_RESEARCH_10.md) | [KRAKKEN_RESEARCH_20.md](../research/KRAKKEN_RESEARCH_20.md) | [KRAKKEN_RESEARCH_30.md](../research/KRAKKEN_RESEARCH_30.md) |
 
 [Browse supporting evidence and download complete archives](../research/README.md#evidence-access-at-a-glance). The historical provenance table below is intentionally limited to Research 01–18, the inputs to the November 29 first revised edition.
 
@@ -81,7 +83,7 @@ The three recovered PDFs are preserved unchanged. Their SHA-256 fingerprints wer
 
 ## Manuscript input provenance
 
-**Historical first-edition input snapshot — Research 01–18 only.** For the current twenty-ledger corpus, use the [current research corpus](#current-research-corpus--research-0120) above. The pinned table and verification commands below are preserved for the first revised edition and must not be interpreted as the complete current research index.
+**Historical first-edition input snapshot — Research 01–18 only.** For the current thirty-ledger corpus, use the [current research corpus](#current-research-corpus--research-0120) above. The pinned table and verification commands below are preserved for the first revised edition and must not be interpreted as the complete current research index.
 
 The following pinned source manifest and verification history apply to the **first revised edition** (29 November 2026), not the second revised edition.
 
@@ -168,3 +170,5 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revised.tex
 ```
 
 The manuscript contains AI-assisted research and synthesis disclosures. Please cite the current second revised edition (December 16, 2026) and exact ledger IDs when discussing current results; cite earlier editions only when discussing their historical contents.
+
+Research 21–30 companion releases are pending; see the [current evidence index](../research/README.md#evidence-access-at-a-glance). Manuscript binaries, TeX sources, DOI, and historical input fingerprints are unchanged.

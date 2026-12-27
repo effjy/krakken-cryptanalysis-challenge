@@ -2,7 +2,7 @@
 
 [![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35349820-blue)](https://doi.org/10.6084/m9.figshare.35349820)
 [![Reference checks](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml)
-[![Research](https://img.shields.io/badge/Research-01%E2%80%9320-blue)](research/README.md)
+[![Research](https://img.shields.io/badge/Research-01%E2%80%9330-blue)](research/README.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--6377--1675-green)](https://orcid.org/0009-0005-6377-1675)
 [![Page Views](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge.svg?label=Page%20Views&color=007ec6)](https://hits.sh/github.com/effjy/krakken-cryptanalysis-challenge/)
 
@@ -22,7 +22,7 @@ Krakken-2048 is an **experimental 2048-bit cryptographic permutation and sponge-
 
 | Research campaigns | Consolidated mathematical entries | Evidence releases | Development history |
 | :---: | :---: | :---: | :---: |
-| **20** | **198** | **5** | **~10 years (author-reported)** |
+| **30** | **198 (R01–20) + R21–30 supplement** | **5 published; 10 pending** | **~10 years (author-reported)** |
 
 **Status:** experimental research target; not independently certified, not standardized, and not recommended for production security.
 
@@ -42,7 +42,7 @@ Krakken-2048 is an **experimental 2048-bit cryptographic permutation and sponge-
 
 Among its principal results are the exact individual-round vectorial algebraic degree of 1443 and an eight-round minimum nonzero output-parity degree of at least 21 on unrestricted inputs. The paper distinguishes exact results, finite certificates and statistical observations from conditional ideal-permutation benchmarks; concrete computational resistance and general indistinguishability remain open.
 
-This Second Revised Edition is the current consolidated manuscript. It supersedes the earlier drafts and their withdrawn claims. [Historical manuscripts](paper/archive/README.md) are retained for scientific provenance only; cite the current Figshare edition for current claims.
+The repository now includes [Research 21–30](research/README.md), completed after the paper; those ledgers are not part of the December 16 manuscript. This Second Revised Edition is the current consolidated manuscript. It supersedes the earlier drafts and their withdrawn claims. [Historical manuscripts](paper/archive/README.md) are retained for scientific provenance only; cite the current Figshare edition for current claims.
 
 ## Start here
 
@@ -50,10 +50,10 @@ This Second Revised Edition is the current consolidated manuscript. It supersede
 | --- | --- |
 | [**Open cryptanalysis challenge**](CHALLENGE.md) | Attack targets, scope, submissions and disclosure |
 | [**Mathematical results at a glance**](KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance) | Principal exact, finite and conditional results |
-| [Complete mathematical compendium](KRAKKEN_MATHEMATICAL_RESULTS.md) | 198 entries in 16 subjects; 21 historical corrections |
+| [Complete mathematical compendium](KRAKKEN_MATHEMATICAL_RESULTS.md) | 198 historical entries in 16 subjects; 21 historical corrections; Research 21–30 supplement |
 | [Known results](docs/KNOWN_RESULTS.md) · [Open problems](docs/OPEN_PROBLEMS.md) | Current boundaries of the research and unresolved questions |
 | [Reference construction](docs/REFERENCE.md) · [Test vectors](docs/TEST_VECTORS.md) | Specification, pinned sources and known-answer tests |
-| [Research archive](research/README.md) | All twenty original research ledgers |
+| [Research archive](research/README.md) | All thirty original research ledgers |
 | [Evidence and reproduction](docs/REPRODUCIBILITY.md) | Archive checksums, extraction and replay instructions |
 | [File-hashing utility](tools/khash/README.md) | Standalone streaming `khash` |
 | [Contributing](CONTRIBUTING.md) | How to report counterexamples, attacks and independent replays |
@@ -100,7 +100,7 @@ The [reference construction](docs/REFERENCE.md) and [implementation notes](docs/
 
 H159 is the valid padded 159-byte message domain. Activity floors are not attained minima or security bits. Selected/local bounds are not full differential or linear hull bounds.
 
-[**Read all 198 mathematical entries, including their evidence classifications, hypotheses and corrections →**](KRAKKEN_MATHEMATICAL_RESULTS.md)
+[**Read the 198-entry historical compendium and Research 21–30 supplement →**](KRAKKEN_MATHEMATICAL_RESULTS.md)
 
 ## Mathematical and cryptanalytic assessment
 
@@ -112,7 +112,7 @@ H159 is the valid padded 159-byte message domain. Activity floors are not attain
 | Independent-target 256-bit preimage | 2^256 |
 | Capacity birthday scale (768-bit capacity) | 2^384 |
 
-These are conditional ideal-model benchmarks, **not proven work factors for fixed Krakken**. No practical full-eight-round compromise is documented in Research 01–20. Exact local and reduced-round distinguishers do exist, including a two-complete-round rotational/DDT-support test. Matched comparisons support consistency with ideal behavior only in the evaluated domains. Independent investigations are separate research campaigns, including AI-assisted work, not independent external peer review.
+These are conditional ideal-model benchmarks, **not proven work factors for fixed Krakken**. No practical full-eight-round compromise is documented in Research 01–20; the later Research 21–30 records do not establish a concrete security guarantee. Exact local and reduced-round distinguishers do exist, including a two-complete-round rotational/DDT-support test. Matched comparisons support consistency with ideal behavior only in the evaluated domains. Independent investigations are separate research campaigns, including AI-assisted work, not independent external peer review.
 
 Open questions include complete differential and signed linear hulls, quantitative capacity mixing, general adaptive-input security, and concrete collision/preimage resistance. See the [eight-round interpretation](KRAKKEN_MATHEMATICAL_RESULTS.md#eight-round-interpretation) and [open problems](docs/OPEN_PROBLEMS.md).
 
@@ -131,6 +131,8 @@ We welcome full-round attacks, reduced-round advances, counterexamples to publis
 ## Research evidence downloads
 
 The five versioned companion archives preserve the operator's research evidence. The complete Research 01–17 collections remain in release archives to keep clones lightweight. A [selected Research 17 evidence collection](research/reproduce2/) is directly browsable, with large datasets retained in the original release. Research 18–20 artifacts can also be browsed directly in [reproduce3/](research/reproduce3/), [reproduce4/](research/reproduce4/) and [reproduce5/](research/reproduce5/). See the [research evidence access index](research/README.md#evidence-access-at-a-glance) if a historical ledger link points outside the Git checkout.
+
+Research 21–30 companion archives (`reproduce6/` through `reproduce15/`) are prepared for separate release publication. See the [evidence access index](research/README.md#evidence-access-at-a-glance) for the planned tags and publication status.
 
 | Release | Coverage | Compressed archive | SHA-256 manifest |
 | --- | --- | --- | --- |
@@ -153,6 +155,16 @@ Verify the checksums, inspect the inventory, and extract into the appropriate do
 | <a id="source-based-adversarial-analysis-research-18"></a>[Research 18](research/KRAKKEN_RESEARCH_18.md) | Source-based structural analysis and sponge-framing results |
 | <a id="independent-research-and-historical-comparison-research-19"></a>[Research 19](research/KRAKKEN_RESEARCH_19.md) | 12-iteration separate scalar campaign; 60 findings and a provisional historical comparison |
 | <a id="global-mathematical-assurance-study-research-20"></a>[Research 20](research/KRAKKEN_RESEARCH_20.md) | 12-iteration global mathematical assurance study; 53 findings and subsequent comparison, including stronger inverse degree and selected differential/Fourier bounds |
+| [Research 21](research/KRAKKEN_RESEARCH_21.md) | Algebraic degree and cumulative degree saturation; historical certificate replay and general composition bounds |
+| [Research 22](research/KRAKKEN_RESEARCH_22.md) | Spectral gaps and quantitative mixing (note 000115); exact absorption compression and restricted contraction certificates |
+| [Research 23](research/KRAKKEN_RESEARCH_23.md) | Quantum sponge indifferentiability (note 000094); ideal-model scope and three probability corollaries |
+| [Research 24](research/KRAKKEN_RESEARCH_24.md) | AES-like t-wise independence (notes 000113/000114); ensemble hypotheses and three finite-law results |
+| [Research 25](research/KRAKKEN_RESEARCH_25.md) | Statistical independence and round complexity (note 000114); three conditional and product-law probability results |
+| [Research 26](research/KRAKKEN_RESEARCH_26.md) | Algebraic degree falls and regularity (note 000093); three graded algebra and restriction-filtration results |
+| [Research 27](research/KRAKKEN_RESEARCH_27.md) | Quantum collision-finding memory bounds (note 000095); three finite-dimensional state-rank results |
+| [Research 28](research/KRAKKEN_RESEARCH_28.md) | Indifferentiability of public permutation combinations (note 000098); three group-action probability results |
+| [Research 29](research/KRAKKEN_RESEARCH_29.md) | Tweakable SPN constructions and disk encryption (note 000107); three bipartite marginal-map results |
+| [Research 30](research/KRAKKEN_RESEARCH_30.md) | Cryptographic composition and quantum security (note 000117; companion 000140); three finite-probability results |
 
 <a id="statistical-test-reproduction"></a>
 

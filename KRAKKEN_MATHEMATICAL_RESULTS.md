@@ -1,10 +1,10 @@
 # Krakken-2048 — Complete Mathematical Results
 
-*Consolidated mathematical, structural and cryptanalytic research findings from Research 01–20.*
+*Historical consolidated mathematical, structural and cryptanalytic research findings from Research 01–20, with a Research 21–30 supplement.*
 
 ## Key results at a glance
 
-A one-minute reference to the principal properties of the original scalar Krakken-2048 construction. The complete 198-entry compendium follows unchanged below. Select any topic in the table for the detailed results, conditions and historical references.
+A one-minute reference to the principal properties of the original scalar Krakken-2048 construction. The historical 198-entry compendium follows below, with a separately indexed Research 21–30 supplement. Select any topic in the table for the detailed results, conditions and historical references.
 
 | Property | Key result | Details |
 |---|---|---|
@@ -120,7 +120,7 @@ Krakken-2048 is a fixed, public permutation used in a byte-oriented sponge. The 
 
 The 198 entries across 16 subjects comprise 47 analytical, 108 computational or exhaustive, 16 conditional and 27 statistical or observational entries. These counts describe grouped statements, not independent experiments. The correction register contains 21 reconciliations.
 
-The comparison accepts the documented historical certificate baseline including subsequent corrections. Independent reconstructions supply corroboration. No external peer review is implied. The sources are the twenty ledgers and their preserved evidence. This compilation adds no experimental data.
+The comparison accepts the documented historical certificate baseline including subsequent corrections. Independent reconstructions supply corroboration. No external peer review is implied. The sources for this historical comparison are Research 01–20 and their preserved evidence. This compilation adds no experimental data.
 
 ## 01 Scalar construction
 
@@ -532,3 +532,22 @@ Scalar source identities recorded in [R02](research/KRAKKEN_RESEARCH_02.md) WORK
 The strongest evidence for the fixed construction is the combination of universal algebraic exclusions, exact finite endpoint distributions, and comparison experiments with known positive controls. The two-round rotational support theorem is particularly informative because it exposes a real structural departure that other tests miss. Its failure to persist in the sampled later depths supplies no quantitative security margin.
 
 Within the investigated full-depth domains the evidence is consistent with the ideal-permutation design hypothesis. The fixed permutation has provable deterministic structure, and the available observations leave many possible deviations untested. The sponge parameters are theoretically adequate for the stated classical generic objectives in the ideal model. The cumulative record establishes neither indistinguishability of the fixed primitive nor universal computational lower bounds for the hash.
+
+## Research 21–30 — supplement
+
+The original 198-entry Research 01–20 classification is retained; the following is a separate scope-aware index, not a deduplicated or independently verified extension of the historical count. Research 22–30 contain 44 locally numbered result identifiers (20 in R22 and three each in R23–30). These include general mathematical observations, conditional corollaries, and implementation-specific finite certificates. They are not 44 independent improvements to concrete Krakken security. Upstream Lean registration counts and replay declaration sums are excluded from that number.
+
+| Ledger | Classification and selected contribution |
+| --- | --- |
+| [R21](research/KRAKKEN_RESEARCH_21.md) | Historical computer-assisted theorem and reproduction: each indexed individual round has maximum vectorial degree 1443; cumulative two-round degree in [29,2047] at the recorded evidence scope; saturation and persistence open. General degree-composition review §§16–18. |
+| [R22](research/KRAKKEN_RESEARCH_22.md) | R22-001–020: deterministic noncontraction, exact capacity compression and powers, conditional variance, projection comparisons, graph stabilization, exact bidirectional zero-fiber witnesses and restricted contraction. Each individual nonzero capacity parity contracts in squared norm by at least 2^-2045 for all eight prefixes and both orientations under uniform independent rate absorption; no global operator-norm gap established. |
+| [R23](research/KRAKKEN_RESEARCH_23.md) | R23-001–003: exact probability interval, sharp complement-closed difference envelope, and finite classical output corollary under explicit hypotheses. Ideal-model transfer to the fixed sponge remains unestablished. |
+| [R24](research/KRAKKEN_RESEARCH_24.md) | R24-001–003: finite-alphabet total-variation envelope, independent doubly stochastic composition envelope and agreement factorial moment identity. No fixed-round-key ensemble equivalence. |
+| [R25](research/KRAKKEN_RESEARCH_25.md) | R25-001–003: conditional-law total variation with differing priors, variance decomposition, and sharp independent-product TV bounds. |
+| [R26](research/KRAKKEN_RESEARCH_26.md) | R26-001–003: regularity invariance under invertible recombination, restriction-degree filtration convolution and graded quotient convolution. No concrete system regularity threshold. |
+| [R27](research/KRAKKEN_RESEARCH_27.md) | R27-001–003: minimum purification dimension, support of positive mixtures, and joint/marginal rank inequalities. Static state dimensions are not computational memory lower bounds. |
+| [R28](research/KRAKKEN_RESEARCH_28.md) | R28-001–003: orbit averaging, exact orbit-mass TV, entropy gain. No fixed-sponge indifferentiability transfer. |
+| [R29](research/KRAKKEN_RESEARCH_29.md) | R29-001–003: bipartite marginal-map rank and kernel, alternating cycle basis, and positive feasible-table dimension and uniqueness. No concrete disk implementation evaluation. |
+| [R30](research/KRAKKEN_RESEARCH_30.md) | R30-001–003: pairwise absolute difference identity, sharp comparison with mean absolute deviation, and exact conditional-averaging loss. No concrete quantum composition transfer. |
+
+Consult each ledger for exact hypotheses, proof and evidence locators. The later campaign includes recorded upstream formal-source audits and owner-side Lean replays; those are not new Lean formalizations of the local results or external peer review. The published manuscript remains scoped to Research 01–20. Evidence release publication is tracked in the [research index](research/README.md#evidence-access-at-a-glance).

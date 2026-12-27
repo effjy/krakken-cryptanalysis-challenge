@@ -1,6 +1,6 @@
 # Open cryptanalysis questions
 
-The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All twenty ledgers are preserved at [research/](../research/README.md).
+The goal is to find **new** attacks or independently falsify published claims, not to confirm that Krakken is secure. All thirty ledgers are preserved at [research/](../research/README.md).
 
 ## Full eight-round targets
 
@@ -45,3 +45,7 @@ The goal is to find **new** attacks or independently falsify published claims, n
 ## Research reporting discipline
 
 Specify whether your result addresses a full round, an internal checkpoint, a modified construction, the unrestricted state or the actual hash interface. **An SMT/MILP model that returns SAT only demonstrates model feasibility until an original-C witness is constructed.** See [CHALLENGE](../CHALLENGE.md) and [REPRODUCIBILITY](REPRODUCIBILITY.md).
+
+## Research 21–30 frontier
+
+Research 21–30 are closed within their planned research scopes, not resolutions of the outstanding mathematical questions. [Research 21](../research/KRAKKEN_RESEARCH_21.md) leaves cumulative degree saturation at 2047 and its persistence unresolved. [Research 22](../research/KRAKKEN_RESEARCH_22.md) leaves unrestricted positive capacity gap, irreducibility and quantitative mixing unresolved despite restricted observable contraction. [Research 23–30](../research/README.md) distinguish ideal random oracle/permutation, independently keyed ensemble, random polynomial system, bounded quantum memory and idealized composition models from the fixed scalar construction. Concrete transfer theorems, fixed-construction round complexity and algebraic regularity, quantum resource bounds, and disk-interface correspondence remain unestablished. These open questions supplement rather than supersede the historical Research 20 frontier.
