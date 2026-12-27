@@ -9,7 +9,7 @@ Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.
 - **[Second revised edition — PDF on Figshare](https://doi.org/10.6084/m9.figshare.35349820)** (Research 01–20; DOI: 10.6084/m9.figshare.35349820)
 - **[Second revised edition — PDF on GitHub](Krakken-2048_revision_2_figshare.pdf)** (byte-verified archival copy of the author's supplied deposit file)
 - **[Second revised edition — LaTeX source](Krakken-2048_revision_2.tex)** (Research 01–20)
-- [Complete mathematical results](../KRAKKEN_MATHEMATICAL_RESULTS.md)
+- [Complete mathematical results — 244 indexed entries across the current corpus](../KRAKKEN_MATHEMATICAL_RESULTS.md)
 - [Research ledgers and evidence](../research/README.md)
 - [Published file checksums](SHA256SUMS)
 
@@ -148,6 +148,16 @@ The original versioned evidence releases remain separate from the manuscript fil
 | 18 | [reproduce3/](../research/reproduce3/) | [Evidence v3.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0) |
 | 19 | [reproduce4/](../research/reproduce4/) | [Evidence v4.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0) |
 | 20 | [reproduce5/](../research/reproduce5/) | [Evidence v5.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0) |
+| 21 | `reproduce6/` (release archive) | [Evidence v6.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v6.0) |
+| 22 | `reproduce7/` (release archive) | [Evidence v7.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v7.0) |
+| 23 | `reproduce8/` (release archive) | [Evidence v8.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v8.0) |
+| 24 | `reproduce9/` (release archive) | [Evidence v9.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v9.0) |
+| 25 | `reproduce10/` (release archive) | [Evidence v10.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v10.0) |
+| 26 | `reproduce11/` (release archive) | [Evidence v11.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v11.0) |
+| 27 | `reproduce12/` (release archive) | [Evidence v12.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v12.0) |
+| 28 | `reproduce13/` (release archive) | [Evidence v13.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v13.0) |
+| 29 | `reproduce14/` (release archive) | [Evidence v14.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v14.0) |
+| 30 | `reproduce15/` (release archive) | [Evidence v15.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v15.0) |
 
 Research 17's browsing collection omits 67 large binary files; see the [omitted-dataset inventory](../research/reproduce2/OMITTED_DATASETS.tsv). Use the complete original archives for full reproduction and manifest verification. Some historical paths may require consulting the extracted archive inventory. Later comparative appendices may appear only in the published ledgers. Direct downloads and checksum links are available in the [evidence access index](../research/README.md#evidence-access-at-a-glance).
 
@@ -171,4 +181,4 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revised.tex
 
 The manuscript contains AI-assisted research and synthesis disclosures. Please cite the current second revised edition (December 16, 2026) and exact ledger IDs when discussing current results; cite earlier editions only when discussing their historical contents.
 
-Research 21–30 companion releases are pending; see the [current evidence index](../research/README.md#evidence-access-at-a-glance). Manuscript binaries, TeX sources, DOI, and historical input fingerprints are unchanged.
+Research 21–30 companion releases v6.0–v15.0 are published; see the [current evidence index](../research/README.md#evidence-access-at-a-glance). Manuscript binaries, TeX sources, DOI, and historical input fingerprints are unchanged.

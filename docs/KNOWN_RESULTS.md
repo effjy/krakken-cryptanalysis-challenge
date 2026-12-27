@@ -4,7 +4,7 @@
 
 The [public Research 01–16 evidence release](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0) is now available; see [reproduction instructions](REPRODUCIBILITY.md#download-the-research-evidence). Availability of the archive does not establish independent verification of its mathematical or experimental claims.
 
-For a concise mathematical specification and highlights, start with [Key results at a glance](../KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance). The [complete mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md) preserves 198 entries from Research 01–20, with historical references and corrections, and includes a separate Research 21–30 supplement.
+For a concise mathematical specification and highlights, start with [Key results at a glance](../KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance). The [complete mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md) indexes 244 mathematical entries: 198 historical grouped entries from Research 01–20, with historical references and corrections, and 46 supplementary records from Research 21–30.
 
 ## Established activity bounds
 
@@ -137,3 +137,5 @@ To challenge a claim, report the exact theorem identifier and a reproducible con
 | [Research 30](../research/KRAKKEN_RESEARCH_30.md) | Cryptographic composition and quantum security (note 000117; companion 000140); three finite-probability results |
 
 Research 21 closes its degree study with exact individual-round maximum degree 1443; cumulative saturation is not established. Research 22 gives exact restricted contraction for every individual nonzero capacity parity in both orientations of each prefix under independent uniform full-rate absorption (squared norm at most `1 - 2^-2045`), not a bound on the unrestricted operator norm. Research 23–30 retain explicit model boundaries and general mathematical deductions. No concrete fixed-permutation quantum indifferentiability, global capacity mixing gap, regularity threshold, resource estimate or disk-encryption security guarantee follows. See the [classified supplement](../KRAKKEN_MATHEMATICAL_RESULTS.md#research-2130--supplement).
+
+The ten new companion archives are published as [Research Evidence v6.0–v15.0](../research/README.md#evidence-access-at-a-glance). For archive digests, sizes and verification scope, see [Reproducibility](REPRODUCIBILITY.md#verified-release-asset-metadata--research-2130).

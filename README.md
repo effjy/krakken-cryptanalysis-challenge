@@ -22,7 +22,9 @@ Krakken-2048 is an **experimental 2048-bit cryptographic permutation and sponge-
 
 | Research campaigns | Consolidated mathematical entries | Evidence releases | Development history |
 | :---: | :---: | :---: | :---: |
-| **30** | **198 (R01–20) + R21–30 supplement** | **5 published; 10 pending** | **~10 years (author-reported)** |
+| **30** | **244** | **15** | **~10 years (author-reported)** |
+
+The 244 indexed entries comprise 198 historical grouped results (Research 01–20) and 46 supplementary records (Research 21–30). See the [counting convention and index](KRAKKEN_MATHEMATICAL_RESULTS.md#research-2130--supplement); this is not a count of independent novel security theorems.
 
 **Status:** experimental research target; not independently certified, not standardized, and not recommended for production security.
 
@@ -50,7 +52,7 @@ The repository now includes [Research 21–30](research/README.md), completed af
 | --- | --- |
 | [**Open cryptanalysis challenge**](CHALLENGE.md) | Attack targets, scope, submissions and disclosure |
 | [**Mathematical results at a glance**](KRAKKEN_MATHEMATICAL_RESULTS.md#key-results-at-a-glance) | Principal exact, finite and conditional results |
-| [Complete mathematical compendium](KRAKKEN_MATHEMATICAL_RESULTS.md) | 198 historical entries in 16 subjects; 21 historical corrections; Research 21–30 supplement |
+| [Complete mathematical compendium](KRAKKEN_MATHEMATICAL_RESULTS.md) | 244 indexed mathematical entries (198 historical + 46 supplementary); 21 historical corrections |
 | [Known results](docs/KNOWN_RESULTS.md) · [Open problems](docs/OPEN_PROBLEMS.md) | Current boundaries of the research and unresolved questions |
 | [Reference construction](docs/REFERENCE.md) · [Test vectors](docs/TEST_VECTORS.md) | Specification, pinned sources and known-answer tests |
 | [Research archive](research/README.md) | All thirty original research ledgers |
@@ -100,7 +102,7 @@ The [reference construction](docs/REFERENCE.md) and [implementation notes](docs/
 
 H159 is the valid padded 159-byte message domain. Activity floors are not attained minima or security bits. Selected/local bounds are not full differential or linear hull bounds.
 
-[**Read the 198-entry historical compendium and Research 21–30 supplement →**](KRAKKEN_MATHEMATICAL_RESULTS.md)
+[**Read all 244 indexed mathematical entries, with scope and evidence classifications →**](KRAKKEN_MATHEMATICAL_RESULTS.md)
 
 ## Mathematical and cryptanalytic assessment
 
@@ -130,9 +132,9 @@ We welcome full-round attacks, reduced-round advances, counterexamples to publis
 
 ## Research evidence downloads
 
-The five versioned companion archives preserve the operator's research evidence. The complete Research 01–17 collections remain in release archives to keep clones lightweight. A [selected Research 17 evidence collection](research/reproduce2/) is directly browsable, with large datasets retained in the original release. Research 18–20 artifacts can also be browsed directly in [reproduce3/](research/reproduce3/), [reproduce4/](research/reproduce4/) and [reproduce5/](research/reproduce5/). See the [research evidence access index](research/README.md#evidence-access-at-a-glance) if a historical ledger link points outside the Git checkout.
+The fifteen versioned companion archives preserve the operator's research evidence. The complete Research 01–17 collections remain in release archives to keep clones lightweight. A [selected Research 17 evidence collection](research/reproduce2/) is directly browsable, with large datasets retained in the original release. Research 18–20 artifacts can also be browsed directly in [reproduce3/](research/reproduce3/), [reproduce4/](research/reproduce4/) and [reproduce5/](research/reproduce5/). See the [research evidence access index](research/README.md#evidence-access-at-a-glance) if a historical ledger link points outside the Git checkout.
 
-Research 21–30 companion archives (`reproduce6/` through `reproduce15/`) are prepared for separate release publication. See the [evidence access index](research/README.md#evidence-access-at-a-glance) for the planned tags and publication status.
+Research 21–30 companion archives (`reproduce6/` through `reproduce15/`) are published in ten separate releases, v6.0–v15.0. These archives are distributed through releases rather than Git-tracked directories. See the [evidence access index](research/README.md#evidence-access-at-a-glance) for verified release metadata.
 
 | Release | Coverage | Compressed archive | SHA-256 manifest |
 | --- | --- | --- | --- |
@@ -141,6 +143,16 @@ Research 21–30 companion archives (`reproduce6/` through `reproduce15/`) are p
 | [v3.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0) | Research 18 | [48.4 KiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v3.0/Krakken_reproduce3.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v3.0/Krakken_reproduce3.tar.zst.sha256) |
 | [v4.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0) | Research 19 | [447 KiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v4.0/Krakken_reproduce4.tar.zst.sha256) |
 | [v5.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0) | Research 20 | [3.30 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v5.0/Krakken_reproduce5.tar.zst.sha256) |
+| [v6.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v6.0) | Research 21 | [2.95 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v6.0/Krakken_reproduce6.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v6.0/Krakken_reproduce6.tar.zst.sha256) |
+| [v7.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v7.0) | Research 22 | [3.49 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v7.0/Krakken_reproduce7.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v7.0/Krakken_reproduce7.tar.zst.sha256) |
+| [v8.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v8.0) | Research 23 | [8.01 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v8.0/Krakken_reproduce8.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v8.0/Krakken_reproduce8.tar.zst.sha256) |
+| [v9.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v9.0) | Research 24 | [9.27 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v9.0/Krakken_reproduce9.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v9.0/Krakken_reproduce9.tar.zst.sha256) |
+| [v10.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v10.0) | Research 25 | [9.28 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v10.0/Krakken_reproduce10.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v10.0/Krakken_reproduce10.tar.zst.sha256) |
+| [v11.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v11.0) | Research 26 | [10.67 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v11.0/Krakken_reproduce11.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v11.0/Krakken_reproduce11.tar.zst.sha256) |
+| [v12.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v12.0) | Research 27 | [12.47 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v12.0/Krakken_reproduce12.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v12.0/Krakken_reproduce12.tar.zst.sha256) |
+| [v13.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v13.0) | Research 28 | [13.76 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v13.0/Krakken_reproduce13.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v13.0/Krakken_reproduce13.tar.zst.sha256) |
+| [v14.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v14.0) | Research 29 | [15.06 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v14.0/Krakken_reproduce14.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v14.0/Krakken_reproduce14.tar.zst.sha256) |
+| [v15.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v15.0) | Research 30 | [17.56 MiB](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v15.0/Krakken_reproduce15.tar.zst) | [Checksum](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/download/research-evidence-v15.0/Krakken_reproduce15.tar.zst.sha256) |
 
 [**Verification and extraction instructions**](docs/REPRODUCIBILITY.md) · [Evidence index](evidence/README.md)
 

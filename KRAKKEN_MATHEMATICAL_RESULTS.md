@@ -4,7 +4,7 @@
 
 ## Key results at a glance
 
-A one-minute reference to the principal properties of the original scalar Krakken-2048 construction. The historical 198-entry compendium follows below, with a separately indexed Research 21–30 supplement. Select any topic in the table for the detailed results, conditions and historical references.
+A one-minute reference to the principal properties of the original scalar Krakken-2048 construction. The 244-entry index comprises the historical 198-entry compendium below and a separately indexed 46-entry Research 21–30 supplement. Select any topic in the table for the detailed results, conditions and historical references.
 
 | Property | Key result | Details |
 |---|---|---|
@@ -118,7 +118,7 @@ Krakken-2048 is a fixed, public permutation used in a byte-oriented sponge. The 
 |C|Conditional theorem, specified ideal model or transfer requiring an additional premise|
 |S|Statistical experiment, confidence statement or operator-reported observation|
 
-The 198 entries across 16 subjects comprise 47 analytical, 108 computational or exhaustive, 16 conditional and 27 statistical or observational entries. These counts describe grouped statements, not independent experiments. The correction register contains 21 reconciliations.
+The historical 198 entries from Research 01–20 across 16 subjects comprise 47 analytical, 108 computational or exhaustive, 16 conditional and 27 statistical or observational entries. These counts describe grouped statements, not independent experiments. The correction register contains 21 reconciliations.
 
 The comparison accepts the documented historical certificate baseline including subsequent corrections. Independent reconstructions supply corroboration. No external peer review is implied. The sources for this historical comparison are Research 01–20 and their preserved evidence. This compilation adds no experimental data.
 
@@ -535,7 +535,7 @@ Within the investigated full-depth domains the evidence is consistent with the i
 
 ## Research 21–30 — supplement
 
-The original 198-entry Research 01–20 classification is retained; the following is a separate scope-aware index, not a deduplicated or independently verified extension of the historical count. Research 22–30 contain 44 locally numbered result identifiers (20 in R22 and three each in R23–30). These include general mathematical observations, conditional corollaries, and implementation-specific finite certificates. They are not 44 independent improvements to concrete Krakken security. Upstream Lean registration counts and replay declaration sums are excluded from that number.
+**Counting convention (December 27, 2026): 244 indexed mathematical entries = 198 historical grouped entries + 46 supplementary records.** The supplement counts two unnumbered general results in Research 21 (§17.4 and §18.4), 20 numbered records in Research 22, and three numbered records in each of Research 23–30. Historical certificate reproductions, previously published theorem reviews, unresolved conjectures, upstream theorem registrations, replay declaration totals and verification checks are excluded from the increment. The 244 is an indexed corpus count, not a fully deduplicated count of independent theorems, a claim of worldwide novelty, or a concrete security measure.
 
 | Ledger | Classification and selected contribution |
 | --- | --- |
@@ -550,4 +550,57 @@ The original 198-entry Research 01–20 classification is retained; the followin
 | [R29](research/KRAKKEN_RESEARCH_29.md) | R29-001–003: bipartite marginal-map rank and kernel, alternating cycle basis, and positive feasible-table dimension and uniqueness. No concrete disk implementation evaluation. |
 | [R30](research/KRAKKEN_RESEARCH_30.md) | R30-001–003: pairwise absolute difference identity, sharp comparison with mean absolute deviation, and exact conditional-averaging loss. No concrete quantum composition transfer. |
 
-Consult each ledger for exact hypotheses, proof and evidence locators. The later campaign includes recorded upstream formal-source audits and owner-side Lean replays; those are not new Lean formalizations of the local results or external peer review. The published manuscript remains scoped to Research 01–20. Evidence release publication is tracked in the [research index](research/README.md#evidence-access-at-a-glance).
+Consult each ledger for exact hypotheses, proof and evidence locators. The later campaign includes recorded upstream formal-source audits and owner-side Lean replays; those are not new Lean formalizations of the local results or external peer review. The published manuscript remains scoped to Research 01–20. All fifteen evidence releases are published; download links and verification scope are in the [research index](research/README.md#evidence-access-at-a-glance).
+
+### Supplementary result-by-result index (46 entries)
+
+| Ledger and locator | Indexed statement or result group | Evidence classification |
+| --- | --- | --- |
+| [R21](research/KRAKKEN_RESEARCH_21.md) §17.4 | Exact three-bit permutation composition count: 1,344 affine and 37,632 maximal-degree composites among 38,976 maximal-degree outer permutations for a fixed nonlinear inner permutation. | General analytical counting result; finite corroboration |
+| [R21](research/KRAKKEN_RESEARCH_21.md) §18.4 | Least degree period of powers of a fixed finite binary permutation equals its least positive affine-return exponent. | General analytical result; finite corroboration |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-001 | Deterministic-permutation obstruction | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-002 | Exact stochastic absorption operator | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-003 | Exact capacity compression and power law | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-004 | Correct orientation of conditional variance | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-005 | Qualitative projection-angle formulation | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-006 | Abstract local-to-global projection inequality | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-007 | Exact two-projection coercivity in the absorption model | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-008 | Rate-word projection comparison | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-009 | Weighted bipartite component bound | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-010 | Explicit path comparison certificate | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-011 | One-step noncontraction does not imply persistent noncontraction | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-012 | Nested norm-preserving spaces and finite stabilization | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-013 | Graph characterization of eventual strict contraction | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-014 | Sharpness of the finite stabilization horizon | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-015 | Conditional finite-power gap and scope of numerical separation | Model-specific or general analytical record |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-016 | Exact bidirectional affine spanning witnesses for all eight prefixes | Scalar finite witness certificate |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-017 | Restricted L2 contraction for every individual nonzero capacity parity | Analytical bound using scalar finite witnesses |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-018 | Arbitrary single-byte observables contract in both orientations | Analytical bound using scalar finite witnesses |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-019 | Witness-supported contraction subspaces and singular-value multiplicity bounds | Analytical bound using scalar finite witnesses |
+| [R22](research/KRAKKEN_RESEARCH_22.md) R22-020 | Full affine span and byte coverage do not imply a global gap | Abstract scope counterexample |
+| [R23](research/KRAKKEN_RESEARCH_23.md) R23-001 | Exact conditional probability interval | General or conditional analytical deduction; consult original hypotheses |
+| [R23](research/KRAKKEN_RESEARCH_23.md) R23-002 | Sharp complement-closed absolute-difference envelope | General or conditional analytical deduction; consult original hypotheses |
+| [R23](research/KRAKKEN_RESEARCH_23.md) R23-003 | Finite classical output corollary with the same simulator | General or conditional analytical deduction; consult original hypotheses |
+| [R24](research/KRAKKEN_RESEARCH_24.md) R24-001 | Sharp finite-alphabet total-variation envelope | General or conditional analytical deduction; consult original hypotheses |
+| [R24](research/KRAKKEN_RESEARCH_24.md) R24-002 | Sharp abstract pointwise composition envelope | General or conditional analytical deduction; consult original hypotheses |
+| [R24](research/KRAKKEN_RESEARCH_24.md) R24-003 | Averaged tuple bias equals an agreement factorial moment | General or conditional analytical deduction; consult original hypotheses |
+| [R25](research/KRAKKEN_RESEARCH_25.md) R25-001 | Joint-law total variation with differing priors | General or conditional analytical deduction; consult original hypotheses |
+| [R25](research/KRAKKEN_RESEARCH_25.md) R25-002 | Conditional squared-bias variance decomposition | General or conditional analytical deduction; consult original hypotheses |
+| [R25](research/KRAKKEN_RESEARCH_25.md) R25-003 | Sharp independent-product total-variation bounds | General or conditional analytical deduction; consult original hypotheses |
+| [R26](research/KRAKKEN_RESEARCH_26.md) R26-001 | Bounded regularity invariant under invertible scalar recombination | General or conditional analytical deduction; consult original hypotheses |
+| [R26](research/KRAKKEN_RESEARCH_26.md) R26-002 | Restriction-degree filtration convolution | General or conditional analytical deduction; consult original hypotheses |
+| [R26](research/KRAKKEN_RESEARCH_26.md) R26-003 | Graded quotient dimension convolution | General or conditional analytical deduction; consult original hypotheses |
+| [R27](research/KRAKKEN_RESEARCH_27.md) R27-001 | Minimum purification dimension and binary budget | General or conditional analytical deduction; consult original hypotheses |
+| [R27](research/KRAKKEN_RESEARCH_27.md) R27-002 | Support of positive mixtures | General or conditional analytical deduction; consult original hypotheses |
+| [R27](research/KRAKKEN_RESEARCH_27.md) R27-003 | Three cyclic joint/marginal rank-product inequalities | General or conditional analytical deduction; consult original hypotheses |
+| [R28](research/KRAKKEN_RESEARCH_28.md) R28-001 | Orbit averaging and invariant law characterization | General or conditional analytical deduction; consult original hypotheses |
+| [R28](research/KRAKKEN_RESEARCH_28.md) R28-002 | Exact orbit-mass total variation and equality conditions | General or conditional analytical deduction; consult original hypotheses |
+| [R28](research/KRAKKEN_RESEARCH_28.md) R28-003 | Entropy gain under group averaging | General or conditional analytical deduction; consult original hypotheses |
+| [R29](research/KRAKKEN_RESEARCH_29.md) R29-001 | Bipartite marginal-map rank, image and kernel | General or conditional analytical deduction; consult original hypotheses |
+| [R29](research/KRAKKEN_RESEARCH_29.md) R29-002 | Alternating fundamental cycle basis | General or conditional analytical deduction; consult original hypotheses |
+| [R29](research/KRAKKEN_RESEARCH_29.md) R29-003 | Positive feasible-table dimension and uniqueness | General or conditional analytical deduction; consult original hypotheses |
+| [R30](research/KRAKKEN_RESEARCH_30.md) R30-001 | Independent-copy mean pairwise absolute difference identity | General or conditional analytical deduction; consult original hypotheses |
+| [R30](research/KRAKKEN_RESEARCH_30.md) R30-002 | Sharp comparison with mean absolute deviation | General or conditional analytical deduction; consult original hypotheses |
+| [R30](research/KRAKKEN_RESEARCH_30.md) R30-003 | Exact loss under conditional averaging | General or conditional analytical deduction; consult original hypotheses |
+
+**Reconciliation:** 2 + 20 + (8 × 3) = 46 supplementary records; 198 + 46 = 244 indexed mathematical entries. The existing historical correction register and historical evidence classification totals are unchanged. The supplemental classifications are descriptive and not a fresh exhaustive deduplication or proof audit. The original ledger hypotheses govern every statement.
