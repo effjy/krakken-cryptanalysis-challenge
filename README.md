@@ -1,6 +1,6 @@
 # Krakken-2048 — Open Cryptanalysis Challenge
 
-[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35349820-blue)](https://doi.org/10.6084/m9.figshare.35499127)
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35499127-blue)](https://doi.org/10.6084/m9.figshare.35499127)
 [![Reference checks](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml)
 [![Research](https://img.shields.io/badge/Research-01%E2%80%9330-blue)](research/README.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--6377--1675-green)](https://orcid.org/0009-0005-6377-1675)
@@ -38,7 +38,7 @@ The 244 indexed entries comprise 198 historical grouped results (Research 01–2
 **Published:** 27 December 2026 · Figshare · Research 01–30  
 **DOI:** [10.6084/m9.figshare.35499127](https://doi.org/10.6084/m9.figshare.35499127)
 
-[**Read or download the Third Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35499127) · [PDF on Figshare](https://doi.org/10.6084/m9.figshare.35499127) · [LaTeX source on GitHub](paper/Krakken_Revision_III.tex) · [Manuscript history and provenance](paper/README.md)
+[**Read or download the Third Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35499127) · [LaTeX source on GitHub](paper/Krakken_Revision_III.tex) · [Manuscript history and provenance](paper/README.md)
 
 **Research overview.** The manuscript presents Krakken-2048, an experimental 2048-bit cryptographic permutation and sponge-based hash construction combining a substitution–permutation network (SPN), XOR-rotation butterfly diffusion and modular-addition nonlinearities (ARX). It specifies the eight-round design, 1280-bit sponge rate, 768-bit capacity and default 256-bit digest, and consolidates thirty research ledgers covering algebraic degree, differential and linear cryptanalysis, structural properties, reduced-round distinguishers and reproducible mathematical certificates.
 
