@@ -9,7 +9,7 @@
 
 The [Second Revised Edition](https://doi.org/10.6084/m9.figshare.35349820) (December 16, 2026, Research 01–20) is superseded and retained for provenance.
 
-[Current PDF on Figshare](https://doi.org/10.6084/m9.figshare.35499127) · [Revision III LaTeX source](../Krakken_Revision_III.tex) · [Historical Revision II PDF](../Krakken-2048_revision_2_figshare.pdf) · [Historical Revision II LaTeX source](../Krakken-2048_revision_2.tex) · [Manuscript history and provenance](../README.md) · [Current research index](../../research/README.md)
+[Current PDF on Figshare](https://doi.org/10.6084/m9.figshare.35499127) · [Current PDF on GitHub](../Krakken_Revision_III.pdf) · [Revision III LaTeX source](../Krakken_Revision_III.tex) · [Historical Revision II PDF](../Krakken-2048_revision_2_figshare.pdf) · [Historical Revision II LaTeX source](../Krakken-2048_revision_2.tex) · [Manuscript history and provenance](../README.md) · [Current research index](../../research/README.md)
 
 The current design has eight rounds and nine layers, including XRBD. This manuscript supersedes the earlier security analyses; it does not constitute independent certification or a proof of concrete security.
 
