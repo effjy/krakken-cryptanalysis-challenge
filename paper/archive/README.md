@@ -5,9 +5,11 @@
 
 ## Current authoritative research manuscript
 
-**[Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition)](https://doi.org/10.6084/m9.figshare.35349820)** — December 16, 2026, Research 01–20.
+**[Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Third Revised Edition)](https://doi.org/10.6084/m9.figshare.35499127)** — December 27, 2026, Research 01–30.
 
-[PDF on GitHub](../Krakken-2048_revision_2_figshare.pdf) · [LaTeX source](../Krakken-2048_revision_2.tex) · [Manuscript history and provenance](../README.md) · [Current research index](../../research/README.md)
+The [Second Revised Edition](https://doi.org/10.6084/m9.figshare.35349820) (December 16, 2026, Research 01–20) is superseded and retained for provenance.
+
+[Current PDF on Figshare](https://doi.org/10.6084/m9.figshare.35499127) · [Revision III LaTeX source](../Krakken_Revision_III.tex) · [Historical Revision II PDF](../Krakken-2048_revision_2_figshare.pdf) · [Historical Revision II LaTeX source](../Krakken-2048_revision_2.tex) · [Manuscript history and provenance](../README.md) · [Current research index](../../research/README.md)
 
 The current design has eight rounds and nine layers, including XRBD. This manuscript supersedes the earlier security analyses; it does not constitute independent certification or a proof of concrete security.
 
@@ -40,4 +42,4 @@ cd paper
 sha256sum -c SHA256SUMS
 ```
 
-A checksum establishes byte identity, not scientific validity. For current citations, use the December 16 Figshare DOI; cite an earlier edition only when discussing its historical contents.
+A checksum establishes byte identity, not scientific validity. For current citations, use the December 27 Figshare DOI; cite an earlier edition only when discussing its historical contents.
