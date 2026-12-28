@@ -2,6 +2,10 @@
 
 This document distinguishes the Git checkout, the published research evidence releases and historical artifacts whose inclusion or independent validation is not established. The [research evidence access index](../research/README.md#evidence-access-at-a-glance) provides direct downloads. The complete large `reproduce/` and `reproduce2/` collections remain in releases to avoid burdening every clone. A selected Research 17 collection and the Research 18–20 evidence directories are directly browsable in Git.
 
+## Permanent archive on Zenodo
+
+The [complete Research 01–30 archive, version 2.0](https://doi.org/10.5281/zenodo.25696620) (DOI: `10.5281/zenodo.25696620`) provides an alternative download location for all 30 ledgers and 15 reproducibility packages, with the source snapshot and SHA-256 manifests. Verify downloaded files against the archive's `SHA256SUMS.txt` and use the relevant package checksums before extraction. The individual GitHub release links below remain valid.
+
 ## Download the research evidence
 
 The [Research 01–16 evidence archive v1.0](https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0) was published November 27, 2026. The release contains the operator's preserved `reproduce/` tree, separate from the Git checkout.
