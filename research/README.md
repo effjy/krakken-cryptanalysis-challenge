@@ -3,6 +3,10 @@
 > [!IMPORTANT]
 > **Looking for an evidence file linked from a research ledger?** The original ledgers retain their historical relative paths. The complete large evidence collections (`reproduce/` and `reproduce2/`) are intentionally distributed as downloadable archives. Research 17 also has a directly browsable selection of reports, programs, results, manifests and small binary inputs; its large datasets remain in the original release. This keeps the repository lightweight while preserving the published evidence. A missing file in the GitHub web viewer does not necessarily mean that the evidence is unavailable. Download the relevant archive below, verify its SHA-256 checksum, and consult the extracted inventory.
 
+## Permanent research archive
+
+The [Zenodo version 2.0 research archive](https://doi.org/10.5281/zenodo.25696620) (DOI: `10.5281/zenodo.25696620`) preserves Research 01–30, all 15 reproducibility packages, the mathematical compendium, manuscript, source snapshot and integrity manifests. The GitHub releases below remain available for individual package downloads.
+
 ## Evidence access at a glance
 
 | Research | Evidence directory | Availability |
