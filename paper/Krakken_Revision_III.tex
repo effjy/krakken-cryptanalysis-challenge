@@ -1,0 +1,801 @@
+% Krakken-2048 | Third revised edition | Research 01--30
+% Build twice with pdfLaTeX: pdflatex Krakken_Revision_III.tex
+% Keep Krakken-2048_revision_2_figshare.pdf next to this file.
+% Pages 3--15 are original PDF pages, with their links and outline restored.
+% The supplied Revision 3 PDF or historical_pages.pdf from its source ZIP
+% also works as a substitute. Everything else is editable below.
+%
+% Revision 3 supplies the text and numbering. The November source supplies
+% the matching LaTeX for Section 2, Appendix A and parts of the catalogues.
+% The Figshare edition governs differences in the inherited material.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\usepackage[left=23.5mm,right=23.5mm,top=23mm,bottom=22mm]{geometry}
+\usepackage{booktabs,array,tabularx,ragged2e,float}
+\usepackage{microtype,xcolor,graphicx,pdfpages,eso-pic}
+\usepackage{hyperref,bookmark}
+\definecolor{ink}{HTML}{173F56}
+\hypersetup{
+  unicode=true, colorlinks=true, linkcolor=ink, citecolor=ink, urlcolor=ink,
+  pdftitle={Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence},
+  pdfauthor={Jean-François Lachance-Caumartin},
+  pdfsubject={Third revised edition, Research 01–30},
+  pdfkeywords={Krakken-2048, cryptographic permutation, sponge, algebraic degree, capacity mixing, quantum indifferentiability},
+  pdfdisplaydoctitle=true, bookmarksnumbered=true, pdfstartview=FitH
+}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\tabcolsep}{5pt}
+\setlength{\footskip}{25.5pt}
+\setlength{\emergencystretch}{1em}
+\renewcommand{\arraystretch}{1.12}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\rot}{\operatorname{ROL}}
+\newcommand{\ror}{\operatorname{ROR}}
+\newcommand{\Hdom}{\mathcal H_{159}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\pagestyle{plain}
+
+% Source for pages 3--15. The ZIP's historical_pages.pdf omits the title
+% page and its page numbers, so it has a one-page offset and needs footers.
+\newcommand{\priorpdf}{Krakken-2048_revision_2_figshare.pdf}
+\newcommand{\priorstyle}{empty}
+\newcommand{\prioroffset}{0}
+\IfFileExists{\priorpdf}{}{%
+  \renewcommand{\priorpdf}{Krakken-2048_revision_3.pdf}%
+  \IfFileExists{\priorpdf}{}{%
+    \renewcommand{\priorpdf}{historical_pages.pdf}%
+    \renewcommand{\priorstyle}{plain}%
+    \renewcommand{\prioroffset}{1}%
+  }%
+}
+% PDF page inclusion strips annotations. The original link positions in
+% PDF points and the section bookmarks are given alongside each page.
+\newcommand{\priorpage}[2]{%
+  \edef\priorindex{\number\numexpr#1-\prioroffset\relax}%
+  \includepdf[pages=\priorindex,noautoscale=true,
+    pagecommand={\thispagestyle{\priorstyle}%
+      \AddToShipoutPictureFG*{\AtPageLowerLeft{\setlength{\unitlength}{1bp}#2}}}]{\priorpdf}%
+}
+\newcommand{\prioranchor}[2]{\put(0,#1){\hypertarget{#2}{}}}
+\newcommand{\priorlink}[5]{%
+  \put(#1,#2){\hyperlink{#5}{\phantom{\rule{#3bp}{#4bp}}}}}
+\begin{document}
+
+% --------------------------- Opening --------------------------------
+\vspace*{5mm}
+\begin{center}
+{\LARGE\bfseries Krakken-2048: Design, Algebraic Structure\\[2pt]
+and Cryptanalytic Evidence\par}
+\vspace{5pt}
+An eight-round SPN--ARX permutation with XOR-rotation butterfly diffusion\\[14pt]
+Jean-Fran\c{c}ois Lachance-Caumartin\\[3pt]
+{\small ORCID \href{https://orcid.org/0009-0005-6377-1675}{0009-0005-6377-1675}}\\[10pt]
+Third revised edition \enspace$\cdot$\enspace Research 01--30 \enspace$\cdot$\enspace 27 December 2026
+\end{center}
+\vspace{4pt}
+\begin{abstract}
+Krakken-2048 is an experimental eight-round permutation. Its sponge uses a 1280-bit rate and a 768-bit capacity. This edition brings together 30 research ledgers and separates findings about Krakken from predictions based on an ideal permutation.
+
+Earlier work established a vectorial algebraic degree of 1443 for each individual round. New certificate checks support that result. Whether the degree reaches its maximum over multiple rounds remains open. The strongest complete structural test reported here reaches two rounds.
+
+The main new result concerns absorption of independent, uniformly random full-rate blocks. For each of the eight round prefixes, new certificates establish contraction in both directions for every nonzero capacity parity and every centered single-byte observable. Whether this contraction extends to all centered observables remains open. The quantum sponge comparison assumes an ideal permutation. No computational security theorem is claimed for the fixed eight-round design.
+\end{abstract}
+
+\noindent\textbf{Keywords}\enspace cryptographic permutation, sponge, butterfly diffusion, algebraic degree, capacity mixing, quantum indifferentiability, reproducibility.
+
+\section{Introduction and revision scope}\label{sec:intro}
+Krakken combines a byte-oriented substitution--permutation network (SPN) with word-level mixing and arithmetic operations. The XOR-rotation butterfly follows the serial substitution and precedes modular addition, spreading the substitution output before carries interact. The intended hash interface is a sponge.
+
+\medskip\noindent\textbf{What changed in this edition.}
+The eight-round design is unchanged. The second edition covered Research~01--20 and brought together the design, structural results, reduced-round tests and full-depth comparisons. Appendix~\ref{app:ledger} indexes that evidence.
+
+Research~21 revisits the earlier degree certificates. Research~22 adds results about the fixed permutation under random absorption. Research~23 considers a sponge with the same parameters under the ideal-permutation model. Research~24--30 examine the assumptions behind related mathematical models. Section~\ref{sec:new} presents these studies, and Appendix~\ref{app:new} lists their evidence packages and limitations.
+
+\medskip\noindent\textbf{Earlier corrections.}
+We maintain the withdrawal of four earlier claims concerning the exact 229-call activity minimum, the associated $2^{-1374}$ characteristic bound, the per-round arithmetic progression of activity counts and the quantitative ablation advantage. Closing an optimization gap establishes an optimum for the encoded model. Whether the model captures every bit-level carry, cancellation and message restriction is a separate question. Multiplying local transition probabilities across dependent rounds also requires separate justification.
+
+\clearpage
+\subsection{Principal results at a glance}\label{sec:glance}
+H159 denotes padded messages of exactly 159 bytes. A masked floor holds for every nonzero output parity. Degrees refer to unrestricted inputs unless otherwise indicated.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabularx}{\linewidth}{@{}lY@{}}
+\toprule
+\textbf{Research 01--20} & \textbf{Results carried forward from the second edition}\\
+\midrule
+State and sponge & $32\times64=2048$ bits, rate 1280, capacity 768, default digest 256 bits\\
+Eight-round permutation & Bijective and even \cite{r19}\\
+Byte substitution \cite{r01,r18} & Nonlinearity 112 per nonzero component, degree 7, peak absolute Walsh 32, differential and boomerang uniformities 4 and 6\\
+Serial Chi & Forward component degrees 7 and 13, inverse 7\\
+MDS slice & Byte branch 9, all 12,869 square minors nonsingular\\
+Orders (MDS, Theta, XRBD) & 408, 2, 192 \cite{r18,r19}\\
+One round, vectorial \cite{r16} & Forward 1443, inverse in $[573,882]$\\
+Two rounds \cite{r16} & Vectorial $\ge 29$, masked $\ge 26$\\
+Eight rounds \cite{r02,r20} & Masked $\ge 21$, H159 $\ge 20$, unrestricted inverse $\ge 16$\\
+Full graph and partitions & Affine dimension 4096, whole coset transfers excluded at codimensions 1--21\\
+Binary linear structure \cite{r19} & Only identity commutes, no proper forward-invariant linear subspace\\
+\midrule
+\textbf{Research 21--30} & \textbf{New evidence and its scope}\\
+\midrule
+21\quad Degree (\S\ref{sec:degreechecks}) & Further checks of the individual-round certificates. Cumulative degree saturation remains open.\\
+22\quad Absorption (\S\S\ref{sec:op}--\ref{sec:cert}) & Restricted contraction for all eight prefixes under fresh uniform full-rate absorption. The global gap remains open.\\
+23\quad Quantum model (\S\ref{sec:ideal}) & Ideal-permutation comparison at the same rate and capacity.\\
+24--30\quad Related models (\S\S\ref{sec:ensemble}--\ref{sec:composition}) & General results whose application to the fixed permutation would require further arguments.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Construction and conventions}\label{sec:design}
+The state is 32 unsigned 64-bit lanes $s_i$, arranged as eight columns of four rows, with $i=4c+y$. Words and byte strings use little-endian serialization. Bit indices start at zero; byte activity means nonzero XOR difference in a byte. Let $R_j$ be the individual indexed round with constant index $j$, for $0\le j<8$, and let $F_d=R_{d-1}\circ\cdots\circ R_0$. The production permutation is $P=F_8$. A reduced-round experiment uses the corresponding prefix, not repeated applications of $R_0$. Define $\Hdom=\F^{1272}$, embedded as 159 data bytes, the byte \texttt{86} (hexadecimal), and 96 zero capacity bytes. Write $H_d(m)$ for the first 256 bits of $F_d$ on this embedding. In particular $H_8$ is the production digest on this domain.
+
+\begin{table}[H]
+\centering\small
+\caption{Production parameters.}
+\begin{tabular}{lr@{\qquad}lr}
+\toprule
+State width & 2048 bits & Indexed rounds & 8\\
+Lanes & $32\times64$ bits & Layers per round & 9\\
+Rate & 1280 bits & Capacity & 768 bits\\
+Default digest & 256 bits & Byte S-box calls per round & 256\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Nine-layer schedule}
+\hyperlink{table.2}{Table~2} provides the complete round order; Appendix~\ref{app:spec} records the lookup table, constants, padding and test vectors. Arithmetic addition in Pressure is modulo $2^{64}$. All other additions are
+
+% --------------------- Inherited PDF pages --------------------------
+% These pages contain the continuation of Section 2.1 through Section 10.4.
+\clearpage
+
+\bookmark[level=2,dest=subsection.2.2]{2.2 The butterfly and its purpose}
+
+\bookmark[level=1,dest=section.3]{3 Exact structural foundations}
+
+\bookmark[level=2,dest=subsection.3.1]{3.1 Invertibility, parity and uniform inputs}
+
+\priorpage{3}{%
+  \prioranchor{732}{table.2}%
+  \prioranchor{539}{subsection.2.2}%
+  \prioranchor{493}{equation.2.1}%
+  \prioranchor{287}{section.3}%
+  \prioranchor{258}{subsection.3.1}%
+  \prioranchor{233}{proposition.1}%
+  \prioranchor{158}{equation.3.2}%
+  \priorlink{68.588}{749.771}{7.447}{8.862}{cite.whirlpool}%
+  \priorlink{339.209}{749.771}{7.447}{8.862}{cite.fips202}%
+  \priorlink{175.085}{315.605}{7.556}{11.629}{section.5}%
+  \priorlink{339.435}{117.088}{7.447}{12.901}{equation.2.1}%
+}
+
+\bookmark[level=2,dest=subsection.3.2]{3.2 MDS matrix and the linear prefix}
+
+\bookmark[level=2,dest=subsection.3.3]{3.3 Byte and serial-cell spectra}
+
+\priorpage{4}{%
+  \prioranchor{614}{subsection.3.2}%
+  \prioranchor{287}{subsection.3.3}%
+  \prioranchor{186}{equation.3.3}%
+  \priorlink{420.981}{749.771}{7.447}{8.862}{cite.r05}%
+  \priorlink{433.102}{749.771}{12.902}{8.862}{cite.r18}%
+  \priorlink{183.709}{387.415}{12.902}{8.862}{cite.r08}%
+  \priorlink{201.285}{387.415}{12.901}{8.862}{cite.r18}%
+  \priorlink{160.558}{304.127}{7.447}{8.862}{cite.r01}%
+  \priorlink{172.679}{304.127}{12.902}{8.862}{cite.r18}%
+  \priorlink{338.86}{193.411}{7.447}{12.902}{equation.3.2}%
+}
+
+\bookmark[level=2,dest=subsection.3.4]{3.4 Linear layers and nonlinear iteration}
+
+\bookmark[level=1,dest=section.4]{4 Differential activity and quantitative bounds}
+
+\bookmark[level=2,dest=subsection.4.1]{4.1 Dependence-safe probability statements}
+
+\priorpage{5}{%
+  \prioranchor{649}{subsection.3.4}%
+  \prioranchor{485}{section.4}%
+  \prioranchor{368}{table.3}%
+  \prioranchor{121}{subsection.4.1}%
+  \priorlink{110.861}{749.771}{7.447}{8.862}{cite.r01}%
+  \priorlink{122.982}{749.771}{12.901}{8.862}{cite.r08}%
+  \priorlink{140.558}{749.771}{12.901}{8.862}{cite.r18}%
+  \priorlink{383.708}{666.483}{7.447}{8.863}{cite.r01}%
+  \priorlink{395.83}{666.483}{12.901}{8.863}{cite.r18}%
+  \priorlink{390.925}{572.044}{12.901}{8.862}{cite.r19}%
+  \priorlink{450.16}{162.441}{7.338}{12.902}{table.3}%
+  \priorlink{68.648}{138.07}{12.902}{8.863}{cite.r07}%
+  \priorlink{86.224}{138.07}{12.902}{8.863}{cite.r08}%
+  \priorlink{103.8}{138.07}{12.901}{8.863}{cite.r09}%
+  \priorlink{121.375}{138.07}{12.902}{8.863}{cite.r11}%
+  \priorlink{138.951}{138.07}{12.902}{8.863}{cite.r12}%
+  \priorlink{177.145}{68.002}{7.425}{12.901}{equation.3.3}%
+}
+
+\priorpage{6}{%
+  \prioranchor{740}{equation.4.4}%
+  \prioranchor{584}{table.4}%
+  \priorlink{225.193}{643.211}{7.447}{8.862}{cite.r01}%
+  \priorlink{237.315}{643.211}{7.447}{8.862}{cite.r02}%
+  \priorlink{249.436}{643.211}{12.901}{8.862}{cite.r08}%
+  \priorlink{455.236}{625.548}{7.556}{11.629}{table.4}%
+  \priorlink{361.281}{507.63}{6.974}{8.266}{cite.r01}%
+  \priorlink{384.583}{481.926}{11.955}{8.267}{cite.r08}%
+  \priorlink{366.816}{456.223}{11.955}{8.266}{cite.r20}%
+  \priorlink{384.831}{430.519}{11.955}{8.267}{cite.r08}%
+  \priorlink{454.127}{404.816}{6.974}{8.266}{cite.r03}%
+  \priorlink{403.567}{379.112}{6.974}{8.267}{cite.r03}%
+  \priorlink{368.872}{348.858}{12.902}{8.863}{cite.r20}%
+  \priorlink{489.102}{118.522}{7.447}{8.862}{cite.r02}%
+}
+
+\bookmark[level=2,dest=subsection.4.2]{4.2 Conditioning at a checkpoint}
+
+\bookmark[level=2,dest=subsection.4.3]{4.3 Selected Fourier contributions}
+
+\bookmark[level=1,dest=section.5]{5 Algebraic degree and exact finite exclusions}
+
+\bookmark[level=2,dest=subsection.5.1]{5.1 Exact degree of an indexed round}
+
+\priorpage{7}{%
+  \prioranchor{775}{subsection.4.2}%
+  \prioranchor{615}{subsection.4.3}%
+  \prioranchor{313}{section.5}%
+  \prioranchor{170}{subsection.5.1}%
+  \prioranchor{147}{theorem.1}%
+  \priorlink{461.702}{632.34}{12.902}{8.862}{cite.r20}%
+  \priorlink{309.673}{413.959}{12.902}{8.862}{cite.r08}%
+  \priorlink{327.249}{413.959}{12.902}{8.862}{cite.r20}%
+  \priorlink{249.042}{330.671}{12.902}{8.862}{cite.r20}%
+  \priorlink{512.872}{81.268}{12.902}{8.863}{cite.r16}%
+}
+
+\bookmark[level=2,dest=subsection.5.2]{5.2 What constitutes a round?}
+
+\priorpage{8}{%
+  \prioranchor{223}{subsection.5.2}%
+  \priorlink{383.89}{363.917}{12.902}{8.863}{cite.r16}%
+  \priorlink{462.649}{239.982}{12.901}{8.862}{cite.r16}%
+  \priorlink{230.694}{165.978}{6.974}{8.266}{cite.fips202}%
+  \priorlink{283.219}{152.229}{11.956}{8.267}{cite.aes}%
+  \priorlink{250.979}{138.481}{11.955}{8.266}{cite.ascon}%
+  \priorlink{227.678}{124.733}{11.955}{8.266}{cite.r16}%
+}
+
+\bookmark[level=2,dest=subsection.5.3]{5.3 Cumulative round and message-domain results}
+
+\bookmark[level=2,dest=subsection.5.4]{5.4 Quotients and graph equations}
+
+\priorpage{9}{%
+  \prioranchor{677}{subsection.5.3}%
+  \prioranchor{338}{subsection.5.4}%
+  \priorlink{432.012}{355.256}{7.447}{8.863}{cite.r02}%
+  \priorlink{444.133}{355.256}{12.901}{8.863}{cite.r14}%
+  \priorlink{461.709}{355.256}{12.901}{8.863}{cite.r15}%
+  \priorlink{479.284}{355.256}{12.902}{8.863}{cite.r16}%
+  \priorlink{165.648}{260.817}{7.447}{8.862}{cite.r02}%
+  \priorlink{177.769}{260.817}{12.902}{8.862}{cite.r14}%
+  \priorlink{195.345}{260.817}{12.902}{8.862}{cite.r19}%
+  \priorlink{212.921}{260.817}{12.901}{8.862}{cite.r20}%
+  \priorlink{68.648}{80.692}{12.902}{8.862}{cite.r19}%
+  \priorlink{86.224}{80.692}{12.902}{8.862}{cite.r20}%
+}
+
+\bookmark[level=1,dest=section.6]{6 Reduced-round cryptanalysis and observed depth separation}
+
+\bookmark[level=2,dest=subsection.6.1]{6.1 One-round structures}
+
+\bookmark[level=2,dest=subsection.6.2]{6.2 Two-round rotational/DDT support test}
+
+\bookmark[level=2,dest=subsection.6.3]{6.3 Three- and four-round observations}
+
+\priorpage{10}{%
+  \prioranchor{775}{section.6}%
+  \prioranchor{693}{subsection.6.1}%
+  \prioranchor{594}{equation.6.5}%
+  \prioranchor{452}{subsection.6.2}%
+  \prioranchor{290}{subsection.6.3}%
+  \priorlink{141.437}{469.056}{7.447}{8.862}{cite.r01}%
+  \priorlink{153.558}{469.056}{7.447}{8.862}{cite.r02}%
+  \priorlink{165.679}{469.056}{12.902}{8.862}{cite.r11}%
+  \priorlink{183.255}{469.056}{12.901}{8.862}{cite.r13}%
+  \priorlink{200.831}{469.056}{12.901}{8.862}{cite.r18}%
+  \priorlink{496.698}{306.87}{12.902}{8.862}{cite.r13}%
+  \priorlink{513.786}{306.87}{12.902}{8.862}{cite.r17}%
+  \priorlink{205.224}{171.783}{7.447}{8.862}{cite.r01}%
+  \priorlink{217.345}{171.783}{12.902}{8.862}{cite.r11}%
+  \priorlink{234.921}{171.783}{12.901}{8.862}{cite.r13}%
+  \priorlink{252.496}{171.783}{12.902}{8.862}{cite.r17}%
+}
+
+\bookmark[level=1,dest=section.7]{7 Comparison with ideal-permutation observations}
+
+\bookmark[level=2,dest=subsection.7.1]{7.1 Endpoint differential and avalanche comparisons}
+
+\bookmark[level=2,dest=subsection.7.2]{7.2 Multiple structural observables and held-out tests}
+
+\priorpage{11}{%
+  \prioranchor{771}{table.5}%
+  \prioranchor{541}{figure.1}%
+  \prioranchor{492}{section.7}%
+  \prioranchor{356}{subsection.7.1}%
+  \prioranchor{124}{subsection.7.2}%
+  \priorlink{180.891}{372.513}{12.902}{8.862}{cite.r17}%
+  \priorlink{117.224}{140.589}{7.447}{8.862}{cite.r05}%
+  \priorlink{129.345}{140.589}{12.902}{8.862}{cite.r17}%
+}
+
+\bookmark[level=1,dest=section.8]{8 Digest distributions and statistical evidence}
+
+\priorpage{12}{%
+  \prioranchor{771}{table.6}%
+  \prioranchor{309}{section.8}%
+  \prioranchor{100}{equation.8.6}%
+  \priorlink{471.527}{409.591}{12.902}{8.862}{cite.r17}%
+  \priorlink{227.649}{155.201}{7.447}{8.862}{cite.r02}%
+  \priorlink{239.77}{155.201}{7.447}{8.862}{cite.r04}%
+  \priorlink{251.891}{155.201}{12.902}{8.862}{cite.r14}%
+  \priorlink{68.648}{99.011}{12.902}{8.863}{cite.r20}%
+}
+
+\bookmark[level=2,dest=subsection.8.1]{8.1 NIST statistical test suite}
+
+\bookmark[level=1,dest=section.9]{9 Separately developed mathematical analysis}
+
+\priorpage{13}{%
+  \prioranchor{595}{subsection.8.1}%
+  \prioranchor{389}{section.9}%
+  \priorlink{424.739}{695.574}{12.902}{8.863}{cite.r14}%
+  \priorlink{442.315}{695.574}{12.901}{8.863}{cite.r15}%
+  \priorlink{459.891}{695.574}{12.901}{8.863}{cite.r16}%
+  \priorlink{185.496}{612.287}{12.901}{8.862}{cite.r14}%
+  \priorlink{203.071}{612.287}{12.902}{8.862}{cite.r20}%
+  \priorlink{178.255}{463.65}{12.901}{8.862}{cite.r06}%
+  \priorlink{195.831}{463.65}{7.447}{8.862}{cite.sts}%
+  \priorlink{449.529}{407.461}{12.902}{8.862}{cite.r08}%
+  \priorlink{180.83}{222.809}{12.902}{8.862}{cite.r16}%
+  \priorlink{198.406}{222.809}{12.901}{8.862}{cite.r18}%
+  \priorlink{424.95}{71.775}{12.902}{8.862}{cite.r18}%
+}
+
+\bookmark[level=1,dest=section.10]{10 Sponge properties and conditional security targets}
+
+\bookmark[level=2,dest=subsection.10.1]{10.1 Full-state separation and repeated absorption}
+
+\bookmark[level=2,dest=subsection.10.2]{10.2 A capacity transition law without the ideal assumption}
+
+\priorpage{14}{%
+  \prioranchor{595}{section.10}%
+  \prioranchor{564}{subsection.10.1}%
+  \prioranchor{292}{subsection.10.2}%
+  \prioranchor{224}{equation.10.7}%
+  \priorlink{68.648}{695.574}{12.902}{8.863}{cite.r19}%
+  \priorlink{410.223}{612.287}{12.902}{8.862}{cite.r15}%
+  \priorlink{427.799}{612.287}{12.901}{8.862}{cite.r19}%
+  \priorlink{445.374}{612.287}{12.902}{8.862}{cite.r20}%
+  \priorlink{251.406}{446.088}{7.447}{8.862}{cite.r05}%
+  \priorlink{263.528}{446.088}{12.901}{8.862}{cite.r18}%
+  \priorlink{145.103}{308.603}{12.902}{8.862}{cite.r18}%
+  \priorlink{237.678}{94.709}{12.902}{8.862}{cite.r18}%
+}
+
+\bookmark[level=2,dest=subsection.10.3]{10.3 Ideal-permutation comparisons and squeezing}
+
+\bookmark[level=2,dest=subsection.10.4]{10.4 Classical benchmarks and model assumptions}
+
+\priorpage{15}{%
+  \prioranchor{609}{subsection.10.3}%
+  \prioranchor{359}{subsection.10.4}%
+  \priorlink{393.891}{682.025}{12.901}{8.862}{cite.r19}%
+  \priorlink{411.466}{682.025}{12.902}{8.862}{cite.r20}%
+  \priorlink{103.8}{625.836}{12.901}{8.862}{cite.r19}%
+  \priorlink{444.501}{375.566}{12.901}{8.862}{cite.r18}%
+  \priorlink{260.766}{254.028}{7.447}{8.862}{cite.sponge}%
+  \priorlink{325.012}{91.437}{7.447}{8.863}{cite.r05}%
+  \priorlink{337.133}{91.437}{12.902}{8.863}{cite.r17}%
+  \priorlink{354.709}{91.437}{12.902}{8.863}{cite.r18}%
+}
+
+% --------------------- End of inherited pages -----------------------
+% Continue the section, subsection and table numbering from the PDF.
+
+\setcounter{section}{10}\setcounter{subsection}{4}
+\setcounter{table}{7}
+\begin{center}\small
+\textbf{Table 7: Classical ideal-model benchmarks for the production 256-bit digest.}\\[4pt]
+\begin{tabularx}{\linewidth}{@{}llX@{}}\toprule
+Goal & Generic scale & Qualification\\\midrule
+Collision & $2^{128}$ & Random-stream birthday benchmark\\
+Single-target preimage & $2^{256}$ & Random-stream fixed-target benchmark\\
+Second preimage & $2^{256}$ & Fresh distinct alternatives in random-stream model\\
+Capacity birthday crossover & $2^{384}$ & Underlying primitive calls; not a universal attack cost\\\bottomrule
+\end{tabularx}\end{center}
+\subsection{Changes in comparable certificates}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xll@{}}\toprule
+Experiment or quantity & Earlier & Updated (Research 20)\\\midrule
+H159 one-byte first-Chi point cap & $2^{-310}$ & $2^{-315}$\\
+$V_{10}$ squared envelope & $<2^{-440}$ & $<2^{-446}$\\
+$V_{10}$ root envelope & $<2^{-220}$ & $<2^{-223}$\\
+Rank-256 input and one-round $V_{10}$ joint TV & $<2^{-93}$ & $<2^{-96}$\\
+Inverse $P$ minimum masked degree & $\ge15$ & $\ge16$\\
+Unrestricted graph products & 8128 & 10,296\\
+State support after two fresh blocks from zero & $\ge769\cdot2^{1280}$ & $\ge2^{1296}$\\
+Research 15 joint all-pass coverage & $>99.188\%$ & $>99.3829\%$\\\bottomrule
+\end{tabularx}
+\end{center}
+These are historical changes already incorporated in the second revision \cite{r08,r15,r19,r20}; they are not counted again as Research 21--30 findings.
+\section{New mathematical and model-based results (Research 21--30)}\label{sec:new}
+The third revision separates three types of addition: new concrete-function certificates, renewed assurance of historical results, and general or idealized mathematical results. The last category is valuable for defining the exact hypotheses that would be needed to transfer a security theorem, but is not a theorem about the fixed public Krakken core merely because its numerical parameters match. The selected results below are indexed by their original ledger identifiers; Appendix~\ref{app:new} gives a locator for the new research. The reported corpus totals are 30 ledgers, 244 mathematical results in the project inventory, and 15 public reproducibility packages. The inventory includes general deductions and scoped exclusions; it is not a count of independent novel cryptographic theorems.
+\subsection{Degree certificates and the saturation question (Research 21)}\label{sec:degreechecks}
+The value in \hyperlink{theorem.1}{Theorem~1} predates Research 21. Research 21, Sections 13--15, reports complete supplied replays of the degree-1443, inverse/duality and degree-573 certificates, and a quick replay of the two-round degree-29 certificate. The latter checked smaller evaluations and archived coefficients, not a new exhaustive enumeration of the largest restrictions. The degree-871 nested evidence was not separately replayed. The earlier historical classification remains 1936 exact coordinate labels and 112 upper-bound-only labels. A useful refinement of the cumulative-degree discussion is the reproduced two-round coordinate ceiling classification:
+\begin{center}\small
+\begin{tabular}{lrrr}\toprule
+Upper ceiling (not attained degree) & 2045 & 2046 & 2047\\\midrule
+Number of coordinates & 528 & 1232 & 288\\\bottomrule
+\end{tabular}
+\end{center}
+This is additional presentation of an inherited duality certificate, not a newly discovered degree bound. For a bijection on $n$ bits, every nonzero parity is balanced and hence has degree at most $n-1$. In the notation of Section~\ref{sec:design}, the two distinct conjectures are $\deg F_2=2047$ and $\deg F_d=2047$ for each $3\le d\le8$; both remain open \cite{r21}.
+
+For an $n$-bit permutation $F$ of degree $d$, inverse degree $e$, and a vectorial function $G$ of degree $t$, the general composition review gives
+\begin{equation*}
+\left\lceil\frac{t}{e}\right\rceil\le \deg(G\circ F)\le
+\min\left\{dt,\ n-\left\lceil\frac{n-t}{e}\right\rceil\right\}.
+\end{equation*}
+The lower bound follows by writing $G=(G\circ F)\circ F^{-1}$; the inverse-sensitive upper bound and maximal-degree forward/inverse equivalence are due to Boura and Canteaut \cite{boura}. When the composition is a permutation, balance additionally imposes the ceiling $n-1$. In particular, the inverse-sensitive bound does not force saturation. In the abstract three-bit example $A(a,b,c)=(a+bc,b,c)$, $A$ is a degree-two involution and $A^2$ has degree one. Thus even maximal degree need not persist. Research 21 reviews these general facts and checks small domains; it does not infer a new cumulative Krakken endpoint value.
+\subsection{An exact absorption operator and its global obstruction (Research 22)}\label{sec:op}
+Retain the fresh independent uniform full-rate input model of \hyperlink{subsection.10.2}{Section~10.2}, with no padding or squeezing. Let $a=2^{1280}$, $N=2^{768}$, and write $B_j$ for the column-density capacity matrix of the prefix $F_j$ ($B_8=K^\top$). Write $J$ for the isometric embedding of capacity observables into full-state observables constant in the rate coordinate. Inner products use normalized counting measure. Let $U_j$ be the permutation density operator and $A=JJ^*$ the rate averaging projection. The full-state absorption operator is $T_j=U_j A$. Research 22 gives the exact compression (R22-003)
+\begin{equation*}
+B_j=J^*U_jJ,\qquad T_j^k=U_jJ B_j^{k-1}J^*,\qquad
+\|T_j^k\|_0=\|B_j^{k-1}\|_0 \quad(k\ge1),
+\end{equation*}
+where $\|\cdot\|_0$ denotes the operator norm restricted to mean-zero functions. In particular $\|T_j\|_0=1$; repeated deterministic permutation applications without randomized absorption are isometries, not mixing operators. This compression extends the historical capacity kernel rather than rediscovering it. The upstream inspiration, note 000115 \cite{note115}, concerns randomly sampled reversible gates, not fixed rounds.
+
+For a uniform input capacity $Z$ and output capacity $Y$ under $B_j$, the conditional-variance identities (R22-004) are
+\begin{align*}
+\|f\|^2-\|B_j f\|^2&=\E\operatorname{Var}(f(Z)\mid Y),\\
+\|g\|^2-\|B_j^*g\|^2&=\E\operatorname{Var}(g(Y)\mid Z).
+\end{align*}
+They follow from the law of total variance and double stochasticity. The corresponding norm-preserving spaces consist of functions constant on components of the appropriate bipartite support graph. For a general $N\times N$ doubly stochastic matrix $B$, set $E_k=\ker(I-(B^k)^*B^k)$. Then $E_0\supseteq E_1\supseteq\cdots$, and $E_{k+1}=E_1\cap B^{-1}(E_k)$, where the inverse notation is a preimage. Once a dimension stops decreasing the sequence stabilizes. The first strict centered contraction, if any, occurs by $k=N-1$. The stabilized dimension is the sum of periods of the closed irreducible components, so strict contraction of some power is equivalent to strong connectivity and aperiodicity of the directed support (R22-012--014). The dimensional horizon is sharp in the abstract matrix class.
+
+If a power $B^k$ has connected bipartite support and the entries of $B$ are multiples of $1/a$, the graph comparison in R22-009/015 gives
+\begin{equation*}
+1-\|B^k\|_0\ge \frac{4}{a^k(2N)(2N-1)}.
+\end{equation*}
+For the actual capacity dimensions this exceeds $2^{-(1280k+1536)}$, conditional on connectivity. Neither the condition nor a useful mixing time is established for the production matrix. This is a finite-state theorem, not a quantitative cryptographic guarantee \cite{r22}.
+\subsection{Concrete bidirectional contraction certificates}\label{sec:cert}
+The new source-specific part of Research 22 is R22-016--020. At each prefix $F_j$, $1\le j\le8$, 4096 distinct rate witnesses from incoming capacity zero give 4096 distinct output capacity labels. The reverse experiment fixes outgoing capacity zero, prescribes 4096 distinct output rates, and checks each recovered full-state input by the original forward routine. Each orientation has four disjoint groups of 1024 labels, each of affine rank 768. Every byte position exhibits all 256 values in both orientations. Thus all nonzero capacity masks take both parity values in every group, simultaneously, without a sampling assumption.
+\begin{center}\small
+\textbf{Minimum witness multiplicities across all 96 capacity bytes.}\\[4pt]
+\begin{tabular}{lrrrrrrrr}\toprule
+Prefix $j$ & 1&2&3&4&5&6&7&8\\\midrule
+Forward &3&3&3&3&2&4&2&2\\
+Reverse &4&3&3&3&2&3&2&3\\\bottomrule
+\end{tabular}
+\end{center}
+For a nonzero capacity mask $u$, write $\chi_u(z)=(-1)^{u\cdot z}$. Its mean is zero and norm one. If $\mu$ is the conditional mean in the witnessed zero fiber, each group contributes at least $[(1-\mu)^2+(-1-\mu)^2]/a\ge2/a$ to the variance. Averaging the four groups over uniform capacity gives the following two-sided result (R22-017):
+\begin{equation*}
+\boxed{\ \|B_j\chi_u\|^2,\ \|B_j^*\chi_u\|^2\le1-2^{-2045}\quad(u\ne0).\ }
+\end{equation*}
+For an arbitrary real centered function $f(z)=g(z_i)$ of one capacity byte, the minimum witness multiplicity $m$ in that orientation gives relative loss at least $256m/(Na)$: the sum of squared deviations from the conditional mean is at least $\sum_v g(v)^2$. With $m\ge2$ this proves (R22-018)
+\begin{equation*}
+\boxed{\ \|B_j f\|^2,\ \|B_j^* f\|^2\le (1-2^{-2039})\|f\|^2.\ }
+\end{equation*}
+This holds for each 255-dimensional centered single-byte function space, including nonlinear byte observables. It does not automatically extend to their sums. The historical R20 forward parity and selected 12-bit-window bounds can be stronger in their overlapping scopes. The new advance is all-prefix coverage in both orientations, not a blanket improvement to constants.
+
+Let $S$ be the set of 4096 distinct labels of a witnessed fiber. Functions supported on $S$ with sum zero form a 4095-dimensional subspace. Each label has witnessed conditional mass at least $1/a$; the variance identity gives relative squared-norm loss at least $1/a$ there. Min--max for the positive semidefinite loss operator therefore gives (R22-019)
+\begin{equation*}
+\boxed{\ \#\{\text{nonconstant singular values }s:s^2\le1-2^{-1280}\}\ge4095.\ }
+\end{equation*}
+The forward and reverse counts refer to the same spectrum and cannot be added. The multiplicity of the unit singular value is at most $N-4095$, including the constant vector. A witness subspace need not be invariant, so no exponential per-step decay with these constants follows for arbitrary functions.
+
+The abstract counterexample R22-020 has a doubly stochastic, reversible-realizable capacity matrix with full affine span and complete byte coverage in both zero fibers, yet an isolated capacity point and hence a nonconstant fixed observable. This sharpens the limitation of the finite certificates. The actual unrestricted global gap, directed connectivity and period remain unknown. The small numerical losses prove restricted mathematical statements, not usable security exponents. The forward and reverse certificate scripts and exact summaries are archived in \texttt{reproduce7}; Research 22 reports successful regeneration \cite{r22}.
+\subsection{Quantum sponge indifferentiability: a conditional comparison}\label{sec:ideal}
+Research 23 studies the formal quantum-sponge result in Claude's note 000094 \cite{note94}. For a uniformly sampled permutation with both-way access, rate at least eight, compliant padding, and the specified experiment/cost model, the formal theorem gives a common simulator with the probability-difference bound specialized to the Krakken parameters as
+\begin{equation*}
+\epsilon(q)=\min\left\{1,15q\sqrt{\frac{q+4}{2^{768}}}\right\}.
+\end{equation*}
+Here $q$ is the theorem's primitive evaluation budget, not arbitrary message count, elapsed time or circuit depth. The nominal scalar sponge parameters and padding are compatible with the hypothetical ideal replacement; the actual fixed permutation is not sampled from that model. The numerical crossover of the unclipped term is of order $2^{256}/15^{2/3}$ for large $q$. This is a comparison-error scale, not a digest collision or preimage cost. Research 23 records 880 wrapper comparisons sharing the scalar primitive and an owner-side replay of the upstream formal statement. Neither is an independent proof of the concrete core.
+
+A new general probability refinement (R23-001--003) treats real and ideal event probabilities $p,u$ with a common simulator, such that
+\begin{equation*}
+|p-u|\le E,\quad |\sqrt p-\sqrt u|\le A,\quad
+|\sqrt{1-p}-\sqrt{1-u}|\le A.
+\end{equation*}
+Complementing an admissible Boolean experiment preserves its budget. With $t=\min(1,A)$ the exact sharp abstract envelope is
+\begin{equation*}
+D(A,E)=\min\{1,E,t\sqrt{2-t^2}\}.
+\end{equation*}
+For a difference $\delta=|p-u|$, the largest of the two root gaps is minimized at the symmetric probabilities $(1-\delta)/2,(1+\delta)/2$; its square is $1-\sqrt{1-\delta^2}$. Solving the inequality gives the displayed envelope. The result is sharp over the abstract probability constraints, not necessarily attained by a quantum experiment. When $A=12q\sqrt{(q+4)/2^{768}}$ and $E=5A/4$, it does not improve the small-error asymptotic order.
+
+If a finite admissible experiment produces a classical label rather than a bit, relabeling its leaves by membership in any event retains its cost. Under the same simulator the real and ideal output laws $\mu,\nu$ therefore satisfy $\TV(\mu,\nu)\le D(A,E)$. This is a finite classical output corollary, not quantum trace-distance or unrestricted composition security \cite{r23}. No concrete quantum indifferentiability claim for Krakken follows.
+\subsection{Randomized ensembles and statistical independence}\label{sec:ensemble}
+Research 24 and 25 examine independently randomized AES-like, linear-round, LowMC-like and sparse ensembles in upstream notes 000113 and 000114 \cite{note113,note114}. The scalar S-box's previously recorded inversion-affine form is checked against the relevant isolated-word hypothesis. Applying the upstream result to its specified hypothetical translation walk gives the exact word gap $127/4096$ (Research 24, Phase E). This is not a gap for the fixed serial Chi layer, the full permutation or its absorption kernel. Independently uniform round keys, full construction equivalence and connectivity have not been established for Krakken's fixed public constants. Thus ensemble round-complexity bounds do not imply a new production round count.
+
+Research 24 develops three general finite-ensemble results. For a law $p$ on $M$ points with $|Mp_i-1|\le\epsilon\le1$, R24-001 gives the sharp bound $\TV(p,u)\le\epsilon\lfloor M/2\rfloor/M$ for uniform $u$. Positive and negative deviation masses are equal and at least one sign class has at most $\lfloor M/2\rfloor$ members. For doubly stochastic $M\times M$ matrices $P_1,P_2$ whose entrywise relative errors from the uniform matrix $J_M$ are bounded by $\epsilon,\delta\in[0,1]$, R24-002 gives the sharp abstract relative error bound
+\begin{equation*}
+\max_{i,j}|M(P_1P_2)_{ij}-1|\le\frac{2\lfloor M/2\rfloor}{M}\epsilon\delta.
+\end{equation*}
+Indeed $P_1P_2-J_M=(P_1-J_M)(P_2-J_M)$, and Cauchy--Schwarz bounds each centered row--column product. The matrix extremizers need not be realizable by a cryptographic ensemble on distinct tuples.
+
+For two independent permutation samples from one ensemble let $C$ count their agreeing block inputs, and let $P_t$ be the induced transition matrix on ordered distinct $t$-tuples ($M$ tuples). Counting ordered agreement tuples gives R24-003:
+\begin{equation*}
+\E[(C)_t]=\sum_{x,y}(P_t)_{xy}^2,
+\qquad \|P_t-J_M\|_F^2=\E[(C)_t]-1.
+\end{equation*}
+In particular the expectation is one exactly for the uniform tuple transition. This agreement factorial moment is not a hash collision probability \cite{r24}.
+
+Research 25 separates statistical distance of joint laws from conditional and marginal distances. For joint laws $w_iP_i$ and $v_iQ_i$, put $A=\sum_iw_i\TV(P_i,Q_i)$, $m=\TV(w,v)$ and $D=\TV(w_iP_i,v_iQ_i)$. Then R25-001 gives
+\begin{equation*}
+\max(m,A-m)\le D\le\min(1,A+m),\qquad D=A\quad\text{if }w=v.
+\end{equation*}
+This follows from marginalization and the triangle inequality through the intermediate law $w_iQ_i$. For independent product laws R25-003 gives sharp bounds
+\begin{equation*}
+\max(a,b)\le\TV(P_1\otimes P_2,Q_1\otimes Q_2)\le a+b-ab,
+\end{equation*}
+where $a,b$ are the two component distances. The product premise is essential; successive conditioned observations of the fixed sponge are not independent by default. R25-002 separately decomposes squared mixture bias into squared mean bias and conditional dispersion. These are general finite-law results \cite{r25}, not concrete permutation tests.
+\subsection{Algebraic systems and regularity}\label{sec:regularity}
+Research 26 reviews the random overdetermined polynomial-system results of note 000093 \cite{note93}. Boolean vectorial degree is distinct from the regularity of a homogeneous list in a square-zero ring or the degree of a Macaulay computation. The random-system hypotheses do not hold automatically for the deterministic graph of Krakken. R26-001 proves invariance of bounded regularity under invertible scalar recombination of a homogeneous quadratic list, by transporting syzygies and trivial relations. R26-002 proves a convolution identity for the graded increments of restriction-degree filtrations on Cartesian products of finite nonempty binary sets. R26-003 gives the corresponding convolution of homogeneous quotient dimensions for extended ideals on disjoint square-zero variable blocks, by a graded tensor-product isomorphism. The latter is a distinct identity and requires no regularity premise. No decomposition of the actual Krakken graph or solver complexity threshold is established \cite{r26}.
+\subsection{Quantum resources, permutation combinations and tweakable models}\label{sec:models}
+Research 27 examines quantum collision-finding memory bounds for uniformly random functions (note 000095 \cite{note95}). The query model counts classical and quantum working registers and imposes specific oracle access and output conventions. Ordinary indifferentiability need not preserve memory. A concrete resource lower bound for Krakken would require a matching memory-preserving reduction, not simply substitution of its 256-bit output length. R27-001 proves that the least purifying-register dimension of a density operator $\rho$ is $\rank\rho$ (binary budget $\lceil\log_2\rank\rho\rceil$). R27-002 shows that the support of a positive mixture is the span of the positive-weight supports. R27-003 establishes the joint/marginal rank-product inequalities, for example $\rank\rho_{AB}\le\rank\rho_A\rank\rho_B$ and its two cyclic variants. These are static finite-dimensional constraints, not algorithmic memory bounds for the production hash \cite{r27}.
+
+Research 28 studies classical ideal-permutation combinations (note 000098 \cite{note98}). Its independent public-permutation and single-permutation constructions have distinct input/output widths and simulator assumptions; neither is the serial eight-round core. For a finite group action, averaging any law over an independently uniform group element yields the mass of each orbit divided uniformly among its members (R28-001). For two laws $p,q$, the resulting distance is $\frac12\sum_O|p(O)-q(O)|$, at most $\TV(p,q)$, with equality exactly when pointwise differences have one weak sign within each orbit (R28-002). The entropy gain is $D_{\rm KL}(p\|\bar p)$, between zero and $\log$ of the largest orbit size (R28-003). These formulas give precise criteria for averaging arguments; they do not assert random group averaging in Krakken \cite{r28}.
+
+Research 29 studies a sector-oriented tweakable SPN theorem in note 000107 \cite{note107}, with independently keyed layers, idealized substitutions, and separate primitive and construction query budgets. The exact Krakken-Disk source was not supplied to that investigation. No implementation correspondence or disk-security conclusion is made. Its useful general contribution is a prescribed-marginal support theorem (R29-001--003). On a finite bipartite support with $v$ vertices, $m$ edges and $c$ components including isolates, the signed marginal map has rank $v-c$ and kernel dimension $m-v+c$. Alternating fundamental cycle vectors of a spanning forest form a basis of the kernel. If there exists a strictly positive feasible table on the allowed edges, the prescribed-marginal feasible set has affine dimension $m-v+c$; it is unique exactly for a forest. On the boundary, a cycle alone does not prove nonuniqueness. These general results complement the capacity support graph analysis but do not establish actual disk or capacity support connectivity \cite{r29}.
+\subsection{Composition and model transfer}\label{sec:composition}
+Research 30 reviews quantum composition of independently sampled factors and independently keyed products (note 000117 \cite{note117}), with distinct access models and separate hypotheses for the two parts. Fixed public round constants do not provide independent factor laws; a classical implementation alone does not supply a coherent-access reduction. The companion proof dependency note 000140 \cite{note140} was preserved and its required modules compiled, not independently replayed as a complete separate group. R30-001--003 concern finite classical probability: for ordered values $x_i$ with weights $p_i$, cumulative weights $P_k$, and an independent copy $X'$, put $G=\E|X-X'|$ and $D=\E|X-\E X|$. Then
+\begin{equation*}
+G=2\sum_k(x_{k+1}-x_k)P_k(1-P_k),\qquad D\le G\le2D.
+\end{equation*}
+The inequalities are sharp as universal constants; conditional cell averaging contracts $D$, with equality precisely when each positive-mass cell contains centered values of one weak sign. These finite probability results do not establish quantum advantage amplification for the fixed core \cite{r30}.
+\section{Evidence provenance, reproducibility and open research}\label{sec:provenance}
+The canonical scalar source fingerprints (SHA-256) remain unchanged:
+\begin{quote}\footnotesize\ttfamily
+krakken.c\\4d659644c80b6ed0aabbce77d6aad6e6f851a90ec536a2131a412b8ac48eccc6\\[3pt]
+krakken.h\\83f891b688575c0ed6020dd186b35495e577c203ba418cd80981e49a96236a2c
+\end{quote}
+The project repository is \href{https://github.com/effjy/krakken-cryptanalysis-challenge}{effjy/krakken-cryptanalysis-challenge on GitHub}. The author reports 30 research ledgers, 244 inventoried mathematical results (198 in the earlier corpus), and 15 reproducibility packages. The public release directory is \href{https://github.com/effjy/krakken-cryptanalysis-challenge/releases}{GitHub Releases}; the consolidated mathematical compendium \cite{comp} provides the result-level index. Appendix~\ref{app:ledger} retains the historical 01--20 locator, while Appendix~\ref{app:new} identifies the new ledgers and evidence directories. Releases 1--5 cover the historical program; packages \texttt{reproduce6}--\texttt{reproduce15} correspond to Research 21--30. The precise contents and scope of any public archive should be checked against its own manifest and live ledger. Ten newly supplied ledger SHA-256 values were checked against their supplied receipts; this establishes byte identity only.
+
+Research 09 consolidates supporting files and historical campaign states; Research 10 records Atlas replays. Research 17's final audit recalculated 344 listed checksum entries across eleven evidence archives and checked 16 ledger fingerprints and nine prior-ledger prefix commitments. Research 18's two final verification scripts and Research 19--20's source-only analyses provide internal corroboration. Research 21 adds complete and quick certificate replays as distinguished in Section~\ref{sec:degreechecks}. Research 22 reports exact forward and reverse witness regeneration. Research 23--30 preserve selected third-party formal source trees at the recorded Anthropic revision \texttt{a9d52cd52f43\allowbreak 9085d5bcb306\allowbreak a8c318cd258878e9}. The owner-side Lean transcripts, source correspondence and negative controls provide scoped evidence for the upstream registered statements, not Lean verification of the entire Krakken construction or of each local general deduction. Upstream registrations, module counts and summed replay counts are not counted as new Krakken theorems. The local results are paper-level derivations and finite checks with the original attributions. No worldwide priority is claimed for elementary identities.
+
+The present manuscript is an editorial synthesis of the supplied mathematical record, not a new execution of the archived certificates or a new formal proof audit. Independent C/Python and cross-compiler checks, separate AI-assisted investigations and owner-side Lean replays do not constitute external peer review. The research and manuscript preparation use AI assistance for mathematical exploration, coding, synthesis and typesetting. The author is responsible for validating claims and archive suitability before submission. The five known-answer vectors in Appendix~\ref{app:spec} were previously reproduced using the optimized Krakken-Disk v17 source; this is not an exhaustive equivalence check, and is distinct from the missing application-specific source in Research 29--30. No private handoffs are included in the paper.
+\subsection{Limitations and open problems}\label{sec:limits}
+The main open mathematical questions are: full-depth differential and linear hull bounds accounting for dependence; the remaining H159 activity frontier; exact cumulative algebraic degree and inverse maximum; connectivity, period and nonvacuous global contraction of the actual capacity kernel; and concrete reductions matching the quantum, ensemble and composition models. The exact application source and interface are necessary for any disk-specific transfer claim. Optimized implementation equivalence, side-channel and deployment assessment, independent external reproduction and review remain separate tasks. Scoped campaign closure must not be confused with mathematical resolution.
+\clearpage
+\section{Conclusion}\label{sec:conclusion}
+Krakken-2048 remains an experimental, fixed eight-round public permutation. The historical corpus establishes bijectivity, exact local structure, individual-round vectorial degree 1443, explicit activity floors and several full-depth algebraic exclusions, alongside reduced-round positive tests and negative observations in specified production domains. The strongest confirmed complete fixed-schedule structural distinguisher in the supplied record reaches two rounds; partial observations at three and four rounds do not establish a complete attack at those depths. The observed separation supports retaining the investigated schedule, not a proven minimum safety margin. No practical fixed-production eight-round structural distinguisher or full-digest collision/preimage attack was established in the supplied record.
+
+The new corpus advances the analysis in a different direction. Research 21 reinforces the evidence for the historical degree result and clarifies the distinction between individual-round and cumulative maximality. Research 22 gives new bidirectional finite certificates and restricted norm-loss results for all eight prefixes of the unchanged core under independent uniform full-rate absorption. The resulting contraction of each capacity parity, each centered single-byte observable and thousands of singular directions is a precise mathematical advance; it neither proves a global positive gap nor gives a practical mixing time. Research 23 specializes a quantum sponge comparison to an ideal permutation with the same rate and capacity and derives a same-simulator finite-output probability envelope. Research 24--30 clarify the hypotheses for ensemble independence, algebraic regularity, memory, group averaging, tweakable networks and quantum composition, and supply general finite mathematical deductions within those scopes. These do not transfer to the fixed public permutation without additional arguments.
+
+The nominal 768-bit capacity is compatible with the classical ideal-model 128-bit collision and 256-bit independent-target preimage benchmarks. These benchmarks, and the new ideal quantum comparison, are conditional rather than security estimates for the concrete core. The central research program is to turn exact structural and restricted stochastic information into quantitatively useful bounds for the actual construction, while preserving explicit counterexamples and open questions. The 30-ledger corpus and public reproducibility packages provide a basis for independent scrutiny of that program. Krakken remains an experimental research construction without standardization or external certification.
+
+% --------------------------- Appendices -----------------------------
+% The text and tables of Appendix A match the historical edition.
+\clearpage
+\appendix
+
+\section{Implementation specification and test vectors}\label{app:spec}
+All word operations act on unsigned 64-bit integers. For the byte interface, byte $8i+j$ is the $j$-th little-endian byte of lane $i$. In a round, apply the following steps in order to the state produced by the preceding step. The authoritative S-box is the table below, avoiding any ambiguity about affine-matrix conventions.
+
+\begin{table}[htbp]
+\centering\small\setlength{\tabcolsep}{4pt}
+\caption{Abyssal byte substitution. Row and column are the high and low nibbles of the input. Values are hexadecimal.}\label{tab:sbox}
+\begin{tabular}{c|*{16}{c}}
+ &0&1&2&3&4&5&6&7&8&9&A&B&C&D&E&F\\\midrule
+0&A5&B6&DE&F7&18&37&8C&C1&89&DA&1E&85&31&F0&97&77\\
+1&41&14&E8&C8&8A&04&B5&69&1D&2B&0F&2C&4E&19&CC&79\\
+2&D7&4D&7D&43&03&3A&13&92&32&D9&75&DF&AD&81&C3&F1\\
+3&F9&A7&E2&35&02&DD&61&A2&50&E1&09&C5&E3&71&CB&99\\
+4&9C&B1&23&86&3B&93&24&E9&F6&B4&6A&66&FE&7A&3E&28\\
+5&6E&F2&9B&F8&3F&2A&98&10&A1&FB&45&36&64&57&8F&72\\
+6&8B&29&56&FD&F4&A4&ED&A6&76&EB&6B&4A&C7&5E&26&D0\\
+7&5F&CA&87&52&01&16&67&B9&74&4B&CF&D2&60&2F&49&6F\\
+8&39&1C&5D&53&E6&3C&C6&7F&EA&E5&BE&00&65&88&83&E4\\
+9&0C&38&2D&80&B0&AB&44&84&08&0D&B8&51&9A&2E&91&68\\
+A&40&0A&FC&82&BA&CE&0B&FA&1A&5B&62&22&C9&3D&8D&06\\
+B&55&D5&78&AE&27&9D&9E&AF&B7&4F&DC&9F&42&A3&BC&15\\
+C&B2&DB&11&A9&5C&E7&7B&EF&FF&C2&25&EE&73&F5&D6&48\\
+D&4C&21&70&D1&30&54&A0&B3&94&07&58&AA&96&1B&1F&0E\\
+E&D8&17&E0&BB&46&6C&AC&A8&05&7E&8E&33&C4&D4&59&BD\\
+F&BF&F3&20&34&90&CD&EC&63&47&95&12&6D&D3&5A&C0&7C\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{1. Theta.} Compute $p_c=\bigoplus_{y=0}^3 s_{4c+y}$ for every column before updating any lane, then XOR $\ror(p_{c-1},1)\oplus p_{c+1}$ into each lane of column $c$, with column indices modulo eight.
+
+\paragraph{2. Tentacle.} On each fixed row and byte position, transform the eight input bytes $v_c$ into $w_c=\bigoplus_{i=0}^7m_i v_{c+i}$, with indices modulo eight and $m=(01,01,04,01,08,05,02,09)$ in hexadecimal. Products are in $\mathbb F_2[x]/(x^8+x^4+x^3+x^2+1)$.
+
+\paragraph{3. Rho.} Set $s_i\gets\rot(s_i,\rho_i)$ with the source-indexed table
+\[
+\begin{array}{rrrrrrrr}
+32&1&62&28&36&44&15&61\\
+6&19&24&55&3&10&43&17\\
+25&39&41&59&47&8&56&14\\
+18&35&21&33&2&49&22&51
+\end{array}
+\]
+\paragraph{4. Pi.} Move the lane at $(c,y)$ to $(c+3y\bmod8,y)$.
+
+\paragraph{5. Chi.} For $p=0,1,2,3$ and $y=0,1,2,3$, take $a=s_{8p+y}$, $b=s_{8p+4+y}$. Let $S^{\parallel}$ apply the table to every byte of a word. Replace the pair by $A=S^{\parallel}(a\oplus\rot(b,32))$, $B=S^{\parallel}(b\oplus\rot(A,32))$. The second operation uses the new $A$.
+
+\paragraph{6. Butterfly.} Apply Eq.~\hyperlink{equation.2.1}{(1)} to the 16 disjoint pairs of each stage, with distances $1,2,4,8,16$ and rotations $13,23,37,41,53$ in that order.
+
+\paragraph{7. Pressure.} For each column, process the pairs $(s_{4c},s_{4c+2})$ and $(s_{4c+1},s_{4c+3})$. For each $(a,b)$ set $A=a+(b\oplus(b\gg17))$, $D=b+(A\oplus(A\ll31))$ modulo $2^{64}$. Store $(A,D)$ for the first pair and $(\rot(A,7),\rot(D,19))$ for the second. Left shifts truncate to 64 bits.
+
+\paragraph{8. Beta Iota.} Generate 2048 bytes from SHAKE128 of the ASCII domain string \texttt{Krakken-2048 Abyssal v1 - Primary} followed by exactly one ASCII space (\texttt{20} hex); no terminating NUL. Decode as 256 consecutive little-endian words. Replace a zero word with \texttt{DEADBEEFCAFEBABE}. For indexed round $j$, XOR word $32j+i$ of this sequence into lane $i$. The generated sequence has no zero words, according to the independent replay in Research 18.
+
+\paragraph{9. Ink Cloud.} Assign $s'_{7i\bmod32}=\rot(s_i,11)$ for all $i$. Iterate the full nine-layer round for indices 0 through 7.
+
+\subsection{Byte sponge pseudocode}
+\begin{verbatim}
+if output_length == 0: return empty
+state = 256 zero bytes
+append 0x06 to message; append zeros to a multiple of 160
+padded_message[last] |= 0x80
+for each 160-byte block b of padded_message:
+    state[0:160] ^= b
+    state = P(state)
+while output bytes are still needed:
+    emit up to 160 bytes from state[0:160]
+    if more bytes are needed: state = P(state)
+\end{verbatim}
+The pseudocode describes the byte interface, not a required buffering strategy; an implementation may absorb incrementally. The output length is in bytes and the default digest in this paper is 32 bytes.
+
+\subsection{Known-answer vectors}
+The following vectors from the historical draft were reproduced in earlier work using the optimized source in the supplied Krakken-Disk v17 archive, compiled with GCC using \texttt{-O2 -mavx2 -pthread}. Its SHA-256 is
+\begin{quote}\small\ttfamily
+abc8a79090897c26794dc0fb8c2cea21f70af16dff81b64b5691534e9012c917
+\end{quote} This is a five-case implementation check, not a new scalar-source audit. Each row contains the complete 32-byte digest.
+\begin{table}[H]
+\centering\footnotesize
+\caption{Eight-round Krakken, 256-bit output, byte messages.}\label{tab:kat}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l l@{}}\toprule
+Input & Digest (hex)\\\midrule
+Empty & \texttt{e1c646acd24c1211dc58f38fe7cb95ec9ca41b7c57cff233e6faf1fac8b2e0dd}\\
+\texttt{abc} & \texttt{5062b998511e180f476907438a27183ffcd657031d141b3659f9f32611d9fe7c}\\
+159 zero bytes & \texttt{6a7449835760839e3d2d629fc839eae6376348c8339fd0f34b8c75264083bc93}\\
+160 zero bytes & \texttt{2d87727b66f7d07827cb1ca1a705da694361b935bfb41b3a6b78cec93a837e13}\\
+320 zero bytes & \texttt{290f56f6f29cb0faf5969404fab2290edb9aa01fd2d4acfcd00b29cf1c4da5ec}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Research 01--20 and the scope of earlier evidence}\label{app:ledger}
+This appendix covers the twenty ledgers used in the second edition. Appendix~\ref{app:new} covers Research~21--30. Each entry summarizes a contribution and its limits. For the full statement, consult the corresponding ledger, where later updates supersede earlier progress reports.
+
+The paper distinguishes analytic deductions, exact finite certificates, solver or model exclusions, statistical observations, conditional ideal-model statements and checks of provenance or reproducibility.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.07}
+\caption{Research 01--20. Contributions and scope in the second edition.}\label{tab:historical}
+\begin{tabularx}{\linewidth}{@{}lYY@{}}
+\toprule
+\textbf{No.} & \textbf{Main contribution} & \textbf{Scope and limitations}\\
+\midrule
+
+\hyperlink{cite.r01}{01} & Local serial Chi spectra, first-block five-call minimum, sparse-mask correlations, activity fibers, structural integrals and symmetry. & Exact analytic/finite statements on specified checkpoint or attack classes; full-depth hull remains open.\\
+\hyperlink{cite.r02}{02} & Completed $[2,1]$ records; full-round restricted probability, ANF and integral results; finite H159 DDT censuses. & Later record reconciliations close historical pending cases. Degree and projected DDT results are not attack-work bounds.\\
+\hyperlink{cite.r03}{03} & Dependence-safe two-round target bounds and ten-dimensional Fourier corollary; H159 R1 digest balance. & Specific target and input distributions; no arbitrary full-depth endpoint theorem.\\
+\hyperlink{cite.r04}{04} & Million-message affine census, truncated collision replays, population collision experiment. & Exact injectivity on finite family; statistical ceiling elsewhere.\\
+\hyperlink{cite.r05}{05} & Bijectivity/inverse, sponge ideal-model analysis, all single-bit directions low-order tests. & Uniform full inputs alone are trivial; no literal fixed-permutation randomness certification.\\
+\hyperlink{cite.r06}{06} & NIST STS 188/188; tested 125 MB and replay provenance. & Statistical experiment record, not NIST certification.\\
+\hyperlink{cite.r07}{07} & Cumulative activity composition and abstract boundary sequences. & Superseded floors reconciled with Research 11--12; abstract admissibility is not an attainable trail.\\
+\hyperlink{cite.r08}{08} & Dependence-safe single-cut bounds, first-Chi coordinate ranks, restricted full-round probability and conditional-family results. & Local/cut probabilities not products over actual dependent rounds.\\
+\hyperlink{cite.r09}{09} & Consolidation of original supporting documents and proof/experiment provenance. & No new theorem ID; earlier campaign statuses reconciled.\\
+\hyperlink{cite.r10}{10} & Atlas one-round differential autocorrelations, period spaces, joint Fourier bounds and replay checks. & Reduced-round observables, specified restrictions and independent implementation audits.\\
+\hyperlink{cite.r11}{11} & Integral, rebound and RX positives; complete H159 $[6,1]$ exclusion and all-21-family continuation. & Current H159 floors 20 and 22 conditional; partial R3/R4 is not a practical attack.\\
+\hyperlink{cite.r12}{12} & XRBD structures, conditional activity and Pressure compatibility; exact $2^{-35}$ minimum-activity population. & Special unrestricted 51-call floor does not replace global floors.\\
+\hyperlink{cite.r13}{13} & H159 exchange squares, Yoyo and exact R2 rotational/DDT test; rebound-model audit. & Strongest confirmed complete fixed-schedule reduced-round distinguisher; unrestricted R2 inputs.\\
+\hyperlink{cite.r14}{14} & Uniform-H159 bounds, fixed-difference populations, split ranks, adaptive selection, counter-hunter record. & Population confidence, finite witnesses and operator-reported checkpoint distinguished.\\
+\hyperlink{cite.r15}{15} & Sampling with four-wise independence and exact derivative tests on finite grids. & Entropy bounds concern the sampled population.\\
+\hyperlink{cite.r16}{16} & Exact degree 1443, 1936 exact coordinates, inverse bounds 573--882, higher-order and cumulative degree certificates. & Individual indexed round distinct from cumulative eight-round degree.\\
+\hyperlink{cite.r17}{17} & Twelve-stage ideal-permutation comparative study, final audit and depth frontier. & No significant fixed-production R8 deviation in investigated tests; no global indistinguishability.\\
+\hyperlink{cite.r18}{18} & Eleven-iteration source-only analysis, independent degree corroboration and repeated sponge theorems. & AI-assisted derivation and replay; no external human review or concrete security theorem.\\
+\hyperlink{cite.r19}{19} & Source-based analysis, spanning orbit, common invariant spaces and short-message profiles. & Exact ranks and finite populations, followed by historical comparison.\\
+\hyperlink{cite.r20}{20} & Global assurance, conditional laws, graph windows and inverse degree. & Reconciled forward floors and selected probability bounds.\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\section{Research 21--30 and the scope of new evidence}\label{app:new}
+The entries below supplement Appendix~\ref{app:ledger}. The historical 01--20 results are retained rather than recounted as new findings. Full mathematical statements, assumptions and proof locators are in the indicated ledgers and their public reproducibility packages. The archive identifiers refer to the evidence directories inside the packages; the release index is linked in Section~\ref{sec:provenance}.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.20}
+\begin{tabularx}{\linewidth}{@{}l l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}\toprule
+\textbf{Ledger} & \textbf{Evidence} & \textbf{Selected contribution} & \textbf{Scope and limitations}\\\midrule
+\hyperlink{cite.r21}{21} & reproduce6 & Additional degree-certificate replays; inverse-sensitive composition review; two-round coordinate ceilings. & Degree 1443 and prior lower bounds retain R16 attribution; saturation remains open.\\
+\hyperlink{cite.r22}{22} & reproduce7 & R22-003, 009, 012--020: operator compression, conditional gap, all-prefix bidirectional witness and norm-loss certificates. & Fresh uniform rate blocks only; no global gap or concrete security claim.\\
+\hyperlink{cite.r23}{23} & reproduce8 & R23-001--003: quantum ideal-sponge parameter correspondence, sharp probability envelope, same-simulator classical output TV. & Hypothetical uniform permutation, specified quantum budget; no concrete transfer.\\
+\hyperlink{cite.r24}{24} & reproduce9 & R24-001--003: finite-law TV, abstract matrix composition and agreement factorial moment. & Isolated hypothetical word gap, not a full-state gap; independent ensemble samples.\\
+\hyperlink{cite.r25}{25} & reproduce10 & R25-001--003: conditional/joint TV, mixture dispersion and product TV. & Independent products distinct from dependent round transitions.\\
+\hyperlink{cite.r26}{26} & reproduce11 & R26-001--003: recombination invariance and two graded convolution identities. & No regularity or solver threshold for the actual Krakken graph.\\
+\hyperlink{cite.r27}{27} & reproduce12 & R27-001--003: purification dimension, mixture support and marginal rank inequalities. & Static dimensions, not concrete quantum memory lower bounds.\\
+\hyperlink{cite.r28}{28} & reproduce13 & R28-001--003: orbit averaging, TV and entropy gain. & Finite group action, no independent primitive law asserted for Krakken.\\
+\hyperlink{cite.r29}{29} & reproduce14 & R29-001--003: marginal-map rank, cycle basis and feasible dimension. & Disk source not supplied; abstract tweakable model only.\\
+\hyperlink{cite.r30}{30} & reproduce15 & R30-001--003: pairwise absolute difference, sharp deviation bounds and conditional averaging. & Classical finite probability, not a quantum composition reduction.\\\bottomrule
+\end{tabularx}
+\end{center}
+The local numbered deductions are distinct from upstream Lean registry entries. Research 21 mainly replays and reviews earlier mathematics; the strongest new source-specific mathematical contributions in this edition are Research 22's restricted contraction statements. The remaining studies supply general identities, ideal-model results and explicit applicability conditions. Their relevance is methodological, not an assertion of security of the production primitive.
+
+% ----------------------- Unified bibliography -----------------------
+% Preserve the original citation numbers [1]--[53] throughout.
+\clearpage
+\phantomsection
+\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\fontsize{9.5}{11.6}\selectfont
+\raggedright
+\setlength{\itemsep}{2pt}
+\setlength{\parsep}{0pt}
+\interlinepenalty=10000
+
+\bibitem{sponge} G. Bertoni, J. Daemen, M. Peeters and G. Van Assche, \href{https://keccak.team/files/SpongeIndifferentiability.pdf}{\emph{On the Indifferentiability of the Sponge Construction}}, EUROCRYPT 2008.
+\bibitem{whirlpool} P. S. L. M. Barreto and V. Rijmen, \emph{The Whirlpool Hashing Function}, NESSIE submission (2000, revised 2003).
+\bibitem{fips202} NIST, \emph{SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions}, FIPS PUB 202, 2015.
+\bibitem{sts} NIST, \href{https://csrc.nist.gov/pubs/sp/800/22/r1/upd1/final}{\emph{A Statistical Test Suite for Random and Pseudorandom Number Generators for Cryptographic Applications}}, SP 800-22 Rev. 1a.
+\bibitem{r01} Krakken research program, \emph{Research 01: Security theorem program}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_01.md}{\texttt{KRAKKEN\_RESEARCH\_01.md}}.
+\bibitem{r02} Krakken research program, \emph{Research 02: Exact activity campaigns, restricted probability and degree theorems}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_02.md}{\texttt{KRAKKEN\_RESEARCH\_02.md}}.
+\bibitem{r03} Krakken research program, \emph{Research 03: Additional theorem notes and dependence-safe endpoint bounds}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_03.md}{\texttt{KRAKKEN\_RESEARCH\_03.md}}.
+\bibitem{r04} Krakken research program, \emph{Research 04: Collision experiments and bounds}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_04.md}{\texttt{KRAKKEN\_RESEARCH\_04.md}}.
+\bibitem{r05} Krakken research program, \emph{Research 05: Randomness assessment and limited certificates}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_05.md}{\texttt{KRAKKEN\_RESEARCH\_05.md}}.
+\bibitem{r06} Krakken research program, \emph{Research 06: NIST STS experiment record and provenance update}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_06.md}{\texttt{KRAKKEN\_RESEARCH\_06.md}}.
+\bibitem{r07} Krakken research program, \emph{Research 07: Certified activity-bound corollaries}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_07.md}{\texttt{KRAKKEN\_RESEARCH\_07.md}}.
+\bibitem{r08} Krakken research program, \emph{Research 08: Research record: cut bounds, coordinate ranks and complete-round estimates}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_08.md}{\texttt{KRAKKEN\_RESEARCH\_08.md}}.
+\bibitem{r09} Krakken research program, \emph{Research 09: Consolidation of supporting documents}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_09.md}{\texttt{KRAKKEN\_RESEARCH\_09.md}}.
+\bibitem{r10} Krakken research program, \emph{Research 10: Atlas review and one-round output theorems}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_10.md}{\texttt{KRAKKEN\_RESEARCH\_10.md}}.
+\bibitem{r11} Krakken research program, \emph{Research 11: Attack theorem ledger and completed activity campaigns}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_11.md}{\texttt{KRAKKEN\_RESEARCH\_11.md}}.
+\bibitem{r12} Krakken research program, \emph{Research 12: XRBD structure, conditional activity and Pressure compatibility}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_12.md}{\texttt{KRAKKEN\_RESEARCH\_12.md}}.
+\bibitem{r13} Krakken research program, \emph{Research 13: Exchange squares, Yoyo, rotational/DDT hybrids and rebound audit}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_13.md}{\texttt{KRAKKEN\_RESEARCH\_13.md}}.
+\bibitem{r14} Krakken research program, \emph{Research 14: Eight-round probability bounds}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_14.md}{\texttt{KRAKKEN\_RESEARCH\_14.md}}.
+\bibitem{r15} Krakken research program, \emph{Research 15: Compact probability certificates and all-direction derivative bounds}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_15.md}{\texttt{KRAKKEN\_RESEARCH\_15.md}}.
+\bibitem{r16} Krakken research program, \emph{Research 16: Differential packing, higher-order exclusions and exact degree theorems}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_16.md}{\texttt{KRAKKEN\_RESEARCH\_16.md}}.
+\bibitem{r17} Krakken research program, \emph{Research 17: Ideal-permutation comparative study (KIPCS)}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_17.md}{\texttt{KRAKKEN\_RESEARCH\_17.md}}.
+\bibitem{r18} Krakken research program, \emph{Research 18: Source-only scalar permutation analysis, iterations 1--11}, cumulative ledger, November 2026. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_18.md}{\texttt{KRAKKEN\_RESEARCH\_18.md}}.
+\bibitem{aes} NIST, \href{https://doi.org/10.6028/NIST.FIPS.197-upd1}{\emph{Advanced Encryption Standard (AES)}}, FIPS 197, updated 2023.
+\bibitem{ascon} Ascon designers, \emph{Ascon}, \href{https://ascon.isec.tugraz.at/specification.html}{specification} and \href{https://github.com/ascon/ascon-c/blob/main/src/opt64/round.h}{round implementation}.
+\bibitem{r19} Krakken research program, \emph{Research 19}, cumulative scientific ledger, K01--K12. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_19.md}{\texttt{KRAKKEN\_RESEARCH\_19.md}}.
+\bibitem{r20} Krakken research program, \emph{Research 20}, global mathematical assurance, G01--G11 and synthesis. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/research/KRAKKEN_RESEARCH_20.md}{\texttt{KRAKKEN\_RESEARCH\_20.md}}.
+\newpage
+\item[]\hspace*{-\leftmargin}{\large\bfseries References (continued)}\par\smallskip
+\bibitem{comp} Krakken research program, \emph{Consolidated mathematical results}. \href{https://github.com/effjy/krakken-cryptanalysis-challenge/blob/main/KRAKKEN_MATHEMATICAL_RESULTS.md}{\texttt{KRAKKEN\_MATHEMATICAL\_RESULTS.md}}.
+\bibitem{v1} Krakken research program, \href{https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v1.0}{research-evidence-v1.0}, GitHub release.
+\bibitem{v2} Krakken research program, \href{https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v2.0}{research-evidence-v2.0}, GitHub release.
+\bibitem{v3} Krakken research program, \href{https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v3.0}{research-evidence-v3.0}, GitHub release.
+\bibitem{v4} Krakken research program, \href{https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v4.0}{research-evidence-v4.0}, GitHub release.
+\bibitem{v5} Krakken research program, \href{https://github.com/effjy/krakken-cryptanalysis-challenge/releases/tag/research-evidence-v5.0}{research-evidence-v5.0}, GitHub release.
+\bibitem{r21} Krakken research program, \emph{Research 21: Algebraic degree of the scalar permutation, certificate reconciliation and cumulative saturation}, December 2026. \texttt{KRAKKEN\_RESEARCH\_21.md}.
+\bibitem{r22} Krakken research program, \emph{Research 22: Spectral gaps and quantitative mixing}, December 2026. \texttt{KRAKKEN\_RESEARCH\_22.md}.
+\bibitem{r23} Krakken research program, \emph{Research 23: Quantum indifferentiability of sponge constructions}, December 2026. \texttt{KRAKKEN\_RESEARCH\_23.md}.
+\bibitem{r24} Krakken research program, \emph{Research 24: AES-like t-wise independence}, December 2026. \texttt{KRAKKEN\_RESEARCH\_24.md}.
+\bibitem{r25} Krakken research program, \emph{Research 25: Statistical independence and round complexity}, December 2026. \texttt{KRAKKEN\_RESEARCH\_25.md}.
+\bibitem{r26} Krakken research program, \emph{Research 26: Algebraic degree falls and regularity}, December 2026. \texttt{KRAKKEN\_RESEARCH\_26.md}.
+\bibitem{r27} Krakken research program, \emph{Research 27: Quantum collision-finding memory bounds}, December 2026. \texttt{KRAKKEN\_RESEARCH\_27.md}.
+\bibitem{r28} Krakken research program, \emph{Research 28: Indifferentiability of public permutation combinations}, December 2026. \texttt{KRAKKEN\_RESEARCH\_28.md}.
+\bibitem{r29} Krakken research program, \emph{Research 29: Tweakable SPN constructions and disk encryption}, December 2026. \texttt{KRAKKEN\_RESEARCH\_29.md}.
+\bibitem{r30} Krakken research program, \emph{Research 30: Cryptographic composition and quantum security}, December 2026. \texttt{KRAKKEN\_RESEARCH\_30.md}.
+\bibitem{boura} C. Boura and A. Canteaut, On the Influence of the Algebraic Degree of $F^{-1}$ on the Algebraic Degree of $G\circ F$, \emph{IEEE Transactions on Information Theory} 59(1), 691--702 (2013). \href{https://doi.org/10.1109/TIT.2012.2214203}{doi:10.1109/TIT.2012.2214203}.
+\bibitem{note94} Claude, Anthropic crypto-notes, note 000094, \emph{Sponge quantum indifferentiability}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000094-sponge-quantum-indifferentiable}{Pinned source tree}.
+\bibitem{note113} Claude, Anthropic crypto-notes, note 000113, \emph{AES-like t-wise independence}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000113-aes-like-t-wise-independence}{Pinned source tree}.
+\bibitem{note114} Claude, Anthropic crypto-notes, note 000114, \emph{t-wise independence in O(t) rounds}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000114-t-wise-independence-linear-rounds}{Pinned source tree}.
+\bibitem{note93} Claude, Anthropic crypto-notes, note 000093, \emph{No Early Degree Falls in Heavily Overdetermined Random Systems over $\mathbb F_2$}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000093-no-early-degree-falls}{Pinned source tree}.
+\bibitem{note95} Claude, Anthropic crypto-notes, note 000095, \emph{Fast quantum collision finding needs memory}. Note and archived source identified in Research 27.
+\bibitem{note98} Claude, Anthropic crypto-notes, note 000098, \emph{The sum of two public permutations is a random function, to almost $2^n$ queries}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000098-sum-of-permutations-indifferentiable}{Pinned source tree}.
+\bibitem{note107} Claude, Anthropic crypto-notes, note 000107, \emph{Tweakable ciphers in half the rounds}. Note and archived source identified in Research 29.
+\bibitem{note117} Claude, Anthropic crypto-notes, note 000117, \emph{Two weak make one strong, against quantum queries}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000117-two-weak-make-one-strong}{Pinned source tree}.
+\bibitem{note140} Anthropic crypto-notes, note 000140, Aaronson--Ambainis proof (supporting formal dependency for note 000117). See Research 30, Phase C.
+\bibitem{note115} Claude, Anthropic crypto-notes, note 000115, \emph{Random reversible circuits have spectral gap $\Theta(1/n)$}. \href{https://github.com/anthropics/crypto-notes/tree/a9d52cd52f439085d5bcb306a8c318cd258878e9/notes/000115-reversible-circuits-spectral-gap}{Pinned source tree}.
+
+\end{thebibliography}
+\end{document}
