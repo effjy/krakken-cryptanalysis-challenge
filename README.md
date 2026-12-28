@@ -38,7 +38,7 @@ The 244 indexed entries comprise 198 historical grouped results (Research 01–2
 **Published:** 27 December 2026 · Figshare · Research 01–30  
 **DOI:** [10.6084/m9.figshare.35499127](https://doi.org/10.6084/m9.figshare.35499127)
 
-[**Read or download the Third Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35499127) · [LaTeX source on GitHub](paper/Krakken_Revision_III.tex) · [Manuscript history and provenance](paper/README.md)
+[**Read or download the Third Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35499127) · [PDF on GitHub](paper/Krakken_Revision_III.pdf) · [LaTeX source on GitHub](paper/Krakken_Revision_III.tex) · [Manuscript history and provenance](paper/README.md)
 
 **Research overview.** The manuscript presents Krakken-2048, an experimental 2048-bit cryptographic permutation and sponge-based hash construction combining a substitution–permutation network (SPN), XOR-rotation butterfly diffusion and modular-addition nonlinearities (ARX). It specifies the eight-round design, 1280-bit sponge rate, 768-bit capacity and default 256-bit digest, and consolidates thirty research ledgers covering algebraic degree, differential and linear cryptanalysis, structural properties, reduced-round distinguishers and reproducible mathematical certificates.
 
