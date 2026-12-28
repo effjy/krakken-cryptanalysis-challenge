@@ -1,6 +1,6 @@
 # Krakken-2048 — Open Cryptanalysis Challenge
 
-[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35349820-blue)](https://doi.org/10.6084/m9.figshare.35349820)
+[![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35349820-blue)](https://doi.org/10.6084/m9.figshare.35499127)
 [![Reference checks](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml)
 [![Research](https://img.shields.io/badge/Research-01%E2%80%9330-blue)](research/README.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--6377--1675-green)](https://orcid.org/0009-0005-6377-1675)
@@ -30,21 +30,21 @@ The 244 indexed entries comprise 198 historical grouped results (Research 01–2
 
 ## Research paper
 
-### [Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition)](https://doi.org/10.6084/m9.figshare.35349820)
+### [Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Third Revised Edition)](https://doi.org/10.6084/m9.figshare.35499127)
 
 *An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*
 
 **Author:** Jean-François Lachance-Caumartin · [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)  
-**Published:** 16 December 2026 · Figshare · Research 01–20  
-**DOI:** [10.6084/m9.figshare.35349820](https://doi.org/10.6084/m9.figshare.35349820)
+**Published:** 27 December 2026 · Figshare · Research 01–30  
+**DOI:** [10.6084/m9.figshare.35499127](https://doi.org/10.6084/m9.figshare.35499127)
 
-[**Read or download the Second Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35349820) · [PDF on GitHub](paper/Krakken-2048_revision_2_figshare.pdf) · [LaTeX source](paper/Krakken-2048_revision_2.tex) · [Manuscript history and provenance](paper/README.md)
+[**Read or download the Third Revised Edition on Figshare**](https://doi.org/10.6084/m9.figshare.35499127) · [PDF on Figshare](https://doi.org/10.6084/m9.figshare.35499127) · [LaTeX source on GitHub](paper/Krakken_Revision_III.tex) · [Manuscript history and provenance](paper/README.md)
 
-**Research overview.** The manuscript presents Krakken-2048, an experimental 2048-bit cryptographic permutation and sponge-based hash construction combining a substitution–permutation network (SPN), XOR-rotation butterfly diffusion and modular-addition nonlinearities (ARX). It specifies the eight-round design, 1280-bit sponge rate, 768-bit capacity and default 256-bit digest, and consolidates twenty research ledgers covering algebraic degree, differential and linear cryptanalysis, structural properties, reduced-round distinguishers and reproducible mathematical certificates.
+**Research overview.** The manuscript presents Krakken-2048, an experimental 2048-bit cryptographic permutation and sponge-based hash construction combining a substitution–permutation network (SPN), XOR-rotation butterfly diffusion and modular-addition nonlinearities (ARX). It specifies the eight-round design, 1280-bit sponge rate, 768-bit capacity and default 256-bit digest, and consolidates thirty research ledgers covering algebraic degree, differential and linear cryptanalysis, structural properties, reduced-round distinguishers and reproducible mathematical certificates.
 
 Among its principal results are the exact individual-round vectorial algebraic degree of 1443 and an eight-round minimum nonzero output-parity degree of at least 21 on unrestricted inputs. The paper distinguishes exact results, finite certificates and statistical observations from conditional ideal-permutation benchmarks; concrete computational resistance and general indistinguishability remain open.
 
-The repository now includes [Research 21–30](research/README.md), completed after the paper; those ledgers are not part of the December 16 manuscript. This Second Revised Edition is the current consolidated manuscript. It supersedes the earlier drafts and their withdrawn claims. [Historical manuscripts](paper/archive/README.md) are retained for scientific provenance only; cite the current Figshare edition for current claims.
+The third edition adds bidirectional restricted capacity-contraction certificates for all eight round prefixes under independent uniform full-rate absorption, further algebraic-degree certificate checks, and a quantum sponge comparison under the ideal-permutation model. The global mixing gap, exact cumulative degree and concrete computational security remain open. This edition supersedes the [Second Revised Edition](https://doi.org/10.6084/m9.figshare.35349820) (16 December 2026, Research 01–20) and retains the earlier corrections. [Historical manuscripts](paper/archive/README.md) are retained for scientific provenance only; cite the current Figshare edition for current claims.
 
 ## Start here
 
@@ -244,7 +244,7 @@ Krakken's architecture incorporates mathematical ingredients from established co
 
 ## Citation and licensing
 
-Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Second Revised Edition).* Figshare. [doi:10.6084/m9.figshare.35349820](https://doi.org/10.6084/m9.figshare.35349820).
+Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Third Revised Edition).* Figshare. [doi:10.6084/m9.figshare.35499127](https://doi.org/10.6084/m9.figshare.35499127).
 
 Use [CITATION.cff](CITATION.cff) or GitHub's **Cite this repository** control. Cite exact ledger IDs and source commits when reporting a cryptanalytic result.
 
