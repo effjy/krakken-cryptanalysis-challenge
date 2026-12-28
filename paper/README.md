@@ -11,6 +11,7 @@ Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.
 - **[Third revised edition — LaTeX source](Krakken_Revision_III.tex)** (byte-identical to the author-supplied source)
 - [Complete mathematical results — 244 indexed entries](../KRAKKEN_MATHEMATICAL_RESULTS.md)
 - [Research ledgers and evidence](../research/README.md)
+- [Associated permanent research archive — Zenodo v2.0](https://doi.org/10.5281/zenodo.25696620) (Research 01–30; DOI: 10.5281/zenodo.25696620)
 - [Published file checksums](SHA256SUMS)
 
 The third edition adds new restricted capacity-contraction certificates in both directions for all eight round prefixes under independent uniform full-rate absorption, renewed degree-certificate evidence, and an ideal-model quantum sponge comparison. The corpus comprises 30 ledgers and 15 public reproducibility packages. The construction remains unchanged; the global mixing gap, cumulative degree saturation and concrete computational security remain open.
