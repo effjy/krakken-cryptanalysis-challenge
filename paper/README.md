@@ -7,6 +7,7 @@
 Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)
 
 - **[Third revised edition — PDF and publication on Figshare](https://doi.org/10.6084/m9.figshare.35499127)** (Research 01–30; DOI: 10.6084/m9.figshare.35499127)
+- **[Third revised edition — PDF on GitHub](Krakken_Revision_III.pdf)** (byte-identical to the author-supplied manuscript, verified by matching Git blob SHA-1 and file size)
 - **[Third revised edition — LaTeX source](Krakken_Revision_III.tex)** (byte-identical to the author-supplied source)
 - [Complete mathematical results — 244 indexed entries](../KRAKKEN_MATHEMATICAL_RESULTS.md)
 - [Research ledgers and evidence](../research/README.md)
@@ -16,7 +17,7 @@ The third edition adds new restricted capacity-contraction certificates in both 
 
 **Citation:** Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Third Revised Edition).* Figshare. [10.6084/m9.figshare.35499127](https://doi.org/10.6084/m9.figshare.35499127).
 
-**Build:** Keep `Krakken-2048_revision_2_figshare.pdf` in this directory; the Revision III source incorporates its historical pages 3–15. Run `pdflatex Krakken_Revision_III.tex` twice with a suitable TeX Live installation. The deposited Revision III PDF is available through Figshare; the author-supplied PDF SHA-256 is `e9be787d26b8ba4db3a2abbae322acb08b08715d51a1005bfe0d8a7a3ba3b893`. The source SHA-256 is `25851f9aa2a70d5ccf84d6621d40004581c309930d5cfc9d7b2636f02e505535`. The hosted Figshare files have not been independently downloaded and rehashed.
+**Build:** Keep `Krakken-2048_revision_2_figshare.pdf` in this directory; the Revision III source incorporates its historical pages 3–15. Run `pdflatex Krakken_Revision_III.tex` twice with a suitable TeX Live installation. The Revision III PDF is available through Figshare and [GitHub](Krakken_Revision_III.pdf). The GitHub PDF and LaTeX source match the author-supplied files by Git blob identifiers and sizes. The author-supplied PDF SHA-256 is `e9be787d26b8ba4db3a2abbae322acb08b08715d51a1005bfe0d8a7a3ba3b893`. The source SHA-256 is `25851f9aa2a70d5ccf84d6621d40004581c309930d5cfc9d7b2636f02e505535`. The hosted Figshare files have not been independently downloaded and rehashed.
 
 ## Second revised edition — 16 December 2026 (superseded)
 
