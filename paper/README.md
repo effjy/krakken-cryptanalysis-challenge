@@ -1,6 +1,26 @@
 # Krakken-2048 research manuscript
 
-## Current manuscript — second revised edition, 16 December 2026
+## Current manuscript — third revised edition, 27 December 2026
+
+**Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence**  
+*An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
+Jean-François Lachance-Caumartin — [ORCID 0009-0005-6377-1675](https://orcid.org/0009-0005-6377-1675)
+
+- **[Third revised edition — PDF and publication on Figshare](https://doi.org/10.6084/m9.figshare.35499127)** (Research 01–30; DOI: 10.6084/m9.figshare.35499127)
+- **[Third revised edition — LaTeX source](Krakken_Revision_III.tex)** (byte-identical to the author-supplied source)
+- [Complete mathematical results — 244 indexed entries](../KRAKKEN_MATHEMATICAL_RESULTS.md)
+- [Research ledgers and evidence](../research/README.md)
+- [Published file checksums](SHA256SUMS)
+
+The third edition adds new restricted capacity-contraction certificates in both directions for all eight round prefixes under independent uniform full-rate absorption, renewed degree-certificate evidence, and an ideal-model quantum sponge comparison. The corpus comprises 30 ledgers and 15 public reproducibility packages. The construction remains unchanged; the global mixing gap, cumulative degree saturation and concrete computational security remain open.
+
+**Citation:** Lachance-Caumartin, Jean-François (2026). *Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Third Revised Edition).* Figshare. [10.6084/m9.figshare.35499127](https://doi.org/10.6084/m9.figshare.35499127).
+
+**Build:** Keep `Krakken-2048_revision_2_figshare.pdf` in this directory; the Revision III source incorporates its historical pages 3–15. Run `pdflatex Krakken_Revision_III.tex` twice with a suitable TeX Live installation. The deposited Revision III PDF is available through Figshare; the author-supplied PDF SHA-256 is `e9be787d26b8ba4db3a2abbae322acb08b08715d51a1005bfe0d8a7a3ba3b893`. The source SHA-256 is `25851f9aa2a70d5ccf84d6621d40004581c309930d5cfc9d7b2636f02e505535`. The hosted Figshare files have not been independently downloaded and rehashed.
+
+## Second revised edition — 16 December 2026 (superseded)
+
+> Superseded by the third revised edition of 27 December 2026. The original files and DOI remain available for scientific provenance and compilation of Revision III.
 
 **Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence**  
 *An eight-round SPN–ARX permutation with XOR-rotation butterfly diffusion*  
@@ -25,9 +45,9 @@ To compile the second edition with a suitable TeX Live installation, run `latexm
 
 ## Current research corpus — Research 01–30
 
-The first twenty ledgers support the current second revised edition. Research 21–30 are subsequent research, not inputs to the December 16 manuscript. These links lead to the current repository versions, **not a newly certified manuscript-input checksum manifest**. For subject descriptions and reading order, see the [research index](../research/README.md) and [mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md).
+All thirty ledgers support the current third revised edition. The first twenty support the historical second revised edition; Research 21–30 extend that manuscript. These links lead to the current repository versions, **not a newly certified manuscript-input checksum manifest**. For subject descriptions and reading order, see the [research index](../research/README.md) and [mathematical compendium](../KRAKKEN_MATHEMATICAL_RESULTS.md).
 
-| Research 01–10 | Research 11–20 | Research 21–30 (post-publication) |
+| Research 01–10 | Research 11–20 | Research 21–30 |
 | --- | --- | --- |
 | [KRAKKEN_RESEARCH_01.md](../research/KRAKKEN_RESEARCH_01.md) | [KRAKKEN_RESEARCH_11.md](../research/KRAKKEN_RESEARCH_11.md) | [KRAKKEN_RESEARCH_21.md](../research/KRAKKEN_RESEARCH_21.md) |
 | [KRAKKEN_RESEARCH_02.md](../research/KRAKKEN_RESEARCH_02.md) | [KRAKKEN_RESEARCH_12.md](../research/KRAKKEN_RESEARCH_12.md) | [KRAKKEN_RESEARCH_22.md](../research/KRAKKEN_RESEARCH_22.md) |
@@ -64,7 +84,7 @@ The revised manuscript consolidates Research 01–18, including the observed fiv
 ## Historical manuscripts — superseded
 
 > [!WARNING]
-> These editions are retained solely for historical and scientific provenance. They are not current specifications or evidence of the security claims made in them. For current results, use the second revised edition above.
+> These editions are retained solely for historical and scientific provenance. They are not current specifications or evidence of the security claims made in them. For current results, use the third revised edition above.
 
 | Manuscript date | Preserved manuscript | Historical significance |
 | --- | --- | --- |
@@ -85,7 +105,7 @@ The three recovered PDFs are preserved unchanged. Their SHA-256 fingerprints wer
 
 **Historical first-edition input snapshot — Research 01–18 only.** For the current thirty-ledger corpus, use the [current research corpus](#current-research-corpus--research-0120) above. The pinned table and verification commands below are preserved for the first revised edition and must not be interpreted as the complete current research index.
 
-The following pinned source manifest and verification history apply to the **first revised edition** (29 November 2026), not the second revised edition.
+The following pinned source manifest and verification history apply to the **first revised edition** (29 November 2026), not the second or third revised edition.
 
 The supplied manifest uses the filenames of the author's local input files, including `(1)` suffixes. The repository uses normalized ledger filenames. The original manifest is preserved without editing.
 
@@ -179,6 +199,6 @@ From this directory, with a suitable TeX Live installation:
 latexmk -pdf -interaction=nonstopmode -halt-on-error Krakken-2048_revised.tex
 ```
 
-The manuscript contains AI-assisted research and synthesis disclosures. Please cite the current second revised edition (December 16, 2026) and exact ledger IDs when discussing current results; cite earlier editions only when discussing their historical contents.
+The manuscript contains AI-assisted research and synthesis disclosures. Please cite the current third revised edition (December 27, 2026) and exact ledger IDs when discussing current results; cite earlier editions only when discussing their historical contents.
 
-Research 21–30 companion releases v6.0–v15.0 are published; see the [current evidence index](../research/README.md#evidence-access-at-a-glance). Manuscript binaries, TeX sources, DOI, and historical input fingerprints are unchanged.
+Research 21–30 companion releases v6.0–v15.0 are published; see the [current evidence index](../research/README.md#evidence-access-at-a-glance). Historical manuscript binaries, TeX sources, DOIs, and historical input fingerprints are retained unchanged.
