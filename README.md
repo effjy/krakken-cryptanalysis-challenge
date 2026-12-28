@@ -1,6 +1,7 @@
 # Krakken-2048 — Open Cryptanalysis Challenge
 
 [![DOI](https://img.shields.io/badge/DOI-10.6084%2Fm9.figshare.35499127-blue)](https://doi.org/10.6084/m9.figshare.35499127)
+[![Zenodo archive](https://img.shields.io/badge/Zenodo-10.5281%2Fzenodo.25696620-blue)](https://doi.org/10.5281/zenodo.25696620)
 [![Reference checks](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/effjy/krakken-cryptanalysis-challenge/actions/workflows/ci.yml)
 [![Research](https://img.shields.io/badge/Research-01%E2%80%9330-blue)](research/README.md)
 [![ORCID](https://img.shields.io/badge/ORCID-0009--0005--6377--1675-green)](https://orcid.org/0009-0005-6377-1675)
@@ -45,6 +46,18 @@ The 244 indexed entries comprise 198 historical grouped results (Research 01–2
 Among its principal results are the exact individual-round vectorial algebraic degree of 1443 and an eight-round minimum nonzero output-parity degree of at least 21 on unrestricted inputs. The paper distinguishes exact results, finite certificates and statistical observations from conditional ideal-permutation benchmarks; concrete computational resistance and general indistinguishability remain open.
 
 The third edition adds bidirectional restricted capacity-contraction certificates for all eight round prefixes under independent uniform full-rate absorption, further algebraic-degree certificate checks, and a quantum sponge comparison under the ideal-permutation model. The global mixing gap, exact cumulative degree and concrete computational security remain open. This edition supersedes the [Second Revised Edition](https://doi.org/10.6084/m9.figshare.35349820) (16 December 2026, Research 01–20) and retains the earlier corrections. [Historical manuscripts](paper/archive/README.md) are retained for scientific provenance only; cite the current Figshare edition for current claims.
+
+## Permanent research archive — Zenodo
+
+### [Krakken-2048: Complete Cryptanalytic Research and Reproduction Archive (Research 01–30)](https://doi.org/10.5281/zenodo.25696620)
+
+**Version 2.0 · Research 01–30 · DOI:** [10.5281/zenodo.25696620](https://doi.org/10.5281/zenodo.25696620)
+
+The permanent archive contains all 30 research ledgers, 244 indexed mathematical results, 15 reproducibility packages, the third revised manuscript, a source snapshot, documentation and SHA-256 integrity manifests.
+
+[**Access the complete research and reproduction archive on Zenodo**](https://doi.org/10.5281/zenodo.25696620)
+
+Cite the Figshare DOI for the academic manuscript and the Zenodo DOI for this archived research corpus. GitHub remains the living project repository.
 
 ## Start here
 
