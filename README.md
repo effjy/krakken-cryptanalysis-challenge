@@ -29,6 +29,14 @@ The 244 indexed entries comprise 198 historical grouped results (Research 01–2
 
 **Status:** experimental research target; not independently certified, not standardized, and not recommended for production security.
 
+## 🎬 Inside a Round
+
+[**Download Inside a Round**](https://github.com/effjy/krakken-cryptanalysis-challenge/raw/refs/heads/main/Krakken-Layers.mp4) · MP4 · 1 min 52 sec · 8.3 MiB · English narration and captions
+
+Follow the same 2,048 bits through all nine layers of Krakken’s second round. Each square represents one 64-bit word. Watch Rho rotate bits within a square, Pi move whole squares, and Butterfly connect pairs of words across five stages.
+
+The animation uses state values from the C implementation. Chapter markers let you jump directly to any layer.
+
 ## Research paper
 
 ### [Krakken-2048: Design, Algebraic Structure and Cryptanalytic Evidence (Third Revised Edition)](https://doi.org/10.6084/m9.figshare.35499127)
